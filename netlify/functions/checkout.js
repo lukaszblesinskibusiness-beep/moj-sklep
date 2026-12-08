@@ -1,0 +1,55 @@
+// Tworzy bezpieczną stronę płatności Stripe.
+// Ceny są liczone tutaj, na serwerze, z pliku produkty.js — klient nie może ich zmienić.
+const { PRODUKTY, SKLEP } = require("../../produkty.js");
+
+// Kraje, do których wysyłasz (kody ISO). Usuń te, do których nie wysyłasz.
+const KRAJE = ["PL","DE","CZ","SK","LT","LV","EE","AT","NL","BE","LU","FR","IT","ES","PT","IE","DK","SE","FI","NO","CH","GB","HU","RO","BG","HR","SI","GR","CY","MT","US","CA","AU","NZ","UA"];
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== "POST") return { statusCode: 405, body: "" };
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) return json(500, { error: "Brak klucza Stripe (STRIPE_SECRET_KEY)" });
+
+  let koszyk;
+  try { ({ koszyk } = JSON.parse(event.body || "{}")); } catch { return json(400, { error: "Złe dane" }); }
+
+  const pozycje = Object.entries(koszyk || {})
+    .map(([id, ile]) => ({ p: PRODUKTY.find((x) => String(x.id) === String(id)), ile: Math.floor(Number(ile)) }))
+    .filter((x) => x.p && x.ile > 0 && x.ile <= 99);
+  if (!pozycje.length) return json(400, { error: "Pusty koszyk" });
+
+  const suma = pozycje.reduce((s, x) => s + x.p.cena * x.ile, 0);
+  const dostawa = suma >= SKLEP.darmowaDostawaOd ? 0 : SKLEP.kosztDostawy;
+  const grosze = (zl) => Math.round(zl * 100);
+  const waluta = SKLEP.waluta || "pln";
+  const site = process.env.URL || `https://${event.headers.host}`;
+
+  const f = new URLSearchParams();
+  f.append("mode", "payment");
+  f.append("success_url", `${site}/?platnosc=ok`);
+  f.append("cancel_url", `${site}/`);
+  f.append("locale", "auto");
+  f.append("phone_number_collection[enabled]", "true");
+  KRAJE.forEach((k, i) => f.append(`shipping_address_collection[allowed_countries][${i}]`, k));
+  pozycje.forEach(({ p, ile }, i) => {
+    f.append(`line_items[${i}][quantity]`, ile);
+    f.append(`line_items[${i}][price_data][currency]`, waluta);
+    f.append(`line_items[${i}][price_data][unit_amount]`, grosze(p.cena));
+    f.append(`line_items[${i}][price_data][product_data][name]`, p.nazwa);
+  });
+  f.append("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
+  f.append("shipping_options[0][shipping_rate_data][display_name]", dostawa ? "Dostawa" : "Darmowa dostawa");
+  f.append("shipping_options[0][shipping_rate_data][fixed_amount][amount]", grosze(dostawa));
+  f.append("shipping_options[0][shipping_rate_data][fixed_amount][currency]", waluta);
+
+  const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: f,
+  });
+  const d = await r.json();
+  if (!r.ok) return json(502, { error: d.error?.message || "Błąd Stripe" });
+  return json(200, { url: d.url });
+};
+
+const json = (statusCode, obj) => ({ statusCode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj) });

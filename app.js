@@ -80,7 +80,7 @@ function odswiez() {
     : `<li class="empty">Koszyk jest pusty</li>`;
   $("summary").innerHTML = lista.length ? podsumowanieHTML() : "";
   $("summary2").innerHTML = podsumowanieHTML();
-  $("toCheckout").disabled = !lista.length;
+  $("toCheckout").disabled = $("payOnline").disabled = !lista.length;
 }
 
 $("cartList").addEventListener("click", (e) => {
@@ -142,6 +142,40 @@ $("checkoutView").addEventListener("submit", (e) => {
   e.target.reset();
   widok("done");
 });
+
+// Płatność online przez Stripe
+$("payOnline").onclick = async () => {
+  const btn = $("payOnline");
+  btn.disabled = true;
+  btn.textContent = "Przekierowuję do płatności…";
+  try {
+    const r = await fetch("/.netlify/functions/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ koszyk }),
+    });
+    const d = await r.json();
+    if (!r.ok || !d.url) throw new Error(d.error || "Błąd płatności");
+    window.location.href = d.url;
+  } catch (err) {
+    toast("Płatność online chwilowo niedostępna. Spróbuj zamówić e-mailem.");
+    btn.disabled = false;
+    btn.textContent = "💳 Zapłać online";
+  }
+};
+
+// Powrót po udanej płatności
+if (new URLSearchParams(location.search).get("platnosc") === "ok") {
+  koszyk = {};
+  zapisz();
+  history.replaceState(null, "", location.pathname);
+  setTimeout(() => {
+    otworz();
+    widok("done");
+    document.querySelector("#doneView p").textContent =
+      "Płatność przyjęta. Potwierdzenie wysłaliśmy na Twój e-mail.";
+  }, 0);
+}
 
 let tId;
 function toast(t) {

@@ -19,6 +19,10 @@ const PRODUKTY = [
 const SKLEP = {
   nazwa: "Mój Sklep",
   email: "twoj-email@example.com", // <- tu wpisz swój e-mail, na który przyjdą zamówienia
+  waluta: "pln",
   kosztDostawy: 15.0,
   darmowaDostawaOd: 200.0,
 };
+
+// (nie zmieniaj) — pozwala serwerowi płatności odczytać ceny
+if (typeof module !== "undefined") module.exports = { PRODUKTY, SKLEP };

@@ -42,7 +42,9 @@
     <div id="cartView">
       <ul class="cart-list" id="cartList"></ul>
       <div class="summary" id="summary"></div>
-      <button class="primary" id="toCheckout">Przejdź do zamówienia</button>
+      <button class="primary" id="payOnline">💳 Zapłać online</button>
+      <p class="pay-icons">Karta · Apple Pay · Google Pay · BLIK · Przelewy24 i inne</p>
+      <button class="link" id="toCheckout">lub zamów e-mailem i zapłać przelewem</button>
     </div>
 
     <form id="checkoutView" class="checkout" hidden>
@@ -52,7 +54,7 @@
       <label>Adres dostawy<textarea name="adres" rows="3" required></textarea></label>
       <label>Uwagi do zamówienia<textarea name="uwagi" rows="2"></textarea></label>
       <div class="summary" id="summary2"></div>
-      <p class="note">Płatność: na razie zamówienie trafia do sklepu e-mailem, a dane do przelewu dostaniesz w odpowiedzi.</p>
+      <p class="note">Zamówienie trafi do sklepu e-mailem, a dane do przelewu dostaniesz w odpowiedzi.</p>
       <button class="primary" type="submit">Zamawiam</button>
       <button class="link" type="button" id="backToCart">← Wróć do koszyka</button>
     </form>
