@@ -7,12 +7,10 @@
 //  - obrazek: link do zdjęcia LUB emoji (np. "🧺")
 // ============================================================
 const PRODUKTY = [
-  { id: 1, nazwa: "Wędka z piórkami", cena: 7.99,  opis: "Klasyk zabawy: kolorowe piórka na elastycznej lince. Rozbudza instynkt łowcy.", obrazek: "🪶" },
-  { id: 2, nazwa: "Myszka z kocimiętką", cena: 4.5, opis: "Miękka myszka wypełniona naturalną kocimiętką. Zestaw 3 sztuk.", obrazek: "🐭" },
-  { id: 3, nazwa: "Piłeczki z dzwoneczkiem", cena: 3.9, opis: "Lekkie, szeleszczące piłeczki z dzwoneczkiem w środku. 6 sztuk.", obrazek: "🔔" },
-  { id: 4, nazwa: "Tunel do zabawy", cena: 16.9, opis: "Składany, szeleszczący tunel z otworem na górze. Idealny do zabaw w chowanego.", obrazek: "🌀" },
-  { id: 5, nazwa: "Drapak z kulką", cena: 24.0, opis: "Drapak z sizalu z kulką na sprężynie. Chroni meble i bawi.", obrazek: "🧶" },
-  { id: 6, nazwa: "Interaktywny laser", cena: 12.5, opis: "Automatyczny wskaźnik laserowy z ruchomym punktem. Godziny gonitwy.", obrazek: "🔴" },
+  { id: 1, nazwa: "Wędka z naturalnymi piórami", cena: 9.9, opis: "Drewniany kij, mocna linka i wymienne naturalne pióra. Kot poluje, a Ty się bawisz razem z nim.", obrazek: "🪶" },
+  { id: 2, nazwa: "Poduszka z kozłkiem i kocimiętką", cena: 8.9, opis: "Bawełniana poduszka do kopania, wypełniona kozłkiem lekarskim (Baldrian) i kocimiętką. Rozbudza nawet leniuchy.", obrazek: "🌿" },
+  { id: 3, nazwa: "Mata węchowa z filcu", cena: 19.9, opis: "Schowaj smakołyki między filcowymi listkami. Kot szuka nosem i łapką, uspokaja się i nie nudzi.", obrazek: "🧩" },
+  { id: 4, nazwa: "Interaktywna piłka samotoczka", cena: 19.9, opis: "Sama się toczy i omija przeszkody, ładowana przez USB. Zabawa, gdy jesteś poza domem.", obrazek: "⚽" },
 ];
 
 // Dane sklepu
