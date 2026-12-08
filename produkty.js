@@ -18,7 +18,7 @@ const PRODUKTY = [
 // Dane sklepu
 const SKLEP = {
   nazwa: "Mój Sklep",
-  email: "twoj-email@example.com", // <- tu wpisz swój e-mail, na który przyjdą zamówienia
+  email: "lukaszblesinskibusiness@gmail.com", // e-mail, na który przychodzą zamówienia
   waluta: "pln",
   kosztDostawy: 15.0,
   darmowaDostawaOd: 200.0,
