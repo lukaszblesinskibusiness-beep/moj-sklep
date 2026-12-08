@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mój Sklep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="#" class="logo" id="logo">Mój Sklep</a>
+      <button class="cart-btn" id="openCart" aria-label="Koszyk">
+        🛒 Koszyk <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Witaj w naszym sklepie</h1>
+      <p>Wybierz produkty, dodaj do koszyka i złóż zamówienie w kilka sekund.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="grid" id="products"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">© <span id="year"></span> <span class="shop-name">Mój Sklep</span> · Kontakt: <a id="footEmail" href="#"></a></div>
+  </footer>
+
+  <!-- Koszyk -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Koszyk</h2>
+      <button class="close" id="closeCart" aria-label="Zamknij">✕</button>
+    </div>
+
+    <div id="cartView">
+      <ul class="cart-list" id="cartList"></ul>
+      <div class="summary" id="summary"></div>
+      <button class="primary" id="toCheckout">Przejdź do zamówienia</button>
+    </div>
+
+    <form id="checkoutView" class="checkout" hidden>
+      <label>Imię i nazwisko<input name="imie" required /></label>
+      <label>E-mail<input name="email" type="email" required /></label>
+      <label>Telefon<input name="telefon" type="tel" /></label>
+      <label>Adres dostawy<textarea name="adres" rows="3" required></textarea></label>
+      <label>Uwagi do zamówienia<textarea name="uwagi" rows="2"></textarea></label>
+      <div class="summary" id="summary2"></div>
+      <p class="note">Płatność: na razie zamówienie trafia do sklepu e-mailem, a dane do przelewu dostaniesz w odpowiedzi.</p>
+      <button class="primary" type="submit">Zamawiam</button>
+      <button class="link" type="button" id="backToCart">← Wróć do koszyka</button>
+    </form>
+
+    <div id="doneView" class="done" hidden>
+      <div class="big">✅</div>
+      <h3>Dziękujemy!</h3>
+      <p>Otworzył się Twój program pocztowy z gotową wiadomością. Wyślij ją, aby potwierdzić zamówienie.</p>
+      <button class="primary" id="doneClose">Wróć do sklepu</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="produkty.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
