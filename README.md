@@ -1,4 +1,4 @@
-# Mój Sklep
+# Kocie Zabawki
 
 Prosty sklep internetowy: lista produktów, koszyk i formularz zamówienia.
 Działa bez serwera, więc można go za darmo opublikować na GitHub Pages.

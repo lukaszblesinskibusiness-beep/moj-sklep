@@ -7,17 +7,17 @@
 //  - obrazek: link do zdjęcia LUB emoji (np. "🧺")
 // ============================================================
 const PRODUKTY = [
-  { id: 1, nazwa: "Przykładowy produkt 1", cena: 12.99, opis: "Krótki opis produktu. Zmień go na swój.", obrazek: "🎁" },
-  { id: 2, nazwa: "Przykładowy produkt 2", cena: 24.9,  opis: "Tu wpisz, co sprzedajesz i dlaczego warto.", obrazek: "🧺" },
-  { id: 3, nazwa: "Przykładowy produkt 3", cena: 5.5,   opis: "Możesz dodać dowolną liczbę produktów.", obrazek: "🕯️" },
-  { id: 4, nazwa: "Przykładowy produkt 4", cena: 34.0 , opis: "Zamiast emoji możesz wstawić link do zdjęcia.", obrazek: "👜" },
-  { id: 5, nazwa: "Przykładowy produkt 5", cena: 9.9,   opis: "Ceny są w euro (EUR).", obrazek: "☕" },
-  { id: 6, nazwa: "Przykładowy produkt 6", cena: 15.0,  opis: "Ostatni przykład — usuń lub zmień.", obrazek: "🌿" },
+  { id: 1, nazwa: "Wędka z piórkami", cena: 7.99,  opis: "Klasyk zabawy: kolorowe piórka na elastycznej lince. Rozbudza instynkt łowcy.", obrazek: "🪶" },
+  { id: 2, nazwa: "Myszka z kocimiętką", cena: 4.5, opis: "Miękka myszka wypełniona naturalną kocimiętką. Zestaw 3 sztuk.", obrazek: "🐭" },
+  { id: 3, nazwa: "Piłeczki z dzwoneczkiem", cena: 3.9, opis: "Lekkie, szeleszczące piłeczki z dzwoneczkiem w środku. 6 sztuk.", obrazek: "🔔" },
+  { id: 4, nazwa: "Tunel do zabawy", cena: 16.9, opis: "Składany, szeleszczący tunel z otworem na górze. Idealny do zabaw w chowanego.", obrazek: "🌀" },
+  { id: 5, nazwa: "Drapak z kulką", cena: 24.0, opis: "Drapak z sizalu z kulką na sprężynie. Chroni meble i bawi.", obrazek: "🧶" },
+  { id: 6, nazwa: "Interaktywny laser", cena: 12.5, opis: "Automatyczny wskaźnik laserowy z ruchomym punktem. Godziny gonitwy.", obrazek: "🔴" },
 ];
 
 // Dane sklepu
 const SKLEP = {
-  nazwa: "Mój Sklep",
+  nazwa: "Kocie Zabawki",
   email: "lukaszblesinskibusiness@gmail.com", // e-mail, na który przychodzą zamówienia
   waluta: "eur",
   kosztDostawy: 4.9,
