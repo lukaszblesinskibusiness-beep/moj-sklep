@@ -18,7 +18,8 @@ Na dole tego pliku wpisz swój e-mail w `SKLEP.email` — tam będą przychodzi�
 
 ## Płatności online (Stripe)
 Przycisk „Zapłać online” otwiera bezpieczną stronę płatności Stripe
-(karta, Apple Pay, Google Pay, BLIK, Przelewy24, Klarna i inne — zależnie od kraju klienta).
+(karta, Apple Pay, Google Pay, Przelewy24, Klarna i inne — zależnie od kraju klienta).
+Waluta: euro (zmienisz w `produkty.js`, pole `waluta`). BLIK działa tylko w złotówkach.
 Metody płatności włączasz w panelu Stripe: Settings → Payment methods.
 
 Płatności wymagają darmowego hostingu Netlify (GitHub Pages nie wystarczy):

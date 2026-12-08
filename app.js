@@ -1,4 +1,4 @@
-const zl = (n) => n.toLocaleString("pl-PL", { style: "currency", currency: "PLN" });
+const zl = (n) => n.toLocaleString("pl-PL", { style: "currency", currency: (SKLEP.waluta || "eur").toUpperCase() });
 const $ = (id) => document.getElementById(id);
 const isUrl = (s) => /^(https?:)?\/\/|\.(jpe?g|png|webp|gif|svg)$/i.test(s);
 const pic = (p) => (isUrl(p.obrazek) ? `<img src="${p.obrazek}" alt="${p.nazwa}">` : p.obrazek);
