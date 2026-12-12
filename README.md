@@ -31,3 +31,10 @@ Płatności wymagają darmowego hostingu Netlify (GitHub Pages nie wystarczy):
 4. Test: otwórz `https://<adres-sklepu>/.netlify/functions/checkout` — powinno być „Płatności działają”.
    Jeśli widzisz „W Netlify jest klucz publiczny (pk_...)”, wpisano zły klucz — potrzebny jest Secret key `sk_...`.
 3. Klucza tajnego nigdy nie wklejaj do plików w repozytorium.
+
+## Prawdziwe płatności (tryb live)
+1. W Stripe dokończ aktywację konta (dane firmy, konto bankowe do wypłat).
+2. Wyłącz tryb testowy, w Developers → API keys skopiuj **Secret key** `sk_live_...`.
+3. W Netlify podmień `STRIPE_SECRET_KEY` na ten klucz i zrób ponowne wdrożenie.
+4. Test: `https://<adres-sklepu>/.netlify/functions/checkout` pokaże „tryb: prawdziwe płatności”.
+   Od tej chwili karty klientów są obciążane naprawdę. Karta testowa 4242… już nie zadziała.
