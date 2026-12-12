@@ -51,7 +51,7 @@ function stronaProduktu() {
         ${zdj.length > 1 ? `<div class="pp-thumbs">${zdj
           .map((z, i) => `<button class="mini${i ? "" : " on"}" data-foto="${i}">${pic({ ...p, obrazek: z })}</button>`)
           .join("")}</div>` : ""}
-        ${autorzy.length ? `<p class="credit">Zdjęcia poglądowe: ${autorzy.join(", ")}</p>` : ""}
+        ${autorzy.length ? `<p class="credit">Zdjęcia poglądowe: ${autorzy.join(", ")} / Unsplash</p>` : ""}
       </div>
       <div class="pp-info">
         <h1>${p.nazwa}</h1>
