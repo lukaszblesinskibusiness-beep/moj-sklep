@@ -29,4 +29,5 @@ Płatności wymagają darmowego hostingu Netlify (GitHub Pages nie wystarczy):
    Uwaga: klucz `pk_...` (Publishable key) tu NIE działa.
    Po każdej zmianie klucza zrób ponowne wdrożenie: Deploys → Trigger deploy.
 4. Test: otwórz `https://<adres-sklepu>/.netlify/functions/checkout` — powinno być „Płatności działają”.
+   Jeśli widzisz „W Netlify jest klucz publiczny (pk_...)”, wpisano zły klucz — potrzebny jest Secret key `sk_...`.
 3. Klucza tajnego nigdy nie wklejaj do plików w repozytorium.
