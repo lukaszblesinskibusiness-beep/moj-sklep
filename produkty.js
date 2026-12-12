@@ -42,8 +42,8 @@ const PRODUKTY = [
   {
     id: 3, nazwa: "Snuffle Mat", cena: 19.9,
     opis: "Hide treats in the folds of the mat. Your cat searches with nose and paws, calms down and never gets bored.",
-    obrazek: "img/mata.svg",
-    zdjecia: ["img/mata.svg", "https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.pexels.com/photos/41356156/pexels-photo-41356156.jpeg?auto=compress&cs=tinysrgb&w=900"],
+    obrazek: "https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900",
+    zdjecia: ["https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.pexels.com/photos/41356156/pexels-photo-41356156.jpeg?auto=compress&cs=tinysrgb&w=900", "img/mata.svg"],
     autorzy: ["Helena Jankovičová Kováčová (Pexels)"],
     zalety: [
       "Turns mealtime into a hunt: your cat finds treats with nose and paws, just like in the wild.",
