@@ -6,12 +6,15 @@ const { PRODUKTY, SKLEP } = require("../../produkty.js");
 const KRAJE = ["PL","DE","CZ","SK","LT","LV","EE","AT","NL","BE","LU","FR","IT","ES","PT","IE","DK","SE","FI","NO","CH","GB","HU","RO","BG","HR","SI","GR","CY","MT","US","CA","AU","NZ","UA"];
 
 exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") return { statusCode: 405, body: "" };
+  // Otwarcie adresu funkcji w przeglądarce (GET) = test: próbna płatność za 1 produkt.
+  const test = event.httpMethod === "GET";
+  if (!test && event.httpMethod !== "POST") return { statusCode: 405, body: "" };
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return json(500, { error: "Brak klucza Stripe (STRIPE_SECRET_KEY)" });
 
   let koszyk;
-  try { ({ koszyk } = JSON.parse(event.body || "{}")); } catch { return json(400, { error: "Złe dane" }); }
+  if (test) koszyk = { [PRODUKTY[0].id]: 1 };
+  else try { ({ koszyk } = JSON.parse(event.body || "{}")); } catch { return json(400, { error: "Złe dane" }); }
 
   const pozycje = Object.entries(koszyk || {})
     .map(([id, ile]) => ({ p: PRODUKTY.find((x) => String(x.id) === String(id)), ile: Math.floor(Number(ile)) }))
@@ -58,6 +61,7 @@ exports.handler = async (event) => {
     console.error("Błąd Stripe:", d.error);
     return json(502, { error: d.error?.message || "Błąd Stripe" });
   }
+  if (test) return json(200, { ok: "Płatności działają", tryb: key.trim().startsWith("sk_live") ? "prawdziwe płatności" : "testowy" });
   return json(200, { url: d.url });
 };
 

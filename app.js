@@ -148,6 +148,7 @@ $("payOnline").onclick = async () => {
   const btn = $("payOnline");
   btn.disabled = true;
   btn.textContent = "Przekierowuję do płatności…";
+  $("payError").hidden = true;
   try {
     const r = await fetch("/.netlify/functions/checkout", {
       method: "POST",
@@ -159,7 +160,8 @@ $("payOnline").onclick = async () => {
     window.location.href = d.url;
   } catch (err) {
     console.error("Płatność:", err);
-    toast("Płatność online chwilowo niedostępna: " + err.message, 8000);
+    $("payError").textContent = "Płatność online chwilowo niedostępna: " + err.message;
+    $("payError").hidden = false;
     btn.disabled = false;
     btn.textContent = "💳 Zapłać online";
   }
