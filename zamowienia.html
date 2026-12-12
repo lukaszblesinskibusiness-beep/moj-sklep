@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Zamówienia do wysłania</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .panel{max-width:820px;margin:24px auto;padding:0 16px}
+    .login{display:flex;gap:8px;margin:40px 0}
+    .login input,.zam input{font:inherit;padding:10px;border:1px solid #ddd;border-radius:10px;flex:1}
+    .btn{border:0;background:var(--c);color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+    .btn.sec{background:#fff;color:var(--c);border:1px solid var(--c)}
+    .tabs{display:flex;gap:8px;margin:16px 0}
+    .tabs button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+    .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .zam{background:#fff;border-radius:var(--r);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:16px;margin-bottom:16px}
+    .zam h3{margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .zam .mut{color:var(--mut);font-size:.9rem}
+    .poz{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;flex-wrap:wrap}
+    .adres{background:var(--c2);border-radius:10px;padding:10px 12px;margin:12px 0}
+    .adres div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0}
+    .adres span.k{color:var(--mut);font-size:.85rem;min-width:110px}
+    .adres b{flex:1;font-weight:600;word-break:break-word}
+    .kopiuj{border:1px solid #ccc;background:#fff;border-radius:8px;padding:3px 8px;cursor:pointer;font-size:.8rem}
+    .row2{display:flex;gap:8px;flex-wrap:wrap}
+    .ok{color:#1b7a3a;font-weight:700}
+    .uwaga{color:#a12622;font-weight:700}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden}
+    td,th{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:.92rem}
+    .err{background:#fdecea;color:#a12622;padding:10px 12px;border-radius:10px}
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>📦 Zamówienia do wysłania</h1>
+
+    <form class="login" id="login">
+      <input type="password" id="haslo" placeholder="Hasło panelu" autocomplete="current-password" required />
+      <button class="btn">Zaloguj</button>
+    </form>
+    <p class="err" id="err" hidden></p>
+
+    <div id="app" hidden>
+      <div class="tabs">
+        <button data-t="nowe" class="on">Do zamówienia <span id="ileNowe"></span></button>
+        <button data-t="gotowe">Zamówione</button>
+        <button data-t="ceny">Ceny i zysk</button>
+        <button id="odswiez" title="Odśwież">🔄</button>
+      </div>
+      <div id="lista"></div>
+    </div>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const kasa = (n, w = "eur") => Number(n).toLocaleString("pl-PL", { style: "currency", currency: w.toUpperCase() });
+const KRAJE = new Intl.DisplayNames(["pl"], { type: "region" });
+let dane = null, zakladka = "nowe";
+
+async function api(metoda, body) {
+  const r = await fetch("/.netlify/functions/zamowienia", {
+    method: metoda,
+    headers: { "x-haslo": sessionStorage.getItem("haslo") || "", "Content-Type": "application/json" },
+    body: body && JSON.stringify(body),
+  });
+  const d = await r.json().catch(() => ({ error: "Serwer nie odpowiada (kod " + r.status + ")" }));
+  if (!r.ok) throw new Error(d.error || "Błąd");
+  return d;
+}
+
+async function wczytaj() {
+  $("err").hidden = true;
+  $("lista").innerHTML = "<p class='mut'>Wczytuję…</p>";
+  try {
+    dane = await api("GET");
+    $("login").hidden = true;
+    $("app").hidden = false;
+    pokaz();
+  } catch (e) {
+    $("err").textContent = e.message;
+    $("err").hidden = false;
+    if (/hasło/i.test(e.message)) { sessionStorage.removeItem("haslo"); $("login").hidden = false; $("app").hidden = true; }
+  }
+}
+
+function pole(k, v) {
+  if (!v) return "";
+  return `<div><span class="k">${k}</span><b>${esc(v)}</b><button class="kopiuj" data-kopiuj="${esc(v)}">Kopiuj</button></div>`;
+}
+
+function karta(z) {
+  const a = z.klient.adres || {};
+  const pozycje = z.pozycje.map((p) => `
+    <div class="poz">
+      <div><b>${esc(p.nazwa)}</b> × ${p.ile}${p.wariant ? `<br><span class="mut">${esc(p.wariant)}</span>` : ""}</div>
+      ${p.aliexpress ? `<a class="btn" href="${esc(p.aliexpress)}" target="_blank" rel="noopener">Zamów na AliExpress ↗</a>` : `<span class="uwaga">Brak linku w dostawcy.js</span>`}
+    </div>`).join("");
+  return `
+  <div class="zam">
+    <h3><span>${new Date(z.data).toLocaleString("pl-PL")}</span><span>${kasa(z.kwota, z.waluta)}</span></h3>
+    ${z.zwrot ? `<p class="uwaga">Pieniądze zostały zwrócone klientowi. Nie wysyłaj.</p>` : ""}
+    ${pozycje}
+    <div class="adres">
+      ${pole("Imię i nazwisko", z.klient.imie)}
+      ${pole("Ulica", [a.line1, a.line2].filter(Boolean).join(", "))}
+      ${pole("Kod pocztowy", a.postal_code)}
+      ${pole("Miasto", a.city)}
+      ${pole("Województwo", a.state)}
+      ${pole("Kraj", a.country ? KRAJE.of(a.country) : "")}
+      ${pole("Telefon", z.klient.telefon)}
+      ${pole("E-mail", z.klient.email)}
+    </div>
+    ${z.nrAli
+      ? `<p class="ok">✓ Zamówione na AliExpress ${esc(z.zrealizowano)}, nr ${esc(z.nrAli)}</p>
+         <button class="btn sec" data-cofnij="${esc(z.platnosc)}">Cofnij oznaczenie</button>`
+      : `<div class="row2"><input placeholder="Nr zamówienia z AliExpress" id="nr-${esc(z.platnosc)}" />
+         <button class="btn" data-oznacz="${esc(z.platnosc)}">Oznacz jako zamówione</button></div>`}
+  </div>`;
+}
+
+function pokaz() {
+  const nowe = dane.zamowienia.filter((z) => !z.nrAli && !z.zwrot);
+  $("ileNowe").textContent = nowe.length ? `(${nowe.length})` : "";
+  document.querySelectorAll(".tabs [data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === zakladka));
+  if (zakladka === "ceny") return ceny();
+  const lista = zakladka === "nowe" ? nowe : dane.zamowienia.filter((z) => z.nrAli || z.zwrot);
+  $("lista").innerHTML = lista.length ? lista.map(karta).join("")
+    : `<p class="mut">${zakladka === "nowe" ? "Brak nowych zamówień 🎉" : "Nic tu jeszcze nie ma."}</p>`;
+}
+
+function ceny() {
+  const wiersze = dane.produkty.map((p) => {
+    const zysk = p.cena - p.cenaZakupu;
+    const proc = p.cena ? Math.round((zysk / p.cena) * 100) : 0;
+    const stan = !p.cenaZakupu ? `<span class="uwaga">Wpisz cenę zakupu</span>`
+      : zysk <= 0 ? `<span class="uwaga">Strata!</span>`
+      : proc < 30 ? `<span class="uwaga">${kasa(zysk)} (${proc}%) mało</span>`
+      : `<span class="ok">${kasa(zysk)} (${proc}%)</span>`;
+    return `<tr><td>${esc(p.nazwa)}</td><td>${kasa(p.cena)}</td><td>${p.cenaZakupu ? kasa(p.cenaZakupu) : "?"}</td><td>${stan}</td>
+      <td>${p.aliexpress ? `<a href="${esc(p.aliexpress)}" target="_blank" rel="noopener">Sprawdź ↗</a>` : ""}<br><span class="mut">${esc(p.sprawdzono)}</span></td></tr>`;
+  }).join("");
+  $("lista").innerHTML = `
+    <p class="mut">Cena zakupu to to, co płacisz na AliExpress razem z wysyłką. Zmienisz ją w pliku <b>dostawcy.js</b>.
+    Pamiętaj, że Stripe pobiera ok. 1,5% + 0,25 € od każdej płatności.</p>
+    <table><tr><th>Produkt</th><th>Sprzedajesz</th><th>Kupujesz</th><th>Zysk na sztuce</th><th>AliExpress</th></tr>${wiersze}</table>`;
+}
+
+$("login").onsubmit = (e) => { e.preventDefault(); sessionStorage.setItem("haslo", $("haslo").value); wczytaj(); };
+$("odswiez").onclick = wczytaj;
+document.querySelector(".tabs").addEventListener("click", (e) => { if (e.target.dataset.t) { zakladka = e.target.dataset.t; pokaz(); } });
+$("lista").addEventListener("click", async (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.kopiuj) {
+    await navigator.clipboard.writeText(t.dataset.kopiuj);
+    t.textContent = "✓"; setTimeout(() => (t.textContent = "Kopiuj"), 1200);
+  }
+  const id = t.dataset.oznacz || t.dataset.cofnij;
+  if (id) {
+    const nrAli = t.dataset.oznacz ? $("nr-" + id).value.trim() || "bez numeru" : "";
+    t.disabled = true;
+    try { await api("POST", { platnosc: id, nrAli }); await wczytaj(); }
+    catch (err) { $("err").textContent = err.message; $("err").hidden = false; t.disabled = false; }
+  }
+});
+if (sessionStorage.getItem("haslo")) wczytaj();
+</script>
+</body>
+</html>

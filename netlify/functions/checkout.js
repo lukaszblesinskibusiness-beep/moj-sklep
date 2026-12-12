@@ -41,8 +41,10 @@ exports.handler = async (event) => {
     f.append(`line_items[${i}][price_data][unit_amount]`, grosze(p.cena));
     f.append(`line_items[${i}][price_data][product_data][name]`, p.nazwa);
   });
+  // Dla panelu zamówień: które produkty kupiono (id:ilość)
+  f.append("metadata[produkty]", pozycje.map(({ p, ile }) => `${p.id}:${ile}`).join(","));
   f.append("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
-  f.append("shipping_options[0][shipping_rate_data][display_name]", dostawa ? "Dostawa" : "Darmowa dostawa");
+  f.append("shipping_options[0][shipping_rate_data][display_name]", dostawa ? "Shipping" : "Free shipping");
   f.append("shipping_options[0][shipping_rate_data][fixed_amount][amount]", grosze(dostawa));
   f.append("shipping_options[0][shipping_rate_data][fixed_amount][currency]", waluta);
 

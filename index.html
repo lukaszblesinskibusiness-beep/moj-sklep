@@ -1,71 +1,75 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kocie Zabawki</title>
+  <title>Happy Cat Toys</title>
   <meta name="claude:search" content="Sklep internetowy z zabawkami dla kotów z listą produktów, koszykiem i formularzem zamówienia. Klient dodaje produkty do koszyka, widzi koszt dostawy i składa zamówienie. Jasny, zielony wygląd z kartami produktów." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="top">
     <div class="wrap top-inner">
-      <a href="#" class="logo" id="logo">Kocie Zabawki</a>
-      <button class="cart-btn" id="openCart" aria-label="Koszyk">
-        🛒 Koszyk <span class="badge" id="cartCount">0</span>
+      <a href="#" class="logo" id="logo">Happy Cat Toys</a>
+      <button class="cart-btn" id="openCart" aria-label="Cart">
+        🛒 Cart <span class="badge" id="cartCount">0</span>
       </button>
     </div>
   </header>
 
+  <div id="shopView">
   <section class="hero">
     <div class="wrap">
-      <h1>Zabawki, które pokocha Twój kot 🐾</h1>
-      <p>Naturalne zabawki, które zajmą głowę i łapki Twojego kota. Wysyłka do całej Europy, darmowa dostawa od 50 €.</p>
+      <h1>Toys your cat will love 🐾</h1>
+      <p>Toys that keep your cat's mind and paws busy. Shipping across Europe, free delivery from €50.</p>
     </div>
   </section>
 
   <main class="wrap">
     <div class="grid" id="products"></div>
   </main>
+  </div>
+
+  <main class="wrap" id="productView" hidden></main>
 
   <footer class="foot">
-    <div class="wrap">© <span id="year"></span> <span class="shop-name">Kocie Zabawki</span> · Kontakt: <a id="footEmail" href="#"></a></div>
+    <div class="wrap">© <span id="year"></span> <span class="shop-name">Happy Cat Toys</span> · <a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns</a> · <a href="/regulamin.html">Terms</a> · <a href="/impressum.html">Impressum</a> · Contact: <a id="footEmail" href="#"></a></div>
   </footer>
 
   <!-- Koszyk -->
   <div class="overlay" id="overlay" hidden></div>
   <aside class="drawer" id="drawer" aria-hidden="true">
     <div class="drawer-head">
-      <h2 id="drawerTitle">Koszyk</h2>
-      <button class="close" id="closeCart" aria-label="Zamknij">✕</button>
+      <h2 id="drawerTitle">Cart</h2>
+      <button class="close" id="closeCart" aria-label="Close">✕</button>
     </div>
 
     <div id="cartView">
       <ul class="cart-list" id="cartList"></ul>
       <div class="summary" id="summary"></div>
-      <button class="primary" id="payOnline">💳 Zapłać online</button>
+      <button class="primary" id="payOnline">💳 Pay online</button>
       <p class="pay-error" id="payError" hidden></p>
-      <p class="pay-icons">Karta · Apple Pay · Google Pay · PayPal · Klarna · Przelewy24 i inne</p>
-      <button class="link" id="toCheckout">lub zamów e-mailem i zapłać przelewem</button>
+      <p class="pay-icons">Card · Apple Pay · Google Pay · PayPal · Klarna and more</p>
+      <button class="link" id="toCheckout">or order by email and pay by bank transfer</button>
     </div>
 
     <form id="checkoutView" class="checkout" hidden>
-      <label>Imię i nazwisko<input name="imie" required /></label>
-      <label>E-mail<input name="email" type="email" required /></label>
-      <label>Telefon<input name="telefon" type="tel" /></label>
-      <label>Adres dostawy<textarea name="adres" rows="3" required></textarea></label>
-      <label>Uwagi do zamówienia<textarea name="uwagi" rows="2"></textarea></label>
+      <label>Full name<input name="imie" required /></label>
+      <label>Email<input name="email" type="email" required /></label>
+      <label>Phone<input name="telefon" type="tel" /></label>
+      <label>Shipping address<textarea name="adres" rows="3" required></textarea></label>
+      <label>Order notes<textarea name="uwagi" rows="2"></textarea></label>
       <div class="summary" id="summary2"></div>
-      <p class="note">Zamówienie trafi do sklepu e-mailem, a dane do przelewu dostaniesz w odpowiedzi.</p>
-      <button class="primary" type="submit">Zamawiam</button>
-      <button class="link" type="button" id="backToCart">← Wróć do koszyka</button>
+      <p class="note">Your order is sent to us by email, and we reply with bank transfer details.</p>
+      <button class="primary" type="submit">Place order</button>
+      <button class="link" type="button" id="backToCart">← Back to cart</button>
     </form>
 
     <div id="doneView" class="done" hidden>
       <div class="big">✅</div>
-      <h3>Dziękujemy!</h3>
-      <p>Otworzył się Twój program pocztowy z gotową wiadomością. Wyślij ją, aby potwierdzić zamówienie.</p>
-      <button class="primary" id="doneClose">Wróć do sklepu</button>
+      <h3>Thank you!</h3>
+      <p>Your email app opened with a ready message. Send it to confirm your order.</p>
+      <button class="primary" id="doneClose">Back to shop</button>
     </div>
   </aside>
 
