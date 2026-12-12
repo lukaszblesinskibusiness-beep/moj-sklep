@@ -18,9 +18,9 @@ $("footEmail").href = "mailto:" + SKLEP.email;
 $("products").innerHTML = PRODUKTY.map(
   (p) => `
   <article class="card">
-    <div class="img">${pic(p)}</div>
+    <a class="img" href="#produkt-${p.id}">${pic(p)}</a>
     <div class="body">
-      <h3>${p.nazwa}</h3>
+      <h3><a href="#produkt-${p.id}">${p.nazwa}</a></h3>
       <p>${p.opis}</p>
       <div class="row">
         <span class="price">${zl(p.cena)}</span>
@@ -30,7 +30,55 @@ $("products").innerHTML = PRODUKTY.map(
   </article>`
 ).join("");
 
-$("products").addEventListener("click", (e) => {
+// Strona produktu (otwiera się po kliknięciu w kafelek, adres: #produkt-1)
+function stronaProduktu() {
+  const m = location.hash.match(/^#produkt-(\d+)$/);
+  const p = m && PRODUKTY.find((x) => x.id == m[1]);
+  $("shopView").hidden = !!p;
+  $("productView").hidden = !p;
+  if (!p) {
+    document.title = SKLEP.nazwa;
+    return;
+  }
+  document.title = p.nazwa + " · " + SKLEP.nazwa;
+  const zdj = p.zdjecia && p.zdjecia.length ? p.zdjecia : [p.obrazek];
+  const autorzy = p.autorzy || [];
+  $("productView").innerHTML = `
+    <a href="#" class="back">← Wszystkie zabawki</a>
+    <div class="pp">
+      <div class="pp-gallery">
+        <div class="pp-main img">${pic({ ...p, obrazek: zdj[0] })}</div>
+        ${zdj.length > 1 ? `<div class="pp-thumbs">${zdj
+          .map((z, i) => `<button class="mini${i ? "" : " on"}" data-foto="${i}">${pic({ ...p, obrazek: z })}</button>`)
+          .join("")}</div>` : ""}
+        ${autorzy.length ? `<p class="credit">Zdjęcia poglądowe: ${autorzy.join(", ")}</p>` : ""}
+      </div>
+      <div class="pp-info">
+        <h1>${p.nazwa}</h1>
+        <div class="price">${zl(p.cena)}</div>
+        <p>${p.opis}</p>
+        <button class="add primary" data-id="${p.id}">Do koszyka</button>
+        ${p.zalety && p.zalety.length ? `<h2 class="pp-why">Dlaczego warto kupić?</h2>
+        <ul class="pp-pros">${p.zalety.map((z) => `<li>${z}</li>`).join("")}</ul>` : ""}
+        <ul class="pp-facts">
+          <li>🚚 Wysyłka do całej Europy</li>
+          <li>🎁 Darmowa dostawa od ${zl(SKLEP.darmowaDostawaOd)}</li>
+          <li>💳 Płatność kartą, Apple Pay, Google Pay i inne</li>
+        </ul>
+      </div>
+    </div>`;
+  $("productView").onclick = (e) => {
+    const b = e.target.closest("[data-foto]");
+    if (!b) return;
+    $("productView").querySelector(".pp-main").innerHTML = pic({ ...p, obrazek: zdj[b.dataset.foto] });
+    $("productView").querySelectorAll("[data-foto]").forEach((x) => x.classList.toggle("on", x === b));
+  };
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", stronaProduktu);
+stronaProduktu();
+
+document.body.addEventListener("click", (e) => {
   const id = e.target.dataset.id;
   if (!id) return;
   koszyk[id] = (koszyk[id] || 0) + 1;
