@@ -154,11 +154,12 @@ $("payOnline").onclick = async () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ koszyk }),
     });
-    const d = await r.json();
+    const d = await r.json().catch(() => ({ error: "Serwer płatności nie odpowiada (kod " + r.status + ")" }));
     if (!r.ok || !d.url) throw new Error(d.error || "Błąd płatności");
     window.location.href = d.url;
   } catch (err) {
-    toast("Płatność online chwilowo niedostępna. Spróbuj zamówić e-mailem.");
+    console.error("Płatność:", err);
+    toast("Płatność online chwilowo niedostępna: " + err.message, 8000);
     btn.disabled = false;
     btn.textContent = "💳 Zapłać online";
   }
@@ -178,11 +179,11 @@ if (new URLSearchParams(location.search).get("platnosc") === "ok") {
 }
 
 let tId;
-function toast(t) {
+function toast(t, ms = 1600) {
   $("toast").textContent = t;
   $("toast").classList.add("show");
   clearTimeout(tId);
-  tId = setTimeout(() => $("toast").classList.remove("show"), 1600);
+  tId = setTimeout(() => $("toast").classList.remove("show"), ms);
 }
 
 document.addEventListener("keydown", (e) => e.key === "Escape" && zamknij());
