@@ -51,13 +51,15 @@ function stronaProduktu() {
         ${zdj.length > 1 ? `<div class="pp-thumbs">${zdj
           .map((z, i) => `<button class="mini${i ? "" : " on"}" data-foto="${i}">${pic({ ...p, obrazek: z })}</button>`)
           .join("")}</div>` : ""}
-        ${autorzy.length ? `<p class="credit">Zdjęcia poglądowe: ${autorzy.join(", ")} / Unsplash</p>` : ""}
+        ${autorzy.length ? `<p class="credit">Zdjęcia poglądowe: ${autorzy.join(", ")}</p>` : ""}
       </div>
       <div class="pp-info">
         <h1>${p.nazwa}</h1>
         <div class="price">${zl(p.cena)}</div>
         <p>${p.opis}</p>
         <button class="add primary" data-id="${p.id}">Do koszyka</button>
+        ${p.zalety && p.zalety.length ? `<h2 class="pp-why">Dlaczego warto kupić?</h2>
+        <ul class="pp-pros">${p.zalety.map((z) => `<li>${z}</li>`).join("")}</ul>` : ""}
         <ul class="pp-facts">
           <li>🚚 Wysyłka do całej Europy</li>
           <li>🎁 Darmowa dostawa od ${zl(SKLEP.darmowaDostawaOd)}</li>

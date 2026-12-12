@@ -71,3 +71,7 @@ a.img{text-decoration:none;color:inherit}
 .pp-info .add{padding:14px;font-size:1.05rem}
 .pp-facts{list-style:none;padding:0;margin:20px 0 0;color:var(--mut);line-height:2}
 @media(max-width:720px){.pp{grid-template-columns:1fr;gap:16px}.back{margin-top:16px}}
+.pp-why{font-size:1.15rem;margin:24px 0 8px}
+.pp-pros{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.pp-pros li{position:relative;padding-left:26px;line-height:1.5}
+.pp-pros li::before{content:"✓";position:absolute;left:0;color:var(--c);font-weight:800}
