@@ -1,12 +1,13 @@
 // ============================================================
-//  DANE SPRZEDAWCY — wymagane prawem na stronach Regulamin i Zwroty.
+//  DANE SPRZEDAWCY — wymagane prawem na stronach Regulamin, Zwroty i Impressum.
 //  Wpisz swoje dane w miejsce tekstów w nawiasach [ ].
 // ============================================================
 const FIRMA = {
   nazwa: "Łukasz Blesiński",
-  adres: "[Ulica i numer, kod pocztowy, miasto, kraj]",
-  nip: "[NIP, jeśli masz firmę — albo usuń tę linijkę]",
-  adresZwrotow: "[Adres, na który klient odsyła zwrot — zwykle Twój adres]",
+  adres: "Zum Alten Strandbad 13, 13587 Berlin, Deutschland",
+  nip: "",          // Steuernummer lub USt-IdNr., gdy będzie Gewerbe
+  maleFirmy: "",    // wpisz "tak", jeśli wybierzesz Kleinunternehmer (§ 19 UStG)
+  adresZwrotow: "Łukasz Blesiński, Zum Alten Strandbad 13, 13587 Berlin, Deutschland",
   dniDostawy: "7–20 dni roboczych",
 };
 
