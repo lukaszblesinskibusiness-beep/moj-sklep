@@ -7,7 +7,7 @@
 //  - obrazek: link do zdjęcia LUB emoji (np. "🧺")
 // ============================================================
 const PRODUKTY = [
-  { id: 1, nazwa: "Wędka z naturalnymi piórami", cena: 19.9, opis: "Zestaw 7 wędek: drewniane kije, mocne linki i naturalne pióra. Kot poluje, a Ty się bawisz razem z nim.", obrazek: "img/wedka.svg" },
+  { id: 1, nazwa: "Wędki z naturalnymi piórami (7 szt.)", cena: 19.9, opis: "Zestaw 7 wędek: drewniane kije, mocne linki i naturalne pióra. Kot poluje, a Ty się bawisz razem z nim.", obrazek: "img/wedka.svg" },
   { id: 2, nazwa: "Poduszki z kocimiętką (3 szt.)", cena: 12.9, opis: "Zestaw 3 miękkich poduszek do kopania, wypełnionych kocimiętką. Rozbudzają nawet leniuchy.", obrazek: "img/poduszka.svg" },
   { id: 3, nazwa: "Mata węchowa", cena: 19.9, opis: "Schowaj smakołyki w zakamarkach maty. Kot szuka nosem i łapką, uspokaja się i nie nudzi.", obrazek: "img/mata.svg" },
   { id: 4, nazwa: "Interaktywna piłka samotoczka", cena: 19.9, opis: "Sama się toczy i odbija, ładowana przez USB. Zabawa, gdy jesteś poza domem.", obrazek: "img/pilka.svg" },
