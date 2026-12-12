@@ -1,4 +1,4 @@
-const zl = (n) => n.toLocaleString("pl-PL", { style: "currency", currency: (SKLEP.waluta || "eur").toUpperCase() });
+const zl = (n) => n.toLocaleString("en-IE", { style: "currency", currency: (SKLEP.waluta || "eur").toUpperCase() });
 const $ = (id) => document.getElementById(id);
 const isUrl = (s) => /^(https?:)?\/\/|\.(jpe?g|png|webp|gif|svg)$/i.test(s);
 const pic = (p) => (isUrl(p.obrazek) ? `<img src="${p.obrazek}" alt="${p.nazwa}">` : p.obrazek);
@@ -24,7 +24,7 @@ $("products").innerHTML = PRODUKTY.map(
       <p>${p.opis}</p>
       <div class="row">
         <span class="price">${zl(p.cena)}</span>
-        <button class="add" data-id="${p.id}">Do koszyka</button>
+        <button class="add" data-id="${p.id}">Add to cart</button>
       </div>
     </div>
   </article>`
@@ -36,7 +36,7 @@ $("products").addEventListener("click", (e) => {
   koszyk[id] = (koszyk[id] || 0) + 1;
   zapisz();
   odswiez();
-  toast("Dodano do koszyka ✓");
+  toast("Added to cart ✓");
 });
 
 function pozycje() {
@@ -55,10 +55,10 @@ function podsumowanieHTML() {
   const s = sumy();
   const brakuje = SKLEP.darmowaDostawaOd - s.produkty;
   return `
-    <div><span>Produkty</span><span>${zl(s.produkty)}</span></div>
-    <div><span>Dostawa</span><span>${s.dostawa ? zl(s.dostawa) : "gratis"}</span></div>
-    ${s.dostawa ? `<div><small>Do darmowej dostawy brakuje ${zl(brakuje)}</small></div>` : ""}
-    <div class="total"><span>Razem</span><span>${zl(s.razem)}</span></div>`;
+    <div><span>Products</span><span>${zl(s.produkty)}</span></div>
+    <div><span>Shipping</span><span>${s.dostawa ? zl(s.dostawa) : "free"}</span></div>
+    ${s.dostawa ? `<div><small>Add ${zl(brakuje)} more for free shipping</small></div>` : ""}
+    <div class="total"><span>Total</span><span>${zl(s.razem)}</span></div>`;
 }
 
 function odswiez() {
@@ -70,14 +70,14 @@ function odswiez() {
           ({ p, ile }) => `
       <li>
         <div class="mini">${pic(p)}</div>
-        <div class="info">${p.nazwa}<br><small>${zl(p.cena)} / szt.</small></div>
+        <div class="info">${p.nazwa}<br><small>${zl(p.cena)} each</small></div>
         <div class="qty">
           <button data-minus="${p.id}">−</button><span>${ile}</span><button data-plus="${p.id}">+</button>
         </div>
       </li>`
         )
         .join("")
-    : `<li class="empty">Koszyk jest pusty</li>`;
+    : `<li class="empty">Your cart is empty</li>`;
   $("summary").innerHTML = lista.length ? podsumowanieHTML() : "";
   $("summary2").innerHTML = podsumowanieHTML();
   $("toCheckout").disabled = $("payOnline").disabled = !lista.length;
@@ -96,7 +96,7 @@ function widok(nazwa) {
   $("cartView").hidden = nazwa !== "cart";
   $("checkoutView").hidden = nazwa !== "checkout";
   $("doneView").hidden = nazwa !== "done";
-  $("drawerTitle").textContent = { cart: "Koszyk", checkout: "Twoje dane", done: "Gotowe" }[nazwa];
+  $("drawerTitle").textContent = { cart: "Cart", checkout: "Your details", done: "Done" }[nazwa];
 }
 function otworz() {
   widok("cart");
@@ -120,22 +120,22 @@ $("checkoutView").addEventListener("submit", (e) => {
   const d = Object.fromEntries(new FormData(e.target));
   const s = sumy();
   const tresc = [
-    "NOWE ZAMÓWIENIE",
+    "NEW ORDER",
     "",
     ...pozycje().map(({ p, ile }) => `- ${p.nazwa} x ${ile} = ${zl(p.cena * ile)}`),
     "",
-    `Produkty: ${zl(s.produkty)}`,
-    `Dostawa: ${s.dostawa ? zl(s.dostawa) : "gratis"}`,
-    `RAZEM: ${zl(s.razem)}`,
+    `Products: ${zl(s.produkty)}`,
+    `Shipping: ${s.dostawa ? zl(s.dostawa) : "free"}`,
+    `TOTAL: ${zl(s.razem)}`,
     "",
-    `Imię i nazwisko: ${d.imie}`,
-    `E-mail: ${d.email}`,
-    `Telefon: ${d.telefon || "-"}`,
-    `Adres: ${d.adres}`,
-    `Uwagi: ${d.uwagi || "-"}`,
+    `Name: ${d.imie}`,
+    `Email: ${d.email}`,
+    `Phone: ${d.telefon || "-"}`,
+    `Address: ${d.adres}`,
+    `Notes: ${d.uwagi || "-"}`,
   ].join("\n");
   window.location.href =
-    `mailto:${SKLEP.email}?subject=${encodeURIComponent("Zamówienie — " + d.imie)}&body=${encodeURIComponent(tresc)}`;
+    `mailto:${SKLEP.email}?subject=${encodeURIComponent("Order — " + d.imie)}&body=${encodeURIComponent(tresc)}`;
   koszyk = {};
   zapisz();
   odswiez();
@@ -147,7 +147,7 @@ $("checkoutView").addEventListener("submit", (e) => {
 $("payOnline").onclick = async () => {
   const btn = $("payOnline");
   btn.disabled = true;
-  btn.textContent = "Przekierowuję do płatności…";
+  btn.textContent = "Redirecting to payment…";
   $("payError").hidden = true;
   try {
     const r = await fetch("/.netlify/functions/checkout", {
@@ -155,15 +155,15 @@ $("payOnline").onclick = async () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ koszyk }),
     });
-    const d = await r.json().catch(() => ({ error: "Serwer płatności nie odpowiada (kod " + r.status + ")" }));
-    if (!r.ok || !d.url) throw new Error(d.error || "Błąd płatności");
+    const d = await r.json().catch(() => ({ error: "Payment server is not responding (code " + r.status + ")" }));
+    if (!r.ok || !d.url) throw new Error(d.error || "Payment error");
     window.location.href = d.url;
   } catch (err) {
     console.error("Płatność:", err);
-    $("payError").textContent = "Płatność online chwilowo niedostępna: " + err.message;
+    $("payError").textContent = "Online payment is temporarily unavailable. Please try again later.";
     $("payError").hidden = false;
     btn.disabled = false;
-    btn.textContent = "💳 Zapłać online";
+    btn.textContent = "💳 Pay online";
   }
 };
 
@@ -176,7 +176,7 @@ if (new URLSearchParams(location.search).get("platnosc") === "ok") {
     otworz();
     widok("done");
     document.querySelector("#doneView p").textContent =
-      "Płatność przyjęta. Potwierdzenie wysłaliśmy na Twój e-mail.";
+      "Payment received. We have sent a confirmation to your email.";
   }, 0);
 }
 
