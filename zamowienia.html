@@ -58,6 +58,21 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const kasa = (n, w = "eur") => Number(n).toLocaleString("pl-PL", { style: "currency", currency: w.toUpperCase() });
 const KRAJE = new Intl.DisplayNames(["pl"], { type: "region" });
+const KRAJE_EN = new Intl.DisplayNames(["en"], { type: "region" });
+// Bez polskich i niemieckich znaków, bo formularz AliExpress ich nie lubi
+const ascii = (s) => String(s ?? "").replace(/ł/g, "l").replace(/Ł/g, "L").replace(/ß/g, "ss")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function caly(z) {
+  const a = z.klient.adres || {};
+  return ascii([
+    z.klient.imie,
+    [a.line1, a.line2].filter(Boolean).join(", "),
+    [a.postal_code, a.city].filter(Boolean).join(" "),
+    a.state,
+    a.country ? KRAJE_EN.of(a.country) : "",
+    z.klient.telefon,
+  ].filter(Boolean).join("\n"));
+}
 let dane = null, zakladka = "nowe";
 
 async function api(metoda, body) {
@@ -104,6 +119,7 @@ function karta(z) {
     ${z.zwrot ? `<p class="uwaga">Pieniądze zostały zwrócone klientowi. Nie wysyłaj.</p>` : ""}
     ${pozycje}
     <div class="adres">
+      <button class="btn sec" style="width:100%;margin-bottom:8px" data-kopiuj="${esc(caly(z))}" data-etykieta="📋 Kopiuj cały adres klienta">📋 Kopiuj cały adres klienta</button>
       ${pole("Imię i nazwisko", z.klient.imie)}
       ${pole("Ulica", [a.line1, a.line2].filter(Boolean).join(", "))}
       ${pole("Kod pocztowy", a.postal_code)}
@@ -156,7 +172,8 @@ $("lista").addEventListener("click", async (e) => {
   if (!t) return;
   if (t.dataset.kopiuj) {
     await navigator.clipboard.writeText(t.dataset.kopiuj);
-    t.textContent = "✓"; setTimeout(() => (t.textContent = "Kopiuj"), 1200);
+    const stary = t.dataset.etykieta || "Kopiuj";
+    t.textContent = "✓ Skopiowano"; setTimeout(() => (t.textContent = stary), 1200);
   }
   const id = t.dataset.oznacz || t.dataset.cofnij;
   if (id) {
