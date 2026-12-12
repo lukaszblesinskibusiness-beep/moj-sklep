@@ -13,6 +13,7 @@ const DOSTAWCY = {
   2: { aliexpress: "https://www.aliexpress.us/item/3256812290381288.html", wariant: "Zestaw 3 poduszek. Cena zakupu szacunkowa, sprawdź", cenaZakupu: 6, sprawdzono: "" },
   3: { aliexpress: "https://www.aliexpress.us/item/3256812537900018.html", wariant: "Do sprawdzenia", cenaZakupu: 8.2, sprawdzono: "" },
   4: { aliexpress: "https://www.aliexpress.us/item/3256809902784141.html", wariant: "Do sprawdzenia", cenaZakupu: 3.7, sprawdzono: "" },
+  5: { aliexpress: "https://www.aliexpress.us/item/3256810490406099.html", wariant: "Do sprawdzenia: wersja ładowana USB. Cena zakupu szacunkowa", cenaZakupu: 6, sprawdzono: "" },
 };
 
 if (typeof module !== "undefined") module.exports = { DOSTAWCY };
