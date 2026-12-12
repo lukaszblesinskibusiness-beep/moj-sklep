@@ -28,7 +28,7 @@ const PRODUKTY = [
 
 // Dane sklepu
 const SKLEP = {
-  nazwa: "Kocie Zabawki",
+  nazwa: "Happy Cat Toys",
   email: "lukaszblesinskibusiness@gmail.com", // e-mail, na który przychodzą zamówienia
   waluta: "eur",
   kosztDostawy: 4.9,
