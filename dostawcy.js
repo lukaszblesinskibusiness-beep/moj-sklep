@@ -9,7 +9,7 @@
 //  a panel /zamowienia.html pokaże Ci nowy zysk na każdej sztuce.
 // ============================================================
 const DOSTAWCY = {
-  1: { aliexpress: "https://www.aliexpress.com/item/1005003943221563.html", wariant: "Do sprawdzenia: zestaw 7 wędek", cenaZakupu: 12.5, sprawdzono: "" },
+  1: { aliexpress: "https://www.aliexpress.com/item/1005003943221563.html", wariant: "Zestaw 7 wędek (sprzedajemy jako zestaw za 19,90 €)", cenaZakupu: 12.5, sprawdzono: "" },
   2: { aliexpress: "https://www.aliexpress.us/item/3256812290381288.html", wariant: "Do sprawdzenia: 3 poduszki z kocimiętką", cenaZakupu: 0, sprawdzono: "" },
   3: { aliexpress: "https://www.aliexpress.us/item/3256812537900018.html", wariant: "Do sprawdzenia", cenaZakupu: 8.2, sprawdzono: "" },
   4: { aliexpress: "https://www.aliexpress.us/item/3256809902784141.html", wariant: "Do sprawdzenia", cenaZakupu: 3.7, sprawdzono: "" },

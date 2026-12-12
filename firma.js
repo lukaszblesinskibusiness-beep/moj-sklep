@@ -3,7 +3,7 @@
 //  Wpisz swoje dane w miejsce tekstów w nawiasach [ ].
 // ============================================================
 const FIRMA = {
-  nazwa: "[Imię i nazwisko lub nazwa firmy]",
+  nazwa: "Łukasz Blesiński",
   adres: "[Ulica i numer, kod pocztowy, miasto, kraj]",
   nip: "[NIP, jeśli masz firmę — albo usuń tę linijkę]",
   adresZwrotow: "[Adres, na który klient odsyła zwrot — zwykle Twój adres]",
