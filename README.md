@@ -25,5 +25,8 @@ Metody płatności włączasz w panelu Stripe: Settings → Payment methods.
 Płatności wymagają darmowego hostingu Netlify (GitHub Pages nie wystarczy):
 1. Na netlify.com: „Add new site” → „Import from GitHub” → wybierz to repozytorium.
 2. W Site settings → Environment variables dodaj `STRIPE_SECRET_KEY` = Twój klucz tajny ze Stripe
-   (Developers → API keys). Na start użyj klucza testowego `sk_test_...`.
+   (Developers → API keys → **Secret key**). Na start użyj klucza testowego `sk_test_...`.
+   Uwaga: klucz `pk_...` (Publishable key) tu NIE działa.
+   Po każdej zmianie klucza zrób ponowne wdrożenie: Deploys → Trigger deploy.
+4. Test: otwórz `https://<adres-sklepu>/.netlify/functions/checkout` — powinno być „Płatności działają”.
 3. Klucza tajnego nigdy nie wklejaj do plików w repozytorium.
