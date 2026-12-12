@@ -42,13 +42,22 @@ exports.handler = async (event) => {
   f.append("shipping_options[0][shipping_rate_data][fixed_amount][amount]", grosze(dostawa));
   f.append("shipping_options[0][shipping_rate_data][fixed_amount][currency]", waluta);
 
-  const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: f,
-  });
-  const d = await r.json();
-  if (!r.ok) return json(502, { error: d.error?.message || "Błąd Stripe" });
+  let r, d;
+  try {
+    r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key.trim()}`, "Content-Type": "application/x-www-form-urlencoded" },
+      body: f,
+    });
+    d = await r.json();
+  } catch (e) {
+    console.error("Stripe niedostępny:", e);
+    return json(502, { error: "Brak połączenia ze Stripe" });
+  }
+  if (!r.ok) {
+    console.error("Błąd Stripe:", d.error);
+    return json(502, { error: d.error?.message || "Błąd Stripe" });
+  }
   return json(200, { url: d.url });
 };
 
