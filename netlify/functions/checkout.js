@@ -11,6 +11,7 @@ exports.handler = async (event) => {
   if (!test && event.httpMethod !== "POST") return { statusCode: 405, body: "" };
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return json(500, { error: "Brak klucza Stripe (STRIPE_SECRET_KEY)" });
+  if (key.trim().startsWith("pk_")) return json(500, { error: "W Netlify jest klucz publiczny (pk_...). Wpisz tajny klucz ze Stripe (sk_...) i wdróż ponownie." });
 
   let koszyk;
   if (test) koszyk = { [PRODUKTY[0].id]: 1 };
