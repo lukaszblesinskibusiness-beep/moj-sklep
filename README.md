@@ -38,3 +38,14 @@ Płatności wymagają darmowego hostingu Netlify (GitHub Pages nie wystarczy):
 3. W Netlify podmień `STRIPE_SECRET_KEY` na ten klucz i zrób ponowne wdrożenie.
 4. Test: `https://<adres-sklepu>/.netlify/functions/checkout` pokaże „tryb: prawdziwe płatności”.
    Od tej chwili karty klientów są obciążane naprawdę. Karta testowa 4242… już nie zadziała.
+
+## Zamówienia z AliExpress (półautomat)
+Gdy klient zapłaci, Stripe wysyła Ci e-mail. Wtedy:
+1. Otwórz `https://<adres-sklepu>/zamowienia.html` i wpisz hasło panelu.
+2. Przy każdej zabawce kliknij **Zamów na AliExpress**, a adres klienta skopiuj przyciskami **Kopiuj** do formularza na AliExpress.
+3. Wpisz numer zamówienia z AliExpress i kliknij **Oznacz jako zamówione**.
+
+Ustawienie (raz): w Netlify → Site configuration → Environment variables dodaj `ADMIN_HASLO` = Twoje hasło do panelu, potem Deploys → Trigger deploy.
+
+- Linki do ofert i ceny zakupu: plik `dostawcy.js` (klienci go nie widzą). Zakładka **Ceny i zysk** w panelu pokazuje zysk na każdej zabawce.
+- Twoje dane sprzedawcy na stronach Regulamin i Zwroty: plik `firma.js`.

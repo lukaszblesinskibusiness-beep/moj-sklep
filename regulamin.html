@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regulamin sklepu · Kocie Zabawki</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="/" class="logo"><span data-sklep="nazwa">Kocie Zabawki</span></a>
+      <a href="/" class="cart-btn" style="text-decoration:none">← Wróć do sklepu</a>
+    </div>
+  </header>
+  <main class="wrap tekst">
+    <h1>Regulamin sklepu</h1>
+
+    <h2>1. Kto sprzedaje</h2>
+    <p>Sklep internetowy <span data-sklep="nazwa"></span> prowadzi: <b data-firma="nazwa"></b>, <span data-firma="adres"></span><span data-opcjonalne>, NIP: <span data-firma="nip"></span></span>.
+    Kontakt: <span data-sklep="email"></span>.</p>
+
+    <h2>2. Zamówienia</h2>
+    <p>Wybierasz zabawki, dodajesz je do koszyka i płacisz online. Umowa sprzedaży zostaje zawarta w chwili, gdy płatność się powiedzie.
+    Potwierdzenie zamówienia dostajesz e-mailem.</p>
+
+    <h2>3. Ceny i płatności</h2>
+    <p>Ceny podane są w euro i są cenami końcowymi. Koszt dostawy widać w koszyku przed zapłatą.
+    Płatności obsługuje firma Stripe (karta, Apple Pay, Google Pay, Przelewy24 i inne). Sklep nie widzi ani nie przechowuje danych Twojej karty.</p>
+
+    <h2>4. Dostawa</h2>
+    <p>Zasady, czas i koszt dostawy opisuje strona <a href="/dostawa.html">Dostawa</a>.</p>
+
+    <h2>5. Odstąpienie od umowy, zwroty i reklamacje</h2>
+    <p>Jako konsument masz 14 dni na odstąpienie od umowy bez podania przyczyny oraz 2 lata na reklamację.
+    Szczegóły i wzór oświadczenia są na stronie <a href="/zwroty.html">Zwroty i reklamacje</a>.</p>
+
+    <h2>6. Dane osobowe</h2>
+    <p>Twoje imię, adres, e-mail i telefon wykorzystujemy tylko do realizacji zamówienia: przekazujemy je dostawcy, który wysyła paczkę, oraz firmie Stripe, która obsługuje płatność.
+    Nie wysyłamy reklam bez Twojej zgody. Masz prawo wglądu do swoich danych, ich poprawienia i usunięcia: napisz na <span data-sklep="email"></span>.</p>
+
+    <h2>7. Spory</h2>
+    <p>W razie sporu możesz skorzystać z pomocy rzecznika konsumentów albo Inspekcji Handlowej. Prawem właściwym jest prawo polskie,
+    co nie odbiera Ci ochrony, którą daje prawo kraju, w którym mieszkasz.</p>
+
+  </main>
+  <footer class="foot">
+    <div class="wrap"><a href="/dostawa.html">Dostawa</a> · <a href="/zwroty.html">Zwroty i reklamacje</a> · <a href="/regulamin.html">Regulamin</a> · Kontakt: <span data-sklep="email"></span></div>
+  </footer>
+  <script src="produkty.js"></script>
+  <script src="firma.js"></script>
+</body>
+</html>
