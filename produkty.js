@@ -120,8 +120,8 @@ const PRODUKTY = [
   {
     id: 4, nazwa: "Self-Rolling Smart Ball", cena: 19.9,
     opis: "Rolls and bounces on its own, USB rechargeable. Fun for your cat even when you are out.",
-    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S145ce078b40941c6bcfa1fa9b187f2f6G.jpg",
-    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S145ce078b40941c6bcfa1fa9b187f2f6G.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sa17c712c44cc418f9be62552c815e5caJ.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sd2d8989ffda74e75ae02fd8726e049ddd.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sdb4bb5055c0f4a53b19855161819bda39.jpg", "https://images.unsplash.com/photo-1716487621020-462aa91a6af6?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1669891340245-5b787bb7fa70?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1516750105099-4b8a83e217ee?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1669895968313-ea3eea70e09c?w=900&q=80&auto=format&fit=crop"],
+    obrazek: "https://images.unsplash.com/photo-1716487621020-462aa91a6af6?w=900&q=80&auto=format&fit=crop",
+    zdjecia: ["https://images.unsplash.com/photo-1716487621020-462aa91a6af6?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1669891340245-5b787bb7fa70?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1516750105099-4b8a83e217ee?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1669895968313-ea3eea70e09c?w=900&q=80&auto=format&fit=crop"],
     autorzy: ["Edgar Pimenta", "Anastasiya D", "Kim Davies (Unsplash)"],
     zalety: [
       "Play even when you are not home: the ball rolls by itself and changes direction.",
