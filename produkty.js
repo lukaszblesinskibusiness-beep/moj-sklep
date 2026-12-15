@@ -361,7 +361,7 @@ const PRODUKTY = [
 
 // Dane sklepu
 const SKLEP = {
-  nazwa: "Happy Cat Toys",
+  nazwa: "Purr Family",
   email: "lukaszblesinskibusiness@gmail.com", // e-mail, na który przychodzą zamówienia
   waluta: "eur",
   kosztDostawy: 4.9,
