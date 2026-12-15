@@ -17,21 +17,21 @@
 // ============================================================
 const PRODUKTY = [
   {
-    id: 1, nazwa: "Natural Feather Cat Wands (set of 7)", cena: 19.9,
-    opis: "A set of 7 wands with wooden sticks, strong strings and natural feathers. Your cat hunts, and you get to play along.",
-    obrazek: "https://images.unsplash.com/photo-1638826595775-e2eae86cda8e?w=900&q=80&auto=format&fit=crop",
-    zdjecia: ["https://images.unsplash.com/photo-1638826595775-e2eae86cda8e?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031533-e67a73ccd700?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1744710835733-936ab49ee0b4?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031547-ddd3d03efc9d?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1790180553751-76a25779b98c?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1718975463952-a7ca7d2c7daf?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1572513736580-4ed300379b05?w=900&q=80&auto=format&fit=crop"],
+    id: 1, nazwa: "Feather Cat Wands (set of 5)", cena: 19.9,
+    opis: "A set of 5 colourful feather wands with little bells. Your cat hunts, and you get to play along.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sa22d65b5dffa4a459f965ad669474a0ak.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sa22d65b5dffa4a459f965ad669474a0ak.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S6379a791bdeb426ca316e5b84720e9d7L.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf115cb7d6f1443e6a1a68ce37d3e712b3.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sbdddc4e421164fab828858a412071f18y.jpg", "https://images.unsplash.com/photo-1638826595775-e2eae86cda8e?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031533-e67a73ccd700?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1744710835733-936ab49ee0b4?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031547-ddd3d03efc9d?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1790180553751-76a25779b98c?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1718975463952-a7ca7d2c7daf?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1572513736580-4ed300379b05?w=900&q=80&auto=format&fit=crop"],
     autorzy: ["Piotr Musioł", "Anna Krylova", "Tatyana Rubleva", "Dmytro Koplyk", "Valent Lau", "Amanda Yum (Unsplash)"],
     zalety: [
       "Wakes up the hunter: the feathers move like a real bird, so your cat stalks, jumps and pounces.",
       "Playing together strengthens the bond between you and your cat.",
       "Great exercise for indoor cats that move too little and gain weight easily.",
-      "Seven different wands in one set, so there is always a fresh one when another wears out.",
-      "Wooden sticks and strong strings stand up to even wild play.",
+      "Five different wands in one set, so there is always a fresh one when another wears out.",
+      "Light, sturdy sticks and a bell that jingles with every move.",
     ],
     opisDlugi: [
-      "Cats are born hunters, and a feather on a string is the closest thing to a real bird. Each wand has a wooden stick, a strong string and natural feathers at the end, so you can make it flutter, hide and fly just out of reach.",
-      "With seven different wands in one set you can switch toys every few days. A 'new' toy keeps your cat curious, and you always have a spare when one gets chewed.",
+      "Cats are born hunters, and a feather on a wand is the closest thing to a real bird. Each wand has colourful feathers and a small bell, so you can make it flutter, jingle and fly just out of reach.",
+      "With five different wands in one set you can switch toys every few days. A 'new' toy keeps your cat curious, and you always have a spare when one gets chewed.",
     ],
     jakUzywac: [
       "Move the feather slowly along the floor, then let it hide behind a chair or a door.",
@@ -40,20 +40,20 @@ const PRODUKTY = [
       "Play 10 to 15 minutes, once or twice a day.",
     ],
     szczegoly: [
-      ["In the box", "7 feather wands"],
-      ["Materials", "Wooden sticks, strings, natural feathers"],
+      ["In the box", "5 feather wands with bells"],
+      ["Materials", "Plastic sticks, feathers, metal bells"],
       ["Best for", "Kittens and adult cats, indoor cats"],
     ],
     faq: [
-      ["Can I leave the wand with my cat?", "No. Wands are for playing together. Put them away after play so your cat cannot chew or swallow the string."],
-      ["What if a feather falls off?", "That happens with wild hunters. You have six more wands in the set, so the fun goes on."],
+      ["Can I leave the wand with my cat?", "No. Wands are for playing together. Put them away after play so your cat cannot chew off feathers or the bell."],
+      ["What if a feather falls off?", "That happens with wild hunters. You have four more wands in the set, so the fun goes on."],
     ],
   },
   {
     id: 2, nazwa: "Catnip Kicker Pillows (set of 3)", cena: 12.9,
     opis: "Three soft kicker pillows filled with catnip. They wake up even the laziest cats.",
-    obrazek: "https://images.unsplash.com/photo-1647235861707-006ae4392464?w=900&q=80&auto=format&fit=crop",
-    zdjecia: ["https://images.unsplash.com/photo-1647235861707-006ae4392464?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1795944366732-c14bd512fd27?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1570450466756-c1c0bc431719?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1736331552081-e716cfe8cf25?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1674424489764-7c5563105c34?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1658374143314-819920e8fc3b?w=900&q=80&auto=format&fit=crop"],
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S89012a38527c42e4922f8aebb99b6179I.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S89012a38527c42e4922f8aebb99b6179I.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S01fe66d42c8449b193bfddcddfe5128eN.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S8285f7d00e684dd695afc191f7440e7eO.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S4b6a3520c88d4800812068cd9ae02ddfw.jpg", "https://images.unsplash.com/photo-1647235861707-006ae4392464?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1795944366732-c14bd512fd27?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1570450466756-c1c0bc431719?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1736331552081-e716cfe8cf25?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1674424489764-7c5563105c34?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1658374143314-819920e8fc3b?w=900&q=80&auto=format&fit=crop"],
     autorzy: ["Akira Cake", "Johan Saenz", "Nina Mercado", "Tatyana Rubleva", "Francesca Pieleanu", "Long Nguyen (Unsplash)"],
     zalety: [
       "Perfect for bunny-kicking with the back legs, your cat's favourite play-fight move.",
@@ -84,9 +84,9 @@ const PRODUKTY = [
   },
   {
     id: 3, nazwa: "Snuffle Mat", cena: 19.9,
-    opis: "Hide treats in the folds of the mat. Your cat searches with nose and paws, calms down and never gets bored.",
-    obrazek: "https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900",
-    zdjecia: ["https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.pexels.com/photos/41356156/pexels-photo-41356156.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.unsplash.com/photo-1577349516274-37ff88a53627?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1765603732941-1a839b7f1d44?w=900&q=80&auto=format&fit=crop", "img/mata.svg"],
+    opis: "Hide treats in the soft folds of this round mat. Your cat searches with nose and paws, calms down and never gets bored.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S2a18e58a44234c43bf878c47741836b0d.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S2a18e58a44234c43bf878c47741836b0d.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S02f97d73dbac4522826cde765bd6f63bk.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S883327b71a8a4ae39549bf69834827902.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sac7b5434f3bd490d95c9249d1082ed24r.jpg", "https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.pexels.com/photos/41356156/pexels-photo-41356156.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.unsplash.com/photo-1577349516274-37ff88a53627?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1765603732941-1a839b7f1d44?w=900&q=80&auto=format&fit=crop"],
     autorzy: ["Helena Jankovičová Kováčová (Pexels)", "Anastasiia Rozumna (Unsplash)", "Zhen Yao (Unsplash)"],
     zalety: [
       "Turns mealtime into a hunt: your cat finds treats with nose and paws, just like in the wild.",
@@ -120,8 +120,8 @@ const PRODUKTY = [
   {
     id: 4, nazwa: "Self-Rolling Smart Ball", cena: 19.9,
     opis: "Rolls and bounces on its own, USB rechargeable. Fun for your cat even when you are out.",
-    obrazek: "https://images.unsplash.com/photo-1716487621020-462aa91a6af6?w=900&q=80&auto=format&fit=crop",
-    zdjecia: ["https://images.unsplash.com/photo-1716487621020-462aa91a6af6?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1669891340245-5b787bb7fa70?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1516750105099-4b8a83e217ee?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1669895968313-ea3eea70e09c?w=900&q=80&auto=format&fit=crop"],
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S145ce078b40941c6bcfa1fa9b187f2f6G.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S145ce078b40941c6bcfa1fa9b187f2f6G.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sa17c712c44cc418f9be62552c815e5caJ.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sd2d8989ffda74e75ae02fd8726e049ddd.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sdb4bb5055c0f4a53b19855161819bda39.jpg", "https://images.unsplash.com/photo-1716487621020-462aa91a6af6?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1669891340245-5b787bb7fa70?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1516750105099-4b8a83e217ee?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1669895968313-ea3eea70e09c?w=900&q=80&auto=format&fit=crop"],
     autorzy: ["Edgar Pimenta", "Anastasiya D", "Kim Davies (Unsplash)"],
     zalety: [
       "Play even when you are not home: the ball rolls by itself and changes direction.",
@@ -154,9 +154,9 @@ const PRODUKTY = [
   },
   {
     id: 5, nazwa: "Self-Moving Plush Mouse", cena: 19.9,
-    opis: "A fluffy mouse that scurries across the floor on its own and changes direction when your cat touches it. USB rechargeable.",
-    obrazek: "https://images.unsplash.com/photo-1573583182942-2091977a2f62?w=900&q=80&auto=format&fit=crop",
-    zdjecia: ["https://images.unsplash.com/photo-1573583182942-2091977a2f62?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1573583183199-5b451615c959?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1768042230944-885b8c1482a2?w=900&q=80&auto=format&fit=crop"],
+    opis: "A fluffy mouse that scurries across the floor on its own and changes direction when your cat touches it. USB rechargeable, remote control included.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S8c387832688747ae8b62251fdd372377P.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S8c387832688747ae8b62251fdd372377P.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sc414df9bc43243ccbc2ee50e8c918a99R.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sd9da33bdde38457f83b33d78754f1fcaG.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S2a35cc71a71046abb31269e114b14dc3D.jpg", "https://images.unsplash.com/photo-1573583182942-2091977a2f62?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1573583183199-5b451615c959?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1768042230944-885b8c1482a2?w=900&q=80&auto=format&fit=crop"],
     autorzy: ["lilartsy", "Galina Bogdanova (Unsplash)"],
     zalety: [
       "Moves like a real mouse: it runs, turns and stops, so your cat truly hunts.",
@@ -179,6 +179,7 @@ const PRODUKTY = [
       ["Power", "Built-in battery, USB rechargeable"],
       ["Material", "Soft plush"],
       ["Movement", "Runs, stops and changes direction when touched"],
+      ["In the box", "Mouse, remote control, USB cable"],
       ["Best for", "Hunters of all ages, cats home alone"],
     ],
     faq: [
