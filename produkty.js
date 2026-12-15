@@ -17,7 +17,7 @@
 // ============================================================
 const PRODUKTY = [
   {
-    id: 1, nazwa: "Feather Cat Wands (set of 5)", cena: 19.9,
+    id: 1, nazwa: "Feather Cat Wands (set of 5)", cena: 14.9,
     opis: "A set of 5 colourful feather wands with little bells. Your cat hunts, and you get to play along.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sa22d65b5dffa4a459f965ad669474a0ak.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sa22d65b5dffa4a459f965ad669474a0ak.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S6379a791bdeb426ca316e5b84720e9d7L.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf115cb7d6f1443e6a1a68ce37d3e712b3.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sbdddc4e421164fab828858a412071f18y.jpg", "https://images.unsplash.com/photo-1638826595775-e2eae86cda8e?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031533-e67a73ccd700?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1744710835733-936ab49ee0b4?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031547-ddd3d03efc9d?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1790180553751-76a25779b98c?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1718975463952-a7ca7d2c7daf?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1572513736580-4ed300379b05?w=900&q=80&auto=format&fit=crop"],
@@ -50,7 +50,7 @@ const PRODUKTY = [
     ],
   },
   {
-    id: 2, nazwa: "Catnip Kicker Pillows (set of 3)", cena: 12.9,
+    id: 2, nazwa: "Catnip Kicker Pillows (set of 3)", cena: 14.9,
     opis: "Three soft kicker pillows filled with catnip. They wake up even the laziest cats.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S89012a38527c42e4922f8aebb99b6179I.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S89012a38527c42e4922f8aebb99b6179I.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S01fe66d42c8449b193bfddcddfe5128eN.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S8285f7d00e684dd695afc191f7440e7eO.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S4b6a3520c88d4800812068cd9ae02ddfw.jpg", "https://images.unsplash.com/photo-1647235861707-006ae4392464?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1795944366732-c14bd512fd27?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1570450466756-c1c0bc431719?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1736331552081-e716cfe8cf25?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1674424489764-7c5563105c34?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1658374143314-819920e8fc3b?w=900&q=80&auto=format&fit=crop"],
