@@ -20,8 +20,8 @@ const PRODUKTY = [
     id: 1, nazwa: "Natural Feather Cat Wands (set of 7)", cena: 19.9,
     opis: "A set of 7 wands with wooden sticks, strong strings and natural feathers. Your cat hunts, and you get to play along.",
     obrazek: "https://images.unsplash.com/photo-1638826595775-e2eae86cda8e?w=900&q=80&auto=format&fit=crop",
-    zdjecia: ["https://images.unsplash.com/photo-1638826595775-e2eae86cda8e?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031533-e67a73ccd700?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1744710835733-936ab49ee0b4?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031547-ddd3d03efc9d?w=900&q=80&auto=format&fit=crop"],
-    autorzy: ["Piotr Musioł", "Anna Krylova", "Tatyana Rubleva (Unsplash)"],
+    zdjecia: ["https://images.unsplash.com/photo-1638826595775-e2eae86cda8e?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031533-e67a73ccd700?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1744710835733-936ab49ee0b4?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1786777031547-ddd3d03efc9d?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1790180553751-76a25779b98c?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1718975463952-a7ca7d2c7daf?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1572513736580-4ed300379b05?w=900&q=80&auto=format&fit=crop"],
+    autorzy: ["Piotr Musioł", "Anna Krylova", "Tatyana Rubleva", "Dmytro Koplyk", "Valent Lau", "Amanda Yum (Unsplash)"],
     zalety: [
       "Wakes up the hunter: the feathers move like a real bird, so your cat stalks, jumps and pounces.",
       "Playing together strengthens the bond between you and your cat.",
@@ -53,8 +53,8 @@ const PRODUKTY = [
     id: 2, nazwa: "Catnip Kicker Pillows (set of 3)", cena: 12.9,
     opis: "Three soft kicker pillows filled with catnip. They wake up even the laziest cats.",
     obrazek: "https://images.unsplash.com/photo-1647235861707-006ae4392464?w=900&q=80&auto=format&fit=crop",
-    zdjecia: ["https://images.unsplash.com/photo-1647235861707-006ae4392464?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1795944366732-c14bd512fd27?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1570450466756-c1c0bc431719?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1736331552081-e716cfe8cf25?w=900&q=80&auto=format&fit=crop"],
-    autorzy: ["Akira Cake", "Johan Saenz", "Nina Mercado", "Tatyana Rubleva (Unsplash)"],
+    zdjecia: ["https://images.unsplash.com/photo-1647235861707-006ae4392464?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1795944366732-c14bd512fd27?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1570450466756-c1c0bc431719?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1736331552081-e716cfe8cf25?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1674424489764-7c5563105c34?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1658374143314-819920e8fc3b?w=900&q=80&auto=format&fit=crop"],
+    autorzy: ["Akira Cake", "Johan Saenz", "Nina Mercado", "Tatyana Rubleva", "Francesca Pieleanu", "Long Nguyen (Unsplash)"],
     zalety: [
       "Perfect for bunny-kicking with the back legs, your cat's favourite play-fight move.",
       "Catnip gets even lazy and older cats playing again.",
@@ -86,8 +86,8 @@ const PRODUKTY = [
     id: 3, nazwa: "Snuffle Mat", cena: 19.9,
     opis: "Hide treats in the folds of the mat. Your cat searches with nose and paws, calms down and never gets bored.",
     obrazek: "https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900",
-    zdjecia: ["https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.pexels.com/photos/41356156/pexels-photo-41356156.jpeg?auto=compress&cs=tinysrgb&w=900", "img/mata.svg"],
-    autorzy: ["Helena Jankovičová Kováčová (Pexels)"],
+    zdjecia: ["https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.pexels.com/photos/41356156/pexels-photo-41356156.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.unsplash.com/photo-1577349516274-37ff88a53627?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1765603732941-1a839b7f1d44?w=900&q=80&auto=format&fit=crop", "img/mata.svg"],
+    autorzy: ["Helena Jankovičová Kováčová (Pexels)", "Anastasiia Rozumna (Unsplash)", "Zhen Yao (Unsplash)"],
     zalety: [
       "Turns mealtime into a hunt: your cat finds treats with nose and paws, just like in the wild.",
       "Tires the mind, not just the paws. A few minutes of sniffing calms and relaxes your cat.",
@@ -156,8 +156,8 @@ const PRODUKTY = [
     id: 5, nazwa: "Self-Moving Plush Mouse", cena: 19.9,
     opis: "A fluffy mouse that scurries across the floor on its own and changes direction when your cat touches it. USB rechargeable.",
     obrazek: "https://images.unsplash.com/photo-1573583182942-2091977a2f62?w=900&q=80&auto=format&fit=crop",
-    zdjecia: ["https://images.unsplash.com/photo-1573583182942-2091977a2f62?w=900&q=80&auto=format&fit=crop"],
-    autorzy: ["lilartsy (Unsplash)"],
+    zdjecia: ["https://images.unsplash.com/photo-1573583182942-2091977a2f62?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1573583183199-5b451615c959?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1768042230944-885b8c1482a2?w=900&q=80&auto=format&fit=crop"],
+    autorzy: ["lilartsy", "Galina Bogdanova (Unsplash)"],
     zalety: [
       "Moves like a real mouse: it runs, turns and stops, so your cat truly hunts.",
       "Keeps your cat busy when you have no time or are away from home.",
