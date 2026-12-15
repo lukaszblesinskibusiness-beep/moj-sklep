@@ -8,6 +8,11 @@
 //  - zdjecia:  (opcjonalnie) wszystkie zdjęcia na stronie produktu
 //  - autorzy:  (opcjonalnie) podpisy autorów zdjęć
 //  - zalety:   (opcjonalnie) punkty „Why buy?” na stronie produktu
+//  - opisDlugi: (opcjonalnie) dłuższy opis, akapity „About this toy”
+//  - jakUzywac: (opcjonalnie) kroki „How to play”
+//  - szczegoly: (opcjonalnie) tabela „Details”: ["nazwa", "wartość"]
+//  - faq:       (opcjonalnie) pytania klientów: ["pytanie", "odpowiedź"]
+//    Wymiary i wagę dopisz do „szczegoly” dopiero po sprawdzeniu na AliExpress.
 //  Linki do AliExpress i ceny zakupu są w pliku dostawcy.js.
 // ============================================================
 const PRODUKTY = [
@@ -24,6 +29,25 @@ const PRODUKTY = [
       "Seven different wands in one set, so there is always a fresh one when another wears out.",
       "Wooden sticks and strong strings stand up to even wild play.",
     ],
+    opisDlugi: [
+      "Cats are born hunters, and a feather on a string is the closest thing to a real bird. Each wand has a wooden stick, a strong string and natural feathers at the end, so you can make it flutter, hide and fly just out of reach.",
+      "With seven different wands in one set you can switch toys every few days. A 'new' toy keeps your cat curious, and you always have a spare when one gets chewed.",
+    ],
+    jakUzywac: [
+      "Move the feather slowly along the floor, then let it hide behind a chair or a door.",
+      "Let it 'fly' in short jumps so your cat has to stalk, wait and pounce.",
+      "Let your cat catch it at the end of the game. A successful hunt makes cats calm and happy.",
+      "Play 10 to 15 minutes, once or twice a day.",
+    ],
+    szczegoly: [
+      ["In the box", "7 feather wands"],
+      ["Materials", "Wooden sticks, strings, natural feathers"],
+      ["Best for", "Kittens and adult cats, indoor cats"],
+    ],
+    faq: [
+      ["Can I leave the wand with my cat?", "No. Wands are for playing together. Put them away after play so your cat cannot chew or swallow the string."],
+      ["What if a feather falls off?", "That happens with wild hunters. You have six more wands in the set, so the fun goes on."],
+    ],
   },
   {
     id: 2, nazwa: "Catnip Kicker Pillows (set of 3)", cena: 12.9,
@@ -37,6 +61,25 @@ const PRODUKTY = [
       "Your cat lets off energy on the pillow, not on your hands or furniture.",
       "Three pillows in a set: one for each room, or a spare when one gets worn.",
       "Soft and cuddly, great for hugging and biting.",
+    ],
+    opisDlugi: [
+      "Many cats grab toys with their front paws and kick with their back legs. It is called the bunny kick, and it is how cats play-fight. These pillows are made for exactly that.",
+      "Each pillow is filled with catnip, which gets most cats rolling, licking and kicking. You get three, so you can leave one in every room or keep a fresh one in reserve.",
+    ],
+    jakUzywac: [
+      "Give one pillow to your cat and watch: most cats start sniffing and rubbing within a minute.",
+      "When your cat starts biting your hands, swap your hand for a pillow.",
+      "Keep the spare pillows in a closed bag so the catnip stays fresh longer.",
+    ],
+    szczegoly: [
+      ["In the box", "3 kicker pillows"],
+      ["Filling", "Catnip"],
+      ["Best for", "Cats that bite hands or kick during play, lazy or older cats"],
+    ],
+    faq: [
+      ["Is catnip safe?", "Yes, catnip is a natural plant that is safe for cats. The effect lasts a few minutes and then fades."],
+      ["My cat ignores catnip. Will it still play?", "About one in three cats does not react to catnip. They usually still enjoy the soft pillow for hugging and kicking."],
+      ["Is it safe for kittens?", "Very young kittens often do not react to catnip yet. They can still play with the pillow under your eye."],
     ],
   },
   {
@@ -52,6 +95,27 @@ const PRODUKTY = [
       "Keeps your cat busy when home alone, reducing boredom and mischief.",
       "Soft to the touch and easy to shake out and refresh.",
     ],
+    opisDlugi: [
+      "In the wild, cats spend a lot of time searching for food. At home, food just appears in a bowl, and many cats get bored. A snuffle mat gives that searching back.",
+      "Hide dry food or treats between the soft folds. Your cat has to use nose and paws to find every piece. Sniffing is calming, so a short session often ends with a relaxed, sleepy cat.",
+    ],
+    jakUzywac: [
+      "Start easy: put a few treats on top of the folds so your cat understands the game.",
+      "Next time, hide them deeper between the folds.",
+      "Use part of the daily dry food instead of extra treats, so your cat does not gain weight.",
+      "Shake out the crumbs after use.",
+    ],
+    szczegoly: [
+      ["Material", "Soft fabric folds"],
+      ["Use with", "Dry food and treats"],
+      ["Best for", "Fast eaters, bored or anxious cats, cats home alone"],
+      ["Care", "Shake out after use"],
+    ],
+    faq: [
+      ["Can I use wet food?", "No, the mat is made for dry food and treats. Wet food would stick to the fabric."],
+      ["My cat doesn't get it. What now?", "Most cats learn in 2 or 3 sessions. Start with treats on top, and use a treat your cat really loves."],
+      ["Can I leave it out all day?", "Yes, it is fine to leave it on the floor while you are home. If your cat starts chewing the fabric, put it away after meals."],
+    ],
   },
   {
     id: 4, nazwa: "Self-Rolling Smart Ball", cena: 19.9,
@@ -66,6 +130,27 @@ const PRODUKTY = [
       "USB rechargeable: no batteries to buy or replace.",
       "Bounces off furniture and keeps going, so the fun doesn't stop after a minute.",
     ],
+    opisDlugi: [
+      "The Smart Ball rolls on its own and changes direction when it hits a wall or a sofa. The movement is hard to predict, which is exactly what makes cats chase it.",
+      "It charges by USB, so you never have to buy batteries. Turn it on before you leave, and your cat has something to chase while you are out.",
+    ],
+    jakUzywac: [
+      "Charge the ball with the USB cable before the first use.",
+      "Switch it on and put it on a flat floor with some free space.",
+      "Show it to your cat for the first time while you are home, so you can see how your cat reacts.",
+      "Turn it off and charge it when the play session is over.",
+    ],
+    szczegoly: [
+      ["Power", "Built-in battery, USB rechargeable"],
+      ["Movement", "Rolls by itself, changes direction on contact"],
+      ["Works best on", "Hard floors and low carpets"],
+      ["Best for", "Active cats, apartment cats, cats home alone"],
+    ],
+    faq: [
+      ["Does it need an app?", "No. Just turn it on and it starts moving."],
+      ["Will it work on a thick carpet?", "It works best on hard floors and low carpets. On a thick carpet it moves more slowly."],
+      ["Is it safe for my cat?", "Yes for normal play. As with any toy, check it from time to time and remove it if it gets damaged."],
+    ],
   },
   {
     id: 5, nazwa: "Self-Moving Plush Mouse", cena: 19.9,
@@ -79,6 +164,27 @@ const PRODUKTY = [
       "Soft plush is safe for teeth and claws.",
       "Charges via USB, no batteries to buy.",
       "The cat favourite from viral online videos.",
+    ],
+    opisDlugi: [
+      "This fluffy mouse runs across the floor, stops and turns, just like a real one. When your cat taps it, it changes direction and runs away again.",
+      "The soft plush body is gentle on teeth and claws, and the built-in battery charges by USB. It is a great way to give your cat a real hunt without you holding the toy.",
+    ],
+    jakUzywac: [
+      "Charge the mouse with the USB cable before the first use.",
+      "Switch it on and put it on the floor a few steps away from your cat.",
+      "Let your cat stalk and catch it. Many cats carry it away like a real prize.",
+      "Switch it off when play is over so the battery lasts longer.",
+    ],
+    szczegoly: [
+      ["Power", "Built-in battery, USB rechargeable"],
+      ["Material", "Soft plush"],
+      ["Movement", "Runs, stops and changes direction when touched"],
+      ["Best for", "Hunters of all ages, cats home alone"],
+    ],
+    faq: [
+      ["Is it loud?", "It makes a quiet motor sound while it moves, which many cats find interesting."],
+      ["Can my cat break it?", "The mouse is made for play, but strong chewers can damage the plush. Put it away when your cat starts chewing it instead of hunting."],
+      ["How long does it run on one charge?", "It depends on how much your cat plays. Charge it after each long play session to be sure."],
     ],
   },
 ];

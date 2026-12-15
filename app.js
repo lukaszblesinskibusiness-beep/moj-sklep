@@ -66,7 +66,14 @@ function stronaProduktu() {
           <li>💳 Pay by card, Apple Pay, Google Pay and more</li>
         </ul>
       </div>
-    </div>`;
+    </div>
+    ${p.opisDlugi || (p.jakUzywac || []).length || (p.szczegoly || []).length || (p.faq || []).length ? `
+    <div class="pp-more">
+      ${p.opisDlugi ? `<section><h2>About this toy</h2>${p.opisDlugi.map((t) => `<p>${t}</p>`).join("")}</section>` : ""}
+      ${(p.jakUzywac || []).length ? `<section><h2>How to play</h2><ol class="pp-steps">${p.jakUzywac.map((t) => `<li>${t}</li>`).join("")}</ol></section>` : ""}
+      ${(p.szczegoly || []).length ? `<section><h2>Details</h2><dl class="pp-specs">${p.szczegoly.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>` : ""}
+      ${(p.faq || []).length ? `<section><h2>Questions</h2>${p.faq.map(([q, a]) => `<details class="pp-faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>` : ""}
+    </div>` : ""}`;
   $("productView").onclick = (e) => {
     const b = e.target.closest("[data-foto]");
     if (!b) return;
