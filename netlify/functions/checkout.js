@@ -13,9 +13,11 @@ exports.handler = async (event) => {
   if (!key) return json(500, { error: "Brak klucza Stripe (STRIPE_SECRET_KEY)" });
   if (key.trim().startsWith("pk_")) return json(500, { error: "W Netlify jest klucz publiczny (pk_...). Wpisz tajny klucz ze Stripe (sk_...) i wdróż ponownie." });
 
-  let koszyk;
+  let koszyk, email = "", przypomnienie = false;
   if (test) koszyk = { [PRODUKTY[0].id]: 1 };
-  else try { ({ koszyk } = JSON.parse(event.body || "{}")); } catch { return json(400, { error: "Złe dane" }); }
+  else try { ({ koszyk, email = "", przypomnienie = false } = JSON.parse(event.body || "{}")); } catch { return json(400, { error: "Złe dane" }); }
+  email = String(email || "").trim().slice(0, 200);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) email = "";
 
   const pozycje = Object.entries(koszyk || {})
     .map(([id, ile]) => ({ p: PRODUKTY.find((x) => String(x.id) === String(id)), ile: Math.floor(Number(ile)) }))
@@ -43,6 +45,14 @@ exports.handler = async (event) => {
   });
   // Dla panelu zamówień: które produkty kupiono (id:ilość)
   f.append("metadata[produkty]", pozycje.map(({ p, ile }) => `${p.id}:${ile}`).join(","));
+  if (email) f.append("customer_email", email);
+  // Porzucony koszyk: tylko gdy klient zaznaczył zgodę. Po 1 godzinie bez płatności
+  // Stripe zamyka stronę płatności, a my wysyłamy jedno przypomnienie z linkiem (maile.js).
+  if (email && przypomnienie === true) {
+    f.append("metadata[przypomnienie]", "tak");
+    f.append("after_expiration[recovery][enabled]", "true");
+    f.append("expires_at", String(Math.floor(Date.now() / 1000) + 60 * 60));
+  }
   f.append("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
   f.append("shipping_options[0][shipping_rate_data][display_name]", dostawa ? "Shipping" : "Free shipping");
   f.append("shipping_options[0][shipping_rate_data][fixed_amount][amount]", grosze(dostawa));

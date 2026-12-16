@@ -93,3 +93,9 @@ a.img{text-decoration:none;color:inherit}
 .pp-faq{border-bottom:1px solid #e5e5e5;padding:12px 0}
 .pp-faq summary{cursor:pointer;font-weight:700}
 .pp-faq p{margin:8px 0 0}
+.remind{margin:12px 0;display:grid;gap:8px;font-size:.9rem}
+.remind label{display:grid;gap:4px}
+.remind input[type=email]{font:inherit;padding:10px;border:1px solid #ddd;border-radius:10px}
+.remind .opt{color:var(--mut);font-size:.8rem}
+.remind .chk{display:flex;gap:8px;align-items:flex-start;color:var(--mut);font-size:.82rem}
+.remind .chk input{margin-top:2px}

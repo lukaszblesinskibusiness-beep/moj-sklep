@@ -49,3 +49,28 @@ Ustawienie (raz): w Netlify → Site configuration → Environment variables dod
 
 - Linki do ofert i ceny zakupu: plik `dostawcy.js` (klienci go nie widzą). Zakładka **Ceny i zysk** w panelu pokazuje zysk na każdej zabawce.
 - Twoje dane sprzedawcy na stronach Regulamin i Zwroty: plik `firma.js`.
+
+## Automatyczne maile do klientów
+Sklep sam wysyła klientom maile (po angielsku):
+- **Potwierdzenie zamówienia** zaraz po płatności (z numerem zamówienia `PF-...`). Ty dostajesz krótkie powiadomienie „Nowe zamówienie” z linkiem do panelu.
+- **Numer śledzenia**: w panelu, zakładka **Zamówione**, wpisujesz numer z AliExpress i klikasz **Wyślij numer klientowi**.
+- **Porzucony koszyk**: tylko gdy klient zaznaczy w koszyku zgodę. Jeśli nie zapłaci w ciągu 1 godziny, dostaje jedno przypomnienie z linkiem do dokończenia zamówienia.
+
+Ustawienie (raz):
+1. Załóż darmowe konto na **resend.com** → **Domains** → **Add domain** → wpisz domenę sklepu i dodaj pokazane rekordy DNS u swojego dostawcy domeny. Poczekaj, aż status będzie „Verified”.
+2. Resend → **API Keys** → **Create API key** (uprawnienie: Sending access). Skopiuj klucz `re_...`.
+3. W Netlify → Environment variables dodaj:
+   - `RESEND_API_KEY` = klucz `re_...`
+   - `MAIL_OD` = `The Purr Family <hello@twojadomena.com>` (adres z domeny zweryfikowanej w Resend)
+4. W Stripe → Developers → **Webhooks** → **Add endpoint**:
+   - adres: `https://<adres-sklepu>/.netlify/functions/stripe-webhook`
+   - zdarzenia: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`
+   - po zapisaniu kliknij **Reveal** przy „Signing secret” i skopiuj `whsec_...`.
+5. W Netlify dodaj `STRIPE_WEBHOOK_SECRET` = `whsec_...` i zrób Deploys → Trigger deploy.
+6. Test: otwórz `https://<adres-sklepu>/.netlify/functions/stripe-webhook`. Powinno być „Maile działają”.
+
+Treść maili zmienisz w pliku `maile.js`. Odpowiedzi klientom odpisujesz ze swojej skrzynki (pole „odpowiedz do” to Twój e-mail ze `SKLEP.email`).
+
+## Gotowe odpowiedzi na pytania klientów
+W panelu zamówień zakładka **Gotowe odpowiedzi**: kliknij pytanie, uzupełnij pola w [ ] i skopiuj odpowiedź do maila.
+Teksty są w pliku `odpowiedzi.js`, możesz dopisywać własne. Klienci mają też stronę `/faq.html` z odpowiedziami na najczęstsze pytania (link w stopce).
