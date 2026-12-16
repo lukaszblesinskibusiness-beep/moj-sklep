@@ -3,6 +3,13 @@ const $ = (id) => document.getElementById(id);
 const isUrl = (s) => /^(https?:)?\/\/|\.(jpe?g|png|webp|gif|svg)$/i.test(s);
 const pic = (p) => (isUrl(p.obrazek) ? `<img src="${p.obrazek}" alt="${p.nazwa}">` : p.obrazek);
 
+// Zestawy (produkty z polem "zestaw") i oszczędność względem zakupu osobno
+const skladniki = (p) => (p.zestaw || []).map((id) => PRODUKTY.find((x) => x.id == id)).filter(Boolean);
+const oszczednosc = (p) => skladniki(p).reduce((s, x) => s + x.cena, 0) - p.cena;
+const zestawZ = (p) => PRODUKTY.find((z) => (z.zestaw || []).includes(p.id));
+const danePr = (p, ile = 1) => ({ id: p.id, nazwa: p.nazwa, cena: p.cena, ile });
+const sledzZ = (...a) => window.sledz && window.sledz(...a);
+
 let koszyk = JSON.parse(localStorage.getItem("koszyk") || "{}");
 const zapisz = () => localStorage.setItem("koszyk", JSON.stringify(koszyk));
 
@@ -18,12 +25,12 @@ $("footEmail").href = "mailto:" + SKLEP.email;
 $("products").innerHTML = PRODUKTY.map(
   (p) => `
   <article class="card">
-    <a class="img" href="#produkt-${p.id}">${pic(p)}</a>
+    <a class="img" href="#produkt-${p.id}">${pic(p)}${p.zestaw ? `<span class="tag">Bundle · save ${zl(oszczednosc(p))}</span>` : ""}</a>
     <div class="body">
       <h3><a href="#produkt-${p.id}">${p.nazwa}</a></h3>
       <p>${p.opis}</p>
       <div class="row">
-        <span class="price">${zl(p.cena)}</span>
+        <span class="price">${zl(p.cena)}${p.zestaw ? ` <s>${zl(p.cena + oszczednosc(p))}</s>` : ""}</span>
         <button class="add" data-id="${p.id}">Add to cart</button>
       </div>
     </div>
@@ -43,6 +50,10 @@ function stronaProduktu() {
   document.title = p.nazwa + " · " + SKLEP.nazwa;
   const zdj = p.zdjecia && p.zdjecia.length ? p.zdjecia : [p.obrazek];
   const autorzy = p.autorzy || [];
+  const sklad = skladniki(p);
+  const zestaw = !p.zestaw && zestawZ(p);
+  const naBaterie = [p, ...sklad].some((x) => (x.szczegoly || []).some(([, v]) => /battery|usb/i.test(v)));
+  sledzZ("ViewContent", { wartosc: p.cena, waluta: SKLEP.waluta, produkty: [danePr(p)] });
   $("productView").innerHTML = `
     <a href="#" class="back">← All toys</a>
     <div class="pp">
@@ -55,9 +66,15 @@ function stronaProduktu() {
       </div>
       <div class="pp-info">
         <h1>${p.nazwa}</h1>
-        <div class="price">${zl(p.cena)}</div>
+        <div class="price">${zl(p.cena)}${sklad.length ? ` <s>${zl(p.cena + oszczednosc(p))}</s>` : ""}</div>
+        <p class="vat">Final price, plus <a href="/dostawa.html">shipping</a> (free from ${zl(SKLEP.darmowaDostawaOd)})</p>
         <p>${p.opis}</p>
         <button class="add primary" data-id="${p.id}">Add to cart</button>
+        ${sklad.length ? `<div class="bundle"><b>In this bundle (you save ${zl(oszczednosc(p))}):</b>
+          <ul>${sklad.map((x) => `<li><a href="#produkt-${x.id}">${x.nazwa}</a> <small>(${zl(x.cena)})</small></li>`).join("")}</ul></div>` : ""}
+        ${zestaw ? `<div class="bundle"><b>Save ${zl(oszczednosc(zestaw))} with the bundle</b>
+          <p><a href="#produkt-${zestaw.id}">${zestaw.nazwa}</a>: ${skladniki(zestaw).map((x) => x.nazwa).join(" + ")} for ${zl(zestaw.cena)}.</p>
+          <button class="add" data-id="${zestaw.id}">Add bundle to cart</button></div>` : ""}
         ${p.zalety && p.zalety.length ? `<h2 class="pp-why">Why buy?</h2>
         <ul class="pp-pros">${p.zalety.map((z) => `<li>${z}</li>`).join("")}</ul>` : ""}
         <ul class="pp-facts">
@@ -73,7 +90,15 @@ function stronaProduktu() {
       ${(p.jakUzywac || []).length ? `<section><h2>How to play</h2><ol class="pp-steps">${p.jakUzywac.map((t) => `<li>${t}</li>`).join("")}</ol></section>` : ""}
       ${(p.szczegoly || []).length ? `<section><h2>Details</h2><dl class="pp-specs">${p.szczegoly.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>` : ""}
       ${(p.faq || []).length ? `<section><h2>Questions</h2>${p.faq.map(([q, a]) => `<details class="pp-faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>` : ""}
-    </div>` : ""}`;
+    </div>` : ""}
+    <details class="pp-faq pp-safety"><summary>Product safety information</summary>
+      <ul>
+        <li>Pet product, not a toy for children. Keep away from children under 3 years: contains small parts.</li>
+        <li>Play under supervision. Check the toy regularly and remove it if it is damaged.</li>
+        ${naBaterie ? `<li>Contains a rechargeable battery. Charge only with a standard 5 V USB charger, under supervision. Do not put in water. Dispose of at an electronics collection point, not in household waste.</li>` : ""}
+      </ul>
+      <p>${p.producent ? `Manufacturer: ${p.producent}` : `Manufacturer and EU contact details: write to us at ${SKLEP.email}.`}</p>
+    </details>`;
   $("productView").onclick = (e) => {
     const b = e.target.closest("[data-foto]");
     if (!b) return;
@@ -92,6 +117,8 @@ document.body.addEventListener("click", (e) => {
   zapisz();
   odswiez();
   toast("Added to cart ✓");
+  const p = PRODUKTY.find((x) => x.id == id);
+  if (p) sledzZ("AddToCart", { wartosc: p.cena, waluta: SKLEP.waluta, produkty: [danePr(p)] });
 });
 
 function pozycje() {
@@ -112,7 +139,8 @@ function podsumowanieHTML() {
   return `
     <div><span>Products</span><span>${zl(s.produkty)}</span></div>
     <div><span>Shipping</span><span>${s.dostawa ? zl(s.dostawa) : "free"}</span></div>
-    ${s.dostawa ? `<div><small>Add ${zl(brakuje)} more for free shipping</small></div>` : ""}
+    ${s.dostawa ? `<div class="free"><small>Add ${zl(brakuje)} more for <b>free shipping</b></small>
+      <span class="bar"><i style="width:${Math.min(100, (s.produkty / SKLEP.darmowaDostawaOd) * 100)}%"></i></span></div>` : ""}
     <div class="total"><span>Total</span><span>${zl(s.razem)}</span></div>`;
 }
 
@@ -134,8 +162,26 @@ function odswiez() {
         .join("")
     : `<li class="empty">Your cart is empty</li>`;
   $("summary").innerHTML = lista.length ? podsumowanieHTML() : "";
+  $("upsell").innerHTML = lista.length ? podpowiedzi() : "";
   $("summary2").innerHTML = podsumowanieHTML();
   $("toCheckout").disabled = $("payOnline").disabled = !lista.length;
+}
+
+// „Dodaj do koszyka” w koszyku: najpierw zestaw z produktem z koszyka, potem tanie dodatki
+function podpowiedzi() {
+  const w = pozycje().map((x) => x.p);
+  const zestawy = PRODUKTY.filter((z) => z.zestaw && !koszyk[z.id] && z.zestaw.some((id) => koszyk[id]));
+  const brakuje = SKLEP.darmowaDostawaOd - sumy().produkty;
+  const dodatki = PRODUKTY.filter((p) => !p.zestaw && p.cena <= 20 && !koszyk[p.id] && !w.some((x) => (x.zestaw || []).includes(p.id)))
+    .sort((a, b) => (brakuje > 0 ? Math.abs(a.cena - brakuje) - Math.abs(b.cena - brakuje) : a.cena - b.cena));
+  const propozycje = [...zestawy, ...dodatki].slice(0, 2);
+  if (!propozycje.length) return "";
+  return `<h3>Cats also love</h3>` + propozycje.map((p) => `
+    <div class="up">
+      <div class="mini">${pic(p)}</div>
+      <div class="info">${p.nazwa}<br><small>${zl(p.cena)}${p.zestaw ? ` · save ${zl(oszczednosc(p))}` : ""}</small></div>
+      <button class="add" data-id="${p.id}">+ Add</button>
+    </div>`).join("");
 }
 
 $("cartList").addEventListener("click", (e) => {
@@ -204,6 +250,10 @@ $("payOnline").onclick = async () => {
   btn.disabled = true;
   btn.textContent = "Redirecting to payment…";
   $("payError").hidden = true;
+  const s = sumy();
+  const dane = { wartosc: s.razem, waluta: SKLEP.waluta, produkty: pozycje().map(({ p, ile }) => danePr(p, ile)) };
+  sledzZ("InitiateCheckout", dane);
+  localStorage.setItem("ostatnieZamowienie", JSON.stringify(dane));
   try {
     const r = await fetch("/.netlify/functions/checkout", {
       method: "POST",
@@ -223,7 +273,11 @@ $("payOnline").onclick = async () => {
 };
 
 // Powrót po udanej płatności
-if (new URLSearchParams(location.search).get("platnosc") === "ok") {
+const powrot = new URLSearchParams(location.search);
+if (powrot.get("platnosc") === "ok") {
+  const dane = JSON.parse(localStorage.getItem("ostatnieZamowienie") || "null");
+  if (dane) sledzZ("Purchase", { ...dane, idZamowienia: powrot.get("sid") || undefined });
+  localStorage.removeItem("ostatnieZamowienie");
   koszyk = {};
   zapisz();
   history.replaceState(null, "", location.pathname);

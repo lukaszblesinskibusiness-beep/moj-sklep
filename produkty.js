@@ -50,7 +50,7 @@ const PRODUKTY = [
     ],
   },
   {
-    id: 2, nazwa: "Catnip Kicker Pillows (set of 3)", cena: 14.9,
+    id: 2, nazwa: "Catnip Kicker Pillows (set of 3)", cena: 22.9,
     opis: "Three soft kicker pillows filled with catnip. They wake up even the laziest cats.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S89012a38527c42e4922f8aebb99b6179I.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S89012a38527c42e4922f8aebb99b6179I.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S01fe66d42c8449b193bfddcddfe5128eN.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S8285f7d00e684dd695afc191f7440e7eO.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S4b6a3520c88d4800812068cd9ae02ddfw.jpg", "https://images.unsplash.com/photo-1647235861707-006ae4392464?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1795944366732-c14bd512fd27?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1570450466756-c1c0bc431719?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1736331552081-e716cfe8cf25?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1674424489764-7c5563105c34?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1658374143314-819920e8fc3b?w=900&q=80&auto=format&fit=crop"],
@@ -83,7 +83,7 @@ const PRODUKTY = [
     ],
   },
   {
-    id: 3, nazwa: "Snuffle Mat", cena: 19.9,
+    id: 3, nazwa: "Snuffle Mat", cena: 24.9,
     opis: "Hide treats in the soft folds of this round mat. Your cat searches with nose and paws, calms down and never gets bored.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S2a18e58a44234c43bf878c47741836b0d.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S2a18e58a44234c43bf878c47741836b0d.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S02f97d73dbac4522826cde765bd6f63bk.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S883327b71a8a4ae39549bf69834827902.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sac7b5434f3bd490d95c9249d1082ed24r.jpg", "https://images.pexels.com/photos/41356149/pexels-photo-41356149.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.pexels.com/photos/41356156/pexels-photo-41356156.jpeg?auto=compress&cs=tinysrgb&w=900", "https://images.unsplash.com/photo-1577349516274-37ff88a53627?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1765603732941-1a839b7f1d44?w=900&q=80&auto=format&fit=crop"],
@@ -153,7 +153,7 @@ const PRODUKTY = [
     ],
   },
   {
-    id: 5, nazwa: "Self-Moving Plush Mouse", cena: 19.9,
+    id: 5, nazwa: "Self-Moving Plush Mouse", cena: 34.9,
     opis: "A fluffy mouse that scurries across the floor on its own and changes direction when your cat touches it. USB rechargeable, remote control included.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S8c387832688747ae8b62251fdd372377P.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S8c387832688747ae8b62251fdd372377P.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sc414df9bc43243ccbc2ee50e8c918a99R.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sd9da33bdde38457f83b33d78754f1fcaG.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S2a35cc71a71046abb31269e114b14dc3D.jpg", "https://images.unsplash.com/photo-1573583182942-2091977a2f62?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1573583183199-5b451615c959?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1768042230944-885b8c1482a2?w=900&q=80&auto=format&fit=crop"],
@@ -257,7 +257,7 @@ const PRODUKTY = [
     ],
   },
   {
-    id: 8, nazwa: "Window Hammock for Cats", cena: 49.9,
+    id: 8, nazwa: "Window Hammock for Cats", cena: 59.9,
     opis: "A cosy bed that sticks to your window with strong suction cups. Your cat can sunbathe and watch birds all day.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S3a8e34ea400e47beb76cdcd0151a25c3m.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S3a8e34ea400e47beb76cdcd0151a25c3m.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S8d08a201d8ac404293b832cde542eb1eE.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S24f1ec237b6d43139aa52783340ab99eK.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sc9dfd36bbda34efc92df959304c82b03L.jpg"],
@@ -358,6 +358,41 @@ const PRODUKTY = [
     ],
   },
 ];
+
+// ============================================================
+//  ZESTAWY (bundle) — kilka produktów taniej niż osobno.
+//  - zestaw: numery id produktów w zestawie
+//  Zdjęcia biorą się same z produktów w zestawie.
+//  Panel zamówień pokaże każdy produkt z zestawu osobno, z linkiem do AliExpress.
+//  Numery od 101, żeby nie myliły się ze zwykłymi produktami.
+// ============================================================
+const ZESTAWY = [
+  {
+    id: 101, nazwa: "Hunter Starter Kit", cena: 29.9, zestaw: [1, 7, 10],
+    opis: "Everything a young hunter needs: 5 feather wands, a flopping lobster and 3 rope toys. Save compared to buying them one by one.",
+    zalety: [
+      "Three ways to play: hunting with you, wrestling alone, and biting and tossing.",
+      "Great first set for a new kitten or a bored indoor cat.",
+      "A perfect gift for cat lovers.",
+    ],
+  },
+  {
+    id: 102, nazwa: "Home Alone Chase Duo", cena: 32.9, zestaw: [4, 6],
+    opis: "Two self-moving smart balls, one with a fluffy tail. Your cat has something to chase even when you are out.",
+    zalety: [
+      "Two different movements keep your cat curious for longer.",
+      "Both are USB rechargeable, no batteries to buy.",
+      "Ideal for cats that spend the day home alone.",
+    ],
+  },
+];
+ZESTAWY.forEach((z) => {
+  const czesci = z.zestaw.map((id) => PRODUKTY.find((p) => p.id === id));
+  z.obrazek = czesci[0].obrazek;
+  z.zdjecia = czesci.map((p) => p.obrazek);
+  z.szczegoly = [["In the box", czesci.map((p) => p.nazwa).join(" + ")]];
+  PRODUKTY.push(z);
+});
 
 // Dane sklepu
 const SKLEP = {

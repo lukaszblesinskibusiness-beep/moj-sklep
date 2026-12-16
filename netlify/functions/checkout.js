@@ -30,7 +30,7 @@ exports.handler = async (event) => {
 
   const f = new URLSearchParams();
   f.append("mode", "payment");
-  f.append("success_url", `${site}/?platnosc=ok`);
+  f.append("success_url", `${site}/?platnosc=ok&sid={CHECKOUT_SESSION_ID}`);
   f.append("cancel_url", `${site}/`);
   f.append("locale", "auto");
   f.append("phone_number_collection[enabled]", "true");
@@ -41,8 +41,11 @@ exports.handler = async (event) => {
     f.append(`line_items[${i}][price_data][unit_amount]`, grosze(p.cena));
     f.append(`line_items[${i}][price_data][product_data][name]`, p.nazwa);
   });
-  // Dla panelu zamówień: które produkty kupiono (id:ilość)
-  f.append("metadata[produkty]", pozycje.map(({ p, ile }) => `${p.id}:${ile}`).join(","));
+  // Dla panelu zamówień: które produkty kupiono (id:ilość). Zestaw rozpisujemy na produkty,
+  // żeby w panelu każdy miał swój link do AliExpress.
+  const doZamowienia = {};
+  pozycje.forEach(({ p, ile }) => (p.zestaw || [p.id]).forEach((id) => (doZamowienia[id] = (doZamowienia[id] || 0) + ile)));
+  f.append("metadata[produkty]", Object.entries(doZamowienia).map(([id, ile]) => `${id}:${ile}`).join(","));
   f.append("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
   f.append("shipping_options[0][shipping_rate_data][display_name]", dostawa ? "Shipping" : "Free shipping");
   f.append("shipping_options[0][shipping_rate_data][fixed_amount][amount]", grosze(dostawa));

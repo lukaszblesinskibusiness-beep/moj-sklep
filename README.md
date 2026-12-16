@@ -49,3 +49,12 @@ Ustawienie (raz): w Netlify → Site configuration → Environment variables dod
 
 - Linki do ofert i ceny zakupu: plik `dostawcy.js` (klienci go nie widzą). Zakładka **Ceny i zysk** w panelu pokazuje zysk na każdej zabawce.
 - Twoje dane sprzedawcy na stronach Regulamin i Zwroty: plik `firma.js`.
+
+## Śledzenie reklam (Meta Pixel, TikTok Pixel, Google Analytics)
+1. Otwórz plik `sledzenie.js` i wpisz identyfikatory w `SLEDZENIE` (meta, tiktok, google). Puste pole = wyłączone.
+2. Sklep sam wysyła zdarzenia: oglądanie produktu, dodanie do koszyka, rozpoczęcie płatności i zakup (z wartością zamówienia).
+3. Okienko zgody na cookies pokazuje się automatycznie, gdy wpiszesz choć jeden identyfikator. Bez kliknięcia „Accept” nic się nie ładuje (wymóg prawa UE).
+
+## Zestawy (bundle)
+Na dole `produkty.js` jest lista `ZESTAWY`: numery produktów (`zestaw`) i cena zestawu. Sklep sam pokazuje oszczędność,
+proponuje zestaw na stronie produktu i w koszyku, a panel zamówień rozpisuje zestaw na pojedyncze zabawki z linkami do AliExpress.
