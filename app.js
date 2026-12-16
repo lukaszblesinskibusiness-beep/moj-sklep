@@ -247,6 +247,16 @@ $("checkoutView").addEventListener("submit", (e) => {
 // Płatność online przez Stripe
 $("payOnline").onclick = async () => {
   const btn = $("payOnline");
+  const email = $("payEmail");
+  const blad = $("payRemind").checked && !email.value.trim()
+    ? "Please enter your email so we can send you the reminder."
+    : !email.checkValidity() ? "Please check your email address." : "";
+  if (blad) {
+    $("payError").textContent = blad;
+    $("payError").hidden = false;
+    email.focus();
+    return;
+  }
   btn.disabled = true;
   btn.textContent = "Redirecting to payment…";
   $("payError").hidden = true;
@@ -258,7 +268,7 @@ $("payOnline").onclick = async () => {
     const r = await fetch("/.netlify/functions/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ koszyk }),
+      body: JSON.stringify({ koszyk, email: $("payEmail").value.trim(), przypomnienie: $("payRemind").checked }),
     });
     const d = await r.json().catch(() => ({ error: "Payment server is not responding (code " + r.status + ")" }));
     if (!r.ok || !d.url) throw new Error(d.error || "Payment error");

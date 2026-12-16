@@ -3,7 +3,7 @@
   functions = "netlify/functions"
 
 [functions]
-  included_files = ["produkty.js", "dostawcy.js"]
+  included_files = ["produkty.js", "dostawcy.js", "maile.js"]
 
 [build.environment]
   NODE_VERSION = "22"

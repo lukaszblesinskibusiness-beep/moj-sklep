@@ -12,8 +12,8 @@
     .login input,.zam input{font:inherit;padding:10px;border:1px solid #ddd;border-radius:10px;flex:1}
     .btn{border:0;background:var(--c);color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
     .btn.sec{background:#fff;color:var(--c);border:1px solid var(--c)}
-    .tabs{display:flex;gap:8px;margin:16px 0}
-    .tabs button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+    .tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+    .tabs button{white-space:nowrap;border:1px solid #ddd;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
     .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
     .zam{background:#fff;border-radius:var(--r);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:16px;margin-bottom:16px}
     .zam h3{margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -29,6 +29,10 @@
     .uwaga{color:#a12622;font-weight:700}
     table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden}
     td,th{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:.92rem}
+    .sled{border-top:1px solid #f0f0f0;margin-top:12px;padding-top:12px}
+    .odp{background:#fff;border-radius:var(--r);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:14px 16px;margin-bottom:12px}
+    .odp summary{cursor:pointer;font-weight:700}
+    .odp pre{white-space:pre-wrap;font:inherit;background:var(--c2);border-radius:10px;padding:12px;margin:10px 0}
     .err{background:#fdecea;color:#a12622;padding:10px 12px;border-radius:10px}
   </style>
 </head>
@@ -45,14 +49,16 @@
     <div id="app" hidden>
       <div class="tabs">
         <button data-t="nowe" class="on">Do zamówienia <span id="ileNowe"></span></button>
-        <button data-t="gotowe">Zamówione</button>
+        <button data-t="gotowe">Zamówione <span id="ileSled" title="bez numeru śledzenia"></span></button>
         <button data-t="ceny">Ceny i zysk</button>
+        <button data-t="odpowiedzi">Gotowe odpowiedzi</button>
         <button id="odswiez" title="Odśwież">🔄</button>
       </div>
       <div id="lista"></div>
     </div>
   </div>
 
+<script src="odpowiedzi.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -74,6 +80,8 @@ function caly(z) {
   ].filter(Boolean).join("\n"));
 }
 let dane = null, zakladka = "nowe";
+// Numer zamówienia, który klient widzi w mailach (np. PF-3K9QZ2)
+const nrKlienta = (z) => "PF-" + String(z.platnosc || "").slice(-6).toUpperCase();
 
 async function api(metoda, body) {
   const r = await fetch("/.netlify/functions/zamowienia", {
@@ -115,7 +123,7 @@ function karta(z) {
     </div>`).join("");
   return `
   <div class="zam">
-    <h3><span>${new Date(z.data).toLocaleString("pl-PL")}</span><span>${kasa(z.kwota, z.waluta)}</span></h3>
+    <h3><span>${new Date(z.data).toLocaleString("pl-PL")} · <span class="mut">${esc(nrKlienta(z))}</span></span><span>${kasa(z.kwota, z.waluta)}</span></h3>
     ${z.zwrot ? `<p class="uwaga">Pieniądze zostały zwrócone klientowi. Nie wysyłaj.</p>` : ""}
     ${pozycje}
     <div class="adres">
@@ -131,18 +139,43 @@ function karta(z) {
     </div>
     ${z.nrAli
       ? `<p class="ok">✓ Zamówione na AliExpress ${esc(z.zrealizowano)}, nr ${esc(z.nrAli)}</p>
-         <button class="btn sec" data-cofnij="${esc(z.platnosc)}">Cofnij oznaczenie</button>`
+         <button class="btn sec" data-cofnij="${esc(z.platnosc)}">Cofnij oznaczenie</button>
+         ${sledzenie(z)}`
       : `<div class="row2"><input placeholder="Nr zamówienia z AliExpress" id="nr-${esc(z.platnosc)}" />
          <button class="btn" data-oznacz="${esc(z.platnosc)}">Oznacz jako zamówione</button></div>`}
   </div>`;
 }
 
+function sledzenie(z) {
+  if (z.zwrot) return "";
+  if (z.nrSledzenia) return `<div class="sled"><p class="ok">✓ Numer śledzenia ${esc(z.nrSledzenia)} wysłany klientowi ${esc(z.sledzenieWyslano)}</p>
+    <a href="https://t.17track.net/en#nums=${encodeURIComponent(z.nrSledzenia)}" target="_blank" rel="noopener">Sprawdź paczkę ↗</a></div>`;
+  return `<div class="sled"><p class="mut">Gdy AliExpress pokaże numer śledzenia (zwykle po 2–5 dniach), wpisz go tutaj. Klient dostanie maila z linkiem.</p>
+    <div class="row2"><input placeholder="Numer śledzenia, np. LP00123456789CN" id="sl-${esc(z.platnosc)}" />
+    <button class="btn" data-sledzenie="${esc(z.platnosc)}">Wyślij numer klientowi</button></div></div>`;
+}
+
+function odpowiedzi() {
+  const lista = typeof ODPOWIEDZI !== "undefined" ? ODPOWIEDZI : [];
+  $("lista").innerHTML = `<p class="mut">Kliknij pytanie, uzupełnij pola w [ ] i wklej odpowiedź do maila. Tekst zmienisz w pliku <b>odpowiedzi.js</b>.</p>` +
+    lista.map((o) => {
+      const t = o.tekst.replaceAll("{sklep}", location.origin);
+      return `<details class="odp"><summary>${esc(o.pytanie)}</summary>
+        <p class="mut">${esc(o.kiedy)}</p><pre>${esc(t)}</pre>
+        <button class="btn sec" data-kopiuj="${esc(t)}">Kopiuj odpowiedź</button></details>`;
+    }).join("");
+}
+
 function pokaz() {
   const nowe = dane.zamowienia.filter((z) => !z.nrAli && !z.zwrot);
   $("ileNowe").textContent = nowe.length ? `(${nowe.length})` : "";
+  const bezNumeru = dane.zamowienia.filter((z) => z.nrAli && !z.zwrot && !z.nrSledzenia).length;
+  $("ileSled").textContent = bezNumeru ? `(${bezNumeru} bez śledzenia)` : "";
   document.querySelectorAll(".tabs [data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === zakladka));
   if (zakladka === "ceny") return ceny();
-  const lista = zakladka === "nowe" ? nowe : dane.zamowienia.filter((z) => z.nrAli || z.zwrot);
+  if (zakladka === "odpowiedzi") return odpowiedzi();
+  const lista = zakladka === "nowe" ? nowe : dane.zamowienia.filter((z) => z.nrAli || z.zwrot)
+    .sort((a, b) => !!a.nrSledzenia - !!b.nrSledzenia); // najpierw te bez numeru śledzenia
   $("lista").innerHTML = lista.length ? lista.map(karta).join("")
     : `<p class="mut">${zakladka === "nowe" ? "Brak nowych zamówień 🎉" : "Nic tu jeszcze nie ma."}</p>`;
 }
@@ -166,7 +199,7 @@ function ceny() {
 
 $("login").onsubmit = (e) => { e.preventDefault(); sessionStorage.setItem("haslo", $("haslo").value); wczytaj(); };
 $("odswiez").onclick = wczytaj;
-document.querySelector(".tabs").addEventListener("click", (e) => { if (e.target.dataset.t) { zakladka = e.target.dataset.t; pokaz(); } });
+document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { zakladka = b.dataset.t; pokaz(); } });
 $("lista").addEventListener("click", async (e) => {
   const t = e.target.closest("button");
   if (!t) return;
@@ -174,6 +207,23 @@ $("lista").addEventListener("click", async (e) => {
     await navigator.clipboard.writeText(t.dataset.kopiuj);
     const stary = t.dataset.etykieta || "Kopiuj";
     t.textContent = "✓ Skopiowano"; setTimeout(() => (t.textContent = stary), 1200);
+  }
+  if (t.dataset.sledzenie) {
+    const platnosc = t.dataset.sledzenie;
+    const numer = $("sl-" + platnosc).value.trim();
+    if (!numer) { $("sl-" + platnosc).focus(); return; }
+    t.disabled = true; t.textContent = "Wysyłam…";
+    try {
+      const r = await fetch("/.netlify/functions/sledzenie", {
+        method: "POST",
+        headers: { "x-haslo": sessionStorage.getItem("haslo") || "", "Content-Type": "application/json" },
+        body: JSON.stringify({ platnosc, numer }),
+      });
+      const d = await r.json().catch(() => ({ error: "Serwer nie odpowiada (kod " + r.status + ")" }));
+      if (!r.ok) throw new Error(d.error || "Błąd");
+      await wczytaj();
+    } catch (err) { $("err").textContent = err.message; $("err").hidden = false; t.disabled = false; t.textContent = "Wyślij numer klientowi"; }
+    return;
   }
   const id = t.dataset.oznacz || t.dataset.cofnij;
   if (id) {

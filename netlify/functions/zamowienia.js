@@ -47,6 +47,8 @@ async function lista(key) {
         zwrot: pi?.latest_charge && typeof pi.latest_charge === "object" ? pi.latest_charge.refunded : false,
         nrAli: pi?.metadata?.aliexpress_zamowienie || "",
         zrealizowano: pi?.metadata?.zrealizowano || "",
+        nrSledzenia: pi?.metadata?.nr_sledzenia || "",
+        sledzenieWyslano: pi?.metadata?.sledzenie_wyslano || "",
         klient: {
           imie: wys.name || c.name || "",
           email: c.email || "",

@@ -393,6 +393,42 @@ const PRODUKTY = [
       ["How long does one charge last?", "Many play sessions. Recharge it with the USB cable when the light gets weaker."],
     ],
   },
+  {
+    id: 12, nazwa: "Automatic Laser Cat Toy", cena: 49.9,
+    opis: "Stands on the floor and projects a moving laser path that your cat chases on its own. 3 modes, auto shut-off.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sfc6a4f7de1714eeb8092788d4507fa90q.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sfc6a4f7de1714eeb8092788d4507fa90q.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S16eae996e29648bf9abe0a98dc29ebcfY.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf7ceec2b7a0f4c1280f6eb03d68a1a7cI.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S01cdf40561df4e38a05b6c95df229ab9D.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9ee0774cf43046f6acdeeca15369eb2eM.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sd34dd483830c4439b3c77ce1872c7b612.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9afac58d0b3549f8ae9a5d4808294cc3l.jpg"],
+    zalety: [
+      "Plays with your cat on its own: put it on a shelf or the floor and switch it on.",
+      "The light moves randomly across the floor, so your cat never knows where it goes next.",
+      "3 modes: fast, slow and a handheld mode for playing together.",
+      "Turns itself off automatically, so it never runs all day.",
+      "Works on USB power or 4 AA batteries.",
+    ],
+    opisDlugi: [
+      "Indoor cats need to hunt, even when you are busy. This little tower projects a moving light onto the floor in front of it, and your cat runs, pounces and swats at it with its paws.",
+      "In the timer mode it starts by itself every few hours for short play sessions, so your cat gets exercise while you are at work.",
+    ],
+    jakUzywac: [
+      "Put the toy on the floor or a low shelf in an open space, away from stairs and fragile things.",
+      "Connect the USB cable or put in 4 AA batteries.",
+      "Choose a mode with the button: fast, slow, or handheld.",
+      "Never let the light shine into eyes. Do not leave very young kittens alone with it.",
+      "After the game, give your cat a real toy or a treat to catch, so the hunt feels finished.",
+    ],
+    szczegoly: [
+      ["In the box", "1 automatic laser toy, USB cable"],
+      ["Modes", "Fast (15 min), timer (every 2 hours, up to 12 hours), handheld"],
+      ["Power", "USB cable or 4 x AA batteries (not included)"],
+      ["Projection", "Adjustable angle, moving light on the floor"],
+      ["Best for", "Indoor cats, cats home alone during the day"],
+    ],
+    faq: [
+      ["Does it work when I am not home?", "Yes. In the timer mode it plays for a short time every 2 hours and turns off after 12 hours."],
+      ["Is the laser safe?", "It uses a low-power light. Place it so the light points at the floor, not at eye level, and never look into it."],
+      ["Do I need batteries?", "No, you can use the USB cable. Batteries (4 x AA) are only needed if you want to use it without a cable."],
+    ],
+  },
 ];
 
 // ============================================================
