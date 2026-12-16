@@ -47,6 +47,7 @@
         <button data-t="nowe" class="on">Do zamówienia <span id="ileNowe"></span></button>
         <button data-t="gotowe">Zamówione</button>
         <button data-t="ceny">Ceny i zysk</button>
+        <button data-t="sprzedaz">Sprzedaż produktów</button>
         <button id="odswiez" title="Odśwież">🔄</button>
       </div>
       <div id="lista"></div>
@@ -142,6 +143,7 @@ function pokaz() {
   $("ileNowe").textContent = nowe.length ? `(${nowe.length})` : "";
   document.querySelectorAll(".tabs [data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === zakladka));
   if (zakladka === "ceny") return ceny();
+  if (zakladka === "sprzedaz") return sprzedaz();
   const lista = zakladka === "nowe" ? nowe : dane.zamowienia.filter((z) => z.nrAli || z.zwrot);
   $("lista").innerHTML = lista.length ? lista.map(karta).join("")
     : `<p class="mut">${zakladka === "nowe" ? "Brak nowych zamówień 🎉" : "Nic tu jeszcze nie ma."}</p>`;
@@ -162,6 +164,32 @@ function ceny() {
     <p class="mut">Cena zakupu to to, co płacisz na AliExpress razem z wysyłką. Zmienisz ją w pliku <b>dostawcy.js</b>.
     Pamiętaj, że Stripe pobiera ok. 1,5% + 0,25 € od każdej płatności.</p>
     <table><tr><th>Produkt</th><th>Sprzedajesz</th><th>Kupujesz</th><th>Zysk na sztuce</th><th>AliExpress</th></tr>${wiersze}</table>`;
+}
+
+async function sprzedaz() {
+  $("lista").innerHTML = "<p class='mut'>Liczę sprzedaż z ostatnich 30 dni…</p>";
+  let r;
+  try {
+    const odp = await fetch("/.netlify/functions/zamowienia?sprzedaz=1", { headers: { "x-haslo": sessionStorage.getItem("haslo") || "" } });
+    r = await odp.json().catch(() => ({ error: "Serwer nie odpowiada (kod " + odp.status + ")" }));
+    if (!odp.ok) throw new Error(r.error || "Błąd");
+  } catch (e) { $("lista").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  if (zakladka !== "sprzedaz") return;
+  const OCENA = {
+    slaby: `<span class="uwaga">Słabo: 0 szt. w ${r.progDni} dni</span>`,
+    "za-wczesnie": `<span class="mut">Za wcześnie na ocenę</span>`,
+    ok: `<span class="ok">Sprzedaje się</span>`,
+  };
+  const kol = { slaby: 0, ok: 1, "za-wczesnie": 2 };
+  const wiersze = [...r.produkty].sort((a, b) => kol[a.ocena] - kol[b.ocena] || a.d30 - b.d30).map((p) => `
+    <tr><td>${esc(p.nazwa)}<br><span class="mut">w sklepie ${p.dniWSklepie ?? "?"} dni</span></td>
+    <td>${p.d7}</td><td>${p.d14}</td><td>${p.d30}</td><td>${kasa(p.przychod30)}</td>
+    <td>${p.ostatnia || "–"}</td><td>${OCENA[p.ocena]}</td></tr>`).join("");
+  $("lista").innerHTML = `
+    <p class="mut">Opłacone zamówienia z ostatnich 30 dni: ${r.zamowien30}. Liczby w tabeli to sprzedane sztuki (bez zwrotów).
+    Produkt oznaczam jako słaby, gdy jest w sklepie co najmniej ${r.progDni} dni i przez ostatnie ${r.progDni} dni nikt go nie kupił.
+    To tylko podpowiedź: nic nie jest usuwane automatycznie.</p>
+    <table><tr><th>Produkt</th><th>7 dni</th><th>14 dni</th><th>30 dni</th><th>Przychód 30 dni</th><th>Ostatnia sprzedaż</th><th>Ocena</th></tr>${wiersze}</table>`;
 }
 
 $("login").onsubmit = (e) => { e.preventDefault(); sessionStorage.setItem("haslo", $("haslo").value); wczytaj(); };

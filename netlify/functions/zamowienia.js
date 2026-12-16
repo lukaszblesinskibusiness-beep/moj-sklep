@@ -13,6 +13,7 @@ exports.handler = async (event) => {
   if (!zgodne(event.headers["x-haslo"] || "", haslo)) return json(401, { error: "Złe hasło" });
 
   try {
+    if (event.httpMethod === "GET" && event.queryStringParameters?.sprzedaz) return json(200, await sprzedaz(key));
     if (event.httpMethod === "GET") return json(200, { zamowienia: await lista(key), produkty: cennik() });
     if (event.httpMethod === "POST") {
       const { platnosc, nrAli } = JSON.parse(event.body || "{}");
@@ -80,6 +81,64 @@ async function pozycje(key, s) {
     aliexpress: DOSTAWCY[id]?.aliexpress || "",
     wariant: DOSTAWCY[id]?.wariant || "",
   }));
+}
+
+// Raport: ile sztuk każdego produktu sprzedano w ostatnich 7, 14 i 30 dniach (bez zwrotów).
+// Produkt jest „słaby”, gdy jest w sklepie co najmniej PROG_DNI dni i nie sprzedał się ani razu w tym czasie.
+const PROG_DNI = 14;
+async function sprzedaz(key) {
+  const teraz = Date.now(), dzien = 86400000;
+  const od = Math.floor((teraz - 30 * dzien) / 1000);
+  const sesje = [];
+  let po = "";
+  for (let i = 0; i < 20; i++) {
+    const q = `checkout/sessions?limit=100&status=complete&created[gte]=${od}&expand[]=data.payment_intent.latest_charge${po}`;
+    const { data, has_more } = await stripe(key, q);
+    sesje.push(...data);
+    if (!has_more || !data.length) break;
+    po = `&starting_after=${data[data.length - 1].id}`;
+  }
+  const staty = {};
+  PRODUKTY.forEach((p) => (staty[p.id] = { d7: 0, d14: 0, d30: 0, przychod30: 0, ostatnia: "" }));
+  let zamowien30 = 0;
+  for (const s of sesje) {
+    if (s.payment_status !== "paid") continue;
+    const pi = typeof s.payment_intent === "object" ? s.payment_intent : null;
+    if (pi?.latest_charge?.refunded) continue;
+    zamowien30++;
+    const ileDni = (teraz - s.created * 1000) / dzien;
+    const data = new Date(s.created * 1000).toISOString().slice(0, 10);
+    for (const { p, ile } of await pozycjeSurowe(key, s)) {
+      const st = p && staty[p.id];
+      if (!st) continue;
+      st.d30 += ile;
+      st.przychod30 += ile * p.cena;
+      if (ileDni <= 14) st.d14 += ile;
+      if (ileDni <= 7) st.d7 += ile;
+      if (data > st.ostatnia) st.ostatnia = data;
+    }
+  }
+  const produkty = PRODUKTY.map((p) => {
+    const d = DOSTAWCY[p.id] || {};
+    const dniWSklepie = d.dodano ? Math.floor((teraz - Date.parse(d.dodano)) / dzien) : null;
+    const st = staty[p.id];
+    let ocena = "ok";
+    if (dniWSklepie !== null && dniWSklepie < PROG_DNI) ocena = "za-wczesnie";
+    else if (st.d14 === 0) ocena = "slaby";
+    return { id: p.id, nazwa: p.nazwa, cena: p.cena, dodano: d.dodano || "", dniWSklepie, ...st, ocena };
+  });
+  return { wygenerowano: new Date(teraz).toISOString(), progDni: PROG_DNI, zamowien30, produkty };
+}
+
+async function pozycjeSurowe(key, s) {
+  if (s.metadata?.produkty) {
+    return s.metadata.produkty.split(",").map((x) => {
+      const [id, ile] = x.split(":");
+      return { p: PRODUKTY.find((p) => String(p.id) === id), ile: Number(ile) || 1 };
+    });
+  }
+  const { data } = await stripe(key, `checkout/sessions/${s.id}/line_items?limit=100`);
+  return data.map((li) => ({ p: PRODUKTY.find((p) => p.nazwa === li.description), ile: li.quantity }));
 }
 
 function cennik() {
