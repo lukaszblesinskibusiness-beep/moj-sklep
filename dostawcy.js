@@ -21,6 +21,7 @@ const DOSTAWCY = {
   8: { aliexpress: "https://www.aliexpress.com/item/1005010759643078.html", wariant: "Oval 50x36cm (Choice, ocena 4.9, 1000+ sprzedanych, dostawa ok. 5-8 dni)", cenaZakupu: 33.19, sprawdzono: "2026-12-15" },
   9: { aliexpress: "https://www.aliexpress.com/item/1005012814796590.html", wariant: "Kolor: HIMMELBLAU, 1,2L (Pet Dance, Choice, ocena 4.9)", cenaZakupu: 11.69, sprawdzono: "2026-12-15" },
   10: { aliexpress: "https://www.aliexpress.com/item/1005007344783830.html", wariant: "Rozmiar S, Random Color - kup 3 sztuki (0,93 EUR/szt., ocena 4.9, 5000+ sprzedanych)", cenaZakupu: 2.79, sprawdzono: "2026-12-15" },
+  11: { aliexpress: "https://www.aliexpress.com/item/1005008563565914.html", wariant: "Color: WEISS (biało-różowa łapka) albo schwarz - 1 sztuka (ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 6.79, sprawdzono: "2026-12-16" },
 };
 
 if (typeof module !== "undefined") module.exports = { DOSTAWCY };

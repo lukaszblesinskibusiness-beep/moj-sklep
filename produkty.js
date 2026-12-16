@@ -357,6 +357,42 @@ const PRODUKTY = [
       ["Which colours will I get?", "Colours are random and come in bright mixed shades."],
     ],
   },
+  {
+    id: 11, nazwa: "Paw Laser Projector (5 patterns)", cena: 14.9,
+    opis: "A paw-shaped light projector with 5 patterns, including a running mouse. USB rechargeable, fits on your keyring.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S8f96b42941db481088934600402d52c6N.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S8f96b42941db481088934600402d52c6N.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S5d71f064db11438986b675d76e741bc9c.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Se79bf46ba74042efacfd980b959e2b71G.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S3614a5c034874577913a86a52279b18b6.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf337ec969820419b8ebad33b0a1f131ah.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S00ea4c647393456295be8cbfb9983e27E.jpg"],
+    zalety: [
+      "5 patterns in one toy: mouse, fish, butterfly, star and smiley face.",
+      "Turn the wheel to change the shape, so the game never gets boring.",
+      "USB rechargeable: no batteries to buy.",
+      "Small paw design with a keyring, always at hand.",
+      "Lets you play with your cat from the sofa.",
+    ],
+    opisDlugi: [
+      "Cats can't resist a light that runs away. Point the paw at the floor or wall and watch your cat stalk, chase and jump after the little mouse.",
+      "It is a quick way to give an indoor cat real exercise. Five minutes of chasing is often enough for a tired, happy cat.",
+    ],
+    jakUzywac: [
+      "Charge the toy with the USB cable before first use.",
+      "Choose a pattern with the wheel and press the button.",
+      "Move the light slowly along the floor and walls, like escaping prey.",
+      "Never shine the light into the eyes of your cat, other pets or people.",
+      "End every game by letting your cat catch a real toy or a treat, so the hunt feels finished.",
+    ],
+    szczegoly: [
+      ["In the box", "1 paw projector, USB charging cable"],
+      ["Patterns", "5: mouse, fish, butterfly, star, smiley face"],
+      ["Power", "Built-in rechargeable battery, USB"],
+      ["Size and weight", "About 5 x 5 cm, 40 g"],
+      ["Colour", "White and pink or black"],
+    ],
+    faq: [
+      ["Is it safe for my cat?", "Yes, when used correctly. Never point it at the eyes and keep it away from children."],
+      ["Why should my cat catch something at the end?", "A light can never be caught. Ending with a real toy or a treat stops your cat from feeling frustrated."],
+      ["How long does one charge last?", "Many play sessions. Recharge it with the USB cable when the light gets weaker."],
+    ],
+  },
 ];
 
 // Dane sklepu
