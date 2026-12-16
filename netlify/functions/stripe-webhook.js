@@ -53,7 +53,7 @@ async function porzucone(s) {
   if (!email || !link) return;
   // Nie przypominaj, jeśli klient w międzyczasie zapłacił w innym oknie
   if (await kupilWOstatniejDobie(email)) return;
-  const m = M.mailKoszyk({ pozycje: M.pozycjeZMetadanych(s.metadata?.produkty), link });
+  const m = M.mailKoszyk({ pozycje: M.pozycjeZMetadanych(s.metadata?.koszyk || s.metadata?.produkty), link });
   // Najwyżej jedno przypomnienie dziennie na adres e-mail
   const dzien = new Date().toISOString().slice(0, 10);
   await M.wyslij({ do: email, ...m, klucz: `koszyk-${email.toLowerCase()}-${dzien}` });

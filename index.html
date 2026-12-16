@@ -33,7 +33,7 @@
   <main class="wrap" id="productView" hidden></main>
 
   <footer class="foot">
-    <div class="wrap">© <span id="year"></span> <span class="shop-name">The Purr Family</span> · <a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns &amp; withdrawal</a> · <a href="/regulamin.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/impressum.html">Impressum</a> · <a href="/faq.html">FAQ</a> · Contact: <a id="footEmail" href="#"></a></div>
+    <div class="wrap">© <span id="year"></span> <span class="shop-name">The Purr Family</span> · <a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns &amp; withdrawal</a> · <a href="/regulamin.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/impressum.html">Impressum</a> · <a href="/faq.html">FAQ</a><span class="cookie-link"> · <a href="#">Cookie settings</a></span> · Contact: <a id="footEmail" href="#"></a></div>
   </footer>
 
   <!-- Koszyk -->
@@ -47,6 +47,7 @@
     <div id="cartView">
       <ul class="cart-list" id="cartList"></ul>
       <div class="summary" id="summary"></div>
+      <div class="upsell" id="upsell"></div>
       <div class="remind">
         <label>Your email <span class="opt">(for the order confirmation)</span>
           <input type="email" id="payEmail" autocomplete="email" placeholder="you@example.com" /></label>
@@ -81,6 +82,7 @@
 
   <div class="toast" id="toast"></div>
 
+  <script src="sledzenie.js"></script>
   <script src="produkty.js"></script>
   <script src="app.js"></script>
 </body>
