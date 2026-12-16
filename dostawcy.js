@@ -5,22 +5,23 @@
 //  - wariant:     co dokładnie wybrać na stronie (kolor, rozmiar, zestaw)
 //  - cenaZakupu:  ile płacisz na AliExpress razem z wysyłką (w euro)
 //  - sprawdzono:  kiedy ostatnio sprawdziłeś cenę (rrrr-mm-dd)
+//  - dodano:      kiedy produkt pojawił się w sklepie (rrrr-mm-dd), do raportu sprzedaży
 //  Ceny zakupu bez wysyłki. Darmowa wysyłka od 10 € w jednym zamówieniu,
 //  poniżej doliczana jest mała opłata za wysyłkę.
 //  Gdy cena na AliExpress się zmieni, popraw tu cenaZakupu,
 //  a panel /zamowienia.html pokaże Ci nowy zysk na każdej sztuce.
 // ============================================================
 const DOSTAWCY = {
-  1: { aliexpress: "https://www.aliexpress.com/item/1005009734868345.html", wariant: "MULTICOLOR, zestaw 5 wędek (Choice, ocena 4.8, 1000+ sprzedanych)", cenaZakupu: 3.05, sprawdzono: "2026-12-15" },
-  2: { aliexpress: "https://www.aliexpress.com/item/1005006354491640.html", wariant: "Kup 3 sztuki, kolory dowolne (2,96 € za szt. przy 2+; ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 8.88, sprawdzono: "2026-12-15" },
-  3: { aliexpress: "https://www.aliexpress.com/item/1005009412950765.html", wariant: "Kolor: Blue and grey (Choice, ocena 4.8, 324 sprzedanych)", cenaZakupu: 9.99, sprawdzono: "2026-12-15" },
-  4: { aliexpress: "https://www.aliexpress.com/item/1005010228822586.html", wariant: "Kolor: Blue (Choice, USB, ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 5.09, sprawdzono: "2026-12-15" },
-  5: { aliexpress: "https://www.aliexpress.com/item/1005010676720851.html", wariant: "Grey with Remote (Choice, ocena 4.7, 207 sprzedanych)", cenaZakupu: 13.39, sprawdzono: "2026-12-15" },
-  6: { aliexpress: "https://www.aliexpress.com/item/1005008463867776.html", wariant: "Kolor: Blue (Speedy Tail 2.0, Choice, ocena 4.8, 380 sprzedanych)", cenaZakupu: 7.79, sprawdzono: "2026-12-15" },
-  7: { aliexpress: "https://www.aliexpress.com/item/1005010332289760.html", wariant: "Jumping shrimp (homar, USB, Choice, ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 5.69, sprawdzono: "2026-12-15" },
-  8: { aliexpress: "https://www.aliexpress.com/item/1005010759643078.html", wariant: "Oval 50x36cm (Choice, ocena 4.9, 1000+ sprzedanych, dostawa ok. 5-8 dni)", cenaZakupu: 33.19, sprawdzono: "2026-12-15" },
-  9: { aliexpress: "https://www.aliexpress.com/item/1005012814796590.html", wariant: "Kolor: HIMMELBLAU, 1,2L (Pet Dance, Choice, ocena 4.9)", cenaZakupu: 11.69, sprawdzono: "2026-12-15" },
-  10: { aliexpress: "https://www.aliexpress.com/item/1005007344783830.html", wariant: "Rozmiar S, Random Color - kup 3 sztuki (0,93 EUR/szt., ocena 4.9, 5000+ sprzedanych)", cenaZakupu: 2.79, sprawdzono: "2026-12-15" },
+  1: { aliexpress: "https://www.aliexpress.com/item/1005009734868345.html", wariant: "MULTICOLOR, zestaw 5 wędek (Choice, ocena 4.8, 1000+ sprzedanych)", cenaZakupu: 3.05, sprawdzono: "2026-12-15", dodano: "2026-12-12" },
+  2: { aliexpress: "https://www.aliexpress.com/item/1005006354491640.html", wariant: "Kup 3 sztuki, kolory dowolne (2,96 € za szt. przy 2+; ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 8.88, sprawdzono: "2026-12-15", dodano: "2026-12-12" },
+  3: { aliexpress: "https://www.aliexpress.com/item/1005009412950765.html", wariant: "Kolor: Blue and grey (Choice, ocena 4.8, 324 sprzedanych)", cenaZakupu: 9.99, sprawdzono: "2026-12-15", dodano: "2026-12-12" },
+  4: { aliexpress: "https://www.aliexpress.com/item/1005010228822586.html", wariant: "Kolor: Blue (Choice, USB, ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 5.09, sprawdzono: "2026-12-15", dodano: "2026-12-12" },
+  5: { aliexpress: "https://www.aliexpress.com/item/1005010676720851.html", wariant: "Grey with Remote (Choice, ocena 4.7, 207 sprzedanych)", cenaZakupu: 13.39, sprawdzono: "2026-12-15", dodano: "2026-12-12" },
+  6: { aliexpress: "https://www.aliexpress.com/item/1005008463867776.html", wariant: "Kolor: Blue (Speedy Tail 2.0, Choice, ocena 4.8, 380 sprzedanych)", cenaZakupu: 7.79, sprawdzono: "2026-12-15", dodano: "2026-12-15" },
+  7: { aliexpress: "https://www.aliexpress.com/item/1005010332289760.html", wariant: "Jumping shrimp (homar, USB, Choice, ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 5.69, sprawdzono: "2026-12-15", dodano: "2026-12-15" },
+  8: { aliexpress: "https://www.aliexpress.com/item/1005010759643078.html", wariant: "Oval 50x36cm (Choice, ocena 4.9, 1000+ sprzedanych, dostawa ok. 5-8 dni)", cenaZakupu: 33.19, sprawdzono: "2026-12-15", dodano: "2026-12-15" },
+  9: { aliexpress: "https://www.aliexpress.com/item/1005012814796590.html", wariant: "Kolor: HIMMELBLAU, 1,2L (Pet Dance, Choice, ocena 4.9)", cenaZakupu: 11.69, sprawdzono: "2026-12-15", dodano: "2026-12-15" },
+  10: { aliexpress: "https://www.aliexpress.com/item/1005007344783830.html", wariant: "Rozmiar S, Random Color - kup 3 sztuki (0,93 EUR/szt., ocena 4.9, 5000+ sprzedanych)", cenaZakupu: 2.79, sprawdzono: "2026-12-15", dodano: "2026-12-15" },
 };
 
 if (typeof module !== "undefined") module.exports = { DOSTAWCY };
