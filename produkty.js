@@ -595,7 +595,7 @@ const PRODUKTY = [
     ],
   },
   {
-    id: 18, nazwa: "Smart Fresh Water Fountain 3 L", cena: 99.9,
+    id: 18, nazwa: "Smart Fresh Water Fountain 3 L", cena: 79.9,
     opis: "Always fresh water: a separate tank for clean water and one for used water, so dirty water never goes back into the bowl. No filters, wireless and rechargeable.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S07fcfa72c89343289fa3c4cdea09629cb.png",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S07fcfa72c89343289fa3c4cdea09629cb.png", "https://ae-pic-a1.aliexpress-media.com/kf/Sf597f6baa1c0455fb292f40df9785d93s.png", "https://ae-pic-a1.aliexpress-media.com/kf/S33434337763f4f5e8ec371fc65831903W.png", "https://ae-pic-a1.aliexpress-media.com/kf/Sbef8ed4c5620406d84e5b145e7d8fb7cD.png", "https://ae-pic-a1.aliexpress-media.com/kf/Sc7ceb5fd2ff344febf7d49f9ddcc60eeZ.png", "https://ae-pic-a1.aliexpress-media.com/kf/S7a5da6a2a6fc4cbe84a90ef78a938c3dn.png", "https://ae-pic-a1.aliexpress-media.com/kf/S59b356aa1f4242b19415b7fccab1eb0aX.jpg"],
