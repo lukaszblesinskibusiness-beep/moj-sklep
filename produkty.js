@@ -463,6 +463,101 @@ const PRODUKTY = [
       ["How long does delivery take?", "It ships from a warehouse in Europe, so it usually arrives within a few working days."],
     ],
   },
+  {
+    id: 14, nazwa: "Flapping Sparrow Cat Toy", cena: 14.9,
+    opis: "A soft plush sparrow that flaps its wings like a real bird. Your cat stalks, pounces and wrestles it.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sca86469e8c80406da2336d423ae25896h.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sca86469e8c80406da2336d423ae25896h.jpg"],
+    zalety: [
+      "Flaps its wings like a real bird, so your cat's hunting instinct kicks in at once.",
+      "Soft, bite-resistant plush for hugging, kicking and biting.",
+      "Keeps your cat busy on its own when you are working or out.",
+      "One of the most loved cat toys online, with over 10,000 sold.",
+    ],
+    opisDlugi: [
+      "Birds are the prey cats dream about. This plush sparrow flaps its wings, so it looks alive, and even calm cats get curious.",
+      "It is soft and made to be grabbed, kicked and carried around, just like a real catch.",
+    ],
+    jakUzywac: [
+      "Put the sparrow on the floor near your cat.",
+      "Make it flap once so your cat sees it move.",
+      "Let your cat stalk and catch it.",
+      "Check the toy from time to time and put it away if it gets damaged.",
+    ],
+    szczegoly: [
+      ["Material", "Soft plush"],
+      ["Movement", "Flapping wings"],
+      ["Best for", "Hunters of all ages, bored indoor cats"],
+    ],
+    faq: [
+      ["Can it fly?", "No. It flaps its wings on the spot, which is exactly what makes cats pounce."],
+      ["Is it safe?", "Yes for normal play. Put it away if your cat starts tearing the plush open."],
+    ],
+  },
+  {
+    id: 15, nazwa: "Smart Wiggle Snake Cat Toy", cena: 29.9,
+    opis: "An electronic snake that wiggles across the floor, avoids obstacles and starts when your cat touches it. USB rechargeable.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sc87c4b79f9774dfba1bcf0673fbb9c9fZ.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sc87c4b79f9774dfba1bcf0673fbb9c9fZ.jpg"],
+    zalety: [
+      "Wiggles like a real worm or snake, so your cat cannot resist chasing it.",
+      "Smart sensor: it starts moving when touched and goes around obstacles.",
+      "USB rechargeable, so there are no batteries to buy.",
+      "Great exercise for indoor cats while you are busy.",
+      "Very popular with cat owners, with thousands sold.",
+    ],
+    opisDlugi: [
+      "Cats love prey that wriggles and escapes. This little snake moves in unpredictable wiggles across the floor and changes direction when it hits a wall or furniture.",
+      "Touch it and it comes to life. Charge it by USB and it is ready for the next chase.",
+    ],
+    jakUzywac: [
+      "Charge the snake with the USB cable before the first use.",
+      "Switch it on and put it on a flat floor.",
+      "Let your cat discover it. A gentle tap makes it move again.",
+      "Switch it off after play to save the battery.",
+    ],
+    szczegoly: [
+      ["Power", "Built-in battery, USB rechargeable"],
+      ["Movement", "Wiggles, senses touch, avoids obstacles"],
+      ["Works best on", "Hard floors and low carpets"],
+      ["Best for", "Active cats, cats home alone"],
+    ],
+    faq: [
+      ["Will it scare my cat?", "Some cats are surprised the first time. Let your cat sniff it while it is switched off first."],
+      ["Does it work on carpet?", "It works best on hard floors and low carpets."],
+    ],
+  },
+  {
+    id: 16, nazwa: "Laser Play Collar for Cats", cena: 14.9,
+    opis: "A light, adjustable collar with a small built-in light pointer. Your cat chases the dot it makes itself. USB rechargeable.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S705f58fcde104fe4bb4a3b9381da916eO.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S705f58fcde104fe4bb4a3b9381da916eO.jpg"],
+    zalety: [
+      "Your cat plays with itself: every move of the head moves the light dot.",
+      "Light and adjustable, fits most cats.",
+      "USB rechargeable, no batteries needed.",
+      "A fun, new way to get lazy cats moving.",
+    ],
+    opisDlugi: [
+      "The small pointer sits on the collar and projects a light dot onto the floor in front of your cat. When your cat moves, the dot moves too, and the chase begins.",
+      "Use it for short play sessions while you are at home, then take the collar off.",
+    ],
+    jakUzywac: [
+      "Charge the pointer with the USB cable.",
+      "Put the collar on loosely: two fingers should fit underneath.",
+      "Switch it on and watch your cat play for 10 to 15 minutes.",
+      "Use it only while you are watching, and take it off after play.",
+    ],
+    szczegoly: [
+      ["Power", "Built-in battery, USB rechargeable"],
+      ["Size", "Adjustable collar"],
+      ["Best for", "Lazy or bored indoor cats"],
+    ],
+    faq: [
+      ["Is it safe for my cat's eyes?", "The light points down at the floor in front of your cat. Use it only under supervision and never point it at eyes."],
+      ["Can my cat wear it all day?", "No. It is a toy for short play sessions while you are watching. Take it off after play."],
+    ],
+  },
 ];
 
 // Dane sklepu

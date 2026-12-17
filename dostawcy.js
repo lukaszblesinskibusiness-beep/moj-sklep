@@ -24,6 +24,9 @@ const DOSTAWCY = {
   11: { aliexpress: "https://www.aliexpress.com/item/1005008563565914.html", wariant: "Color: WEISS (biało-różowa łapka) albo schwarz - 1 sztuka (ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 6.79, sprawdzono: "2026-12-16" },
   12: { aliexpress: "https://www.aliexpress.com/item/1005007097129366.html", wariant: "Farbe: Little Devil (biała wieża z rogami, USB lub 4xAA) - 1 sztuka (ocena 4.9, 500+ sprzedanych)", cenaZakupu: 19.89, sprawdzono: "2026-12-16" },
   13: { aliexpress: "https://www.aliexpress.com/item/1005010248257974.html", wariant: "PawHut 53 cm, Brown and Green (wysyłka z Hiszpanii, darmowa, najszybciej 3 dni, bez cła; ocena 4.8, 58 sprzedanych)", cenaZakupu: 50.01, sprawdzono: "2026-12-17" },
+  14: { aliexpress: "https://www.aliexpress.com/item/1005010285603057.html", wariant: "Wróbel (Flapping Bird) - 1 sztuka (ocena 4.9, 10 000+ sprzedanych; sprawdź na stronie, czy wersja jest na baterię/USB)", cenaZakupu: 6.68, sprawdzono: "2026-12-17" },
+  15: { aliexpress: "https://www.aliexpress.com/item/1005007038385779.html", wariant: "Smart Sensing Snake, USB - 1 sztuka (ocena 4.9, 4000+ sprzedanych)", cenaZakupu: 14.14, sprawdzono: "2026-12-17" },
+  16: { aliexpress: "https://www.aliexpress.com/item/1005011977054444.html", wariant: "Obroża z laserem LED, USB - 1 sztuka (ocena 4.6, 212 sprzedanych)", cenaZakupu: 3.93, sprawdzono: "2026-12-17" },
 };
 
 if (typeof module !== "undefined") module.exports = { DOSTAWCY };
