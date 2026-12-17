@@ -429,6 +429,40 @@ const PRODUKTY = [
       ["Do I need batteries?", "No, you can use the USB cable. Batteries (4 x AA) are only needed if you want to use it without a cable."],
     ],
   },
+  {
+    id: 13, nazwa: "Tree Trunk Cat Tree with Cosy House", cena: 89.9,
+    opis: "A 53 cm cat tree that looks like a tree trunk, with a cosy hideaway, a soft bed on top, jute scratching posts and hanging play balls. Brown and green.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S51d9bf32a17541d59acaf505f50b81c0G.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S51d9bf32a17541d59acaf505f50b81c0G.jpg"],
+    zalety: [
+      "Looks like a little forest tree, so it fits nicely into your living room.",
+      "A cosy hideaway where your cat can hide, nap and feel safe.",
+      "Jute scratching posts save your sofa and keep claws healthy.",
+      "Hanging balls for quick play between naps.",
+      "Ships from a European warehouse, so it arrives fast.",
+    ],
+    opisDlugi: [
+      "Cats love to hide, scratch and watch the room from a safe spot. This tree trunk cat tree gives them all three in one compact piece of furniture.",
+      "The house in the trunk is a quiet hideaway, the bed on top is a soft lookout, and the jute posts are made for scratching. At 53 cm it is a great fit for kittens, smaller cats and flats with little space.",
+    ],
+    jakUzywac: [
+      "Assemble the tree with the included parts and tighten all screws.",
+      "Put it on a flat floor near a window or where your family spends time.",
+      "Rub a little catnip on the jute posts or put a treat in the house to make it interesting.",
+      "Check the screws every few weeks and tighten them if needed.",
+    ],
+    szczegoly: [
+      ["Height", "About 53 cm"],
+      ["Features", "Cat house, top bed, jute scratching posts, hanging play balls"],
+      ["Colour", "Brown and green"],
+      ["Best for", "Kittens, small and medium cats, smaller flats"],
+    ],
+    faq: [
+      ["Is it hard to assemble?", "No. It comes with simple instructions and the parts you need. It takes about 15 to 20 minutes."],
+      ["Is it big enough for a large cat?", "It is a compact tree, about 53 cm tall. It is best for kittens and small to medium cats."],
+      ["How long does delivery take?", "It ships from a warehouse in Europe, so it usually arrives within a few working days."],
+    ],
+  },
 ];
 
 // Dane sklepu

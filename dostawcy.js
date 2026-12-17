@@ -23,6 +23,7 @@ const DOSTAWCY = {
   10: { aliexpress: "https://www.aliexpress.com/item/1005007344783830.html", wariant: "Rozmiar S, Random Color - kup 3 sztuki (0,93 EUR/szt., ocena 4.9, 5000+ sprzedanych)", cenaZakupu: 2.79, sprawdzono: "2026-12-15" },
   11: { aliexpress: "https://www.aliexpress.com/item/1005008563565914.html", wariant: "Color: WEISS (biało-różowa łapka) albo schwarz - 1 sztuka (ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 6.79, sprawdzono: "2026-12-16" },
   12: { aliexpress: "https://www.aliexpress.com/item/1005007097129366.html", wariant: "Farbe: Little Devil (biała wieża z rogami, USB lub 4xAA) - 1 sztuka (ocena 4.9, 500+ sprzedanych)", cenaZakupu: 19.89, sprawdzono: "2026-12-16" },
+  13: { aliexpress: "https://www.aliexpress.com/item/1005010248257974.html", wariant: "PawHut 53 cm, Brown and Green (wysyłka z Hiszpanii, darmowa, najszybciej 3 dni, bez cła; ocena 4.8, 58 sprzedanych)", cenaZakupu: 50.01, sprawdzono: "2026-12-17" },
 };
 
 if (typeof module !== "undefined") module.exports = { DOSTAWCY };
