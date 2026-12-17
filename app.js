@@ -86,7 +86,8 @@ window.addEventListener("hashchange", stronaProduktu);
 stronaProduktu();
 
 document.body.addEventListener("click", (e) => {
-  const id = e.target.dataset.id;
+  // closest(): działa też, gdy przeglądarka tłumaczy stronę i owija tekst przycisku w <font>
+  const id = e.target.closest("[data-id]")?.dataset.id;
   if (!id) return;
   koszyk[id] = (koszyk[id] || 0) + 1;
   zapisz();
@@ -139,7 +140,7 @@ function odswiez() {
 }
 
 $("cartList").addEventListener("click", (e) => {
-  const { plus, minus } = e.target.dataset;
+  const { plus, minus } = e.target.closest("[data-plus],[data-minus]")?.dataset || {};
   if (plus) koszyk[plus]++;
   if (minus && --koszyk[minus] <= 0) delete koszyk[minus];
   zapisz();
