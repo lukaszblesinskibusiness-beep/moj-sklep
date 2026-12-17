@@ -15,8 +15,14 @@ exports.handler = async (event) => {
   try {
     if (event.httpMethod === "GET") return json(200, { zamowienia: await lista(key), produkty: cennik() });
     if (event.httpMethod === "POST") {
-      const { platnosc, nrAli } = JSON.parse(event.body || "{}");
+      const { platnosc, nrAli, zwrot } = JSON.parse(event.body || "{}");
       if (!/^pi_[A-Za-z0-9]+$/.test(platnosc || "")) return json(400, { error: "Złe dane" });
+      // Zwrot całej kwoty klientowi (przycisk „Zwróć pieniądze” w panelu)
+      if (zwrot === true) {
+        const f = new URLSearchParams({ payment_intent: platnosc });
+        const r = await stripe(key, "refunds", f);
+        return json(200, { ok: true, kwota: r.amount / 100, waluta: r.currency, status: r.status });
+      }
       const f = new URLSearchParams();
       f.append("metadata[aliexpress_zamowienie]", String(nrAli || "").slice(0, 100));
       f.append("metadata[zrealizowano]", nrAli ? new Date().toISOString().slice(0, 10) : "");
