@@ -629,6 +629,37 @@ const PRODUKTY = [
       ["How do I clean it?", "Rinse the bowl and tanks with warm water about once a week."],
     ],
   },
+  {
+    id: 19, nazwa: "Catnip Pre-Rolls Pack (3 kicker sticks)", cena: 19.9,
+    opis: "A funny fabric pack with 3 soft sticks filled with organic catnip. Your cat bites, kicks and hugs them, and you get the best photos.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S92cc6748258a448fb94204e55a17e9bd5.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S92cc6748258a448fb94204e55a17e9bd5.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S0beaa8d5078b44d5ac0403e746d1d03aL.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Scea835692e0c4b7a97b1cc8bb06ce01ay.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S51c8c4117283438bab34eb696ae22021N.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9ff8773cd59a4edba01c5ac08e0e23d1q.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S5d359734d8484e23b4fd2f1ab9603396k.jpg"],
+    zalety: [
+      "Filled with natural catnip that wakes up even lazy cats.",
+      "3 soft sticks plus a fabric pack your cat can play with too.",
+      "Perfect size for biting, hugging and bunny-kicking.",
+      "A funny gift idea that makes great photos and videos.",
+    ],
+    opisDlugi: [
+      "This playful set looks like a little pack of 'pre-rolls', but inside each soft stick is natural catnip. Most cats start sniffing, licking and rolling within a minute.",
+      "The sticks are just the right size to grab with the front paws and kick with the back legs. Keep one out and the rest in the pack so the catnip stays fresh.",
+    ],
+    jakUzywac: [
+      "Give your cat one stick and watch the fun start.",
+      "Keep the other sticks in the closed pack so the catnip stays fresh longer.",
+      "Swap sticks every few days to keep the toy interesting.",
+      "Check the sticks from time to time and replace them when the fabric gets damaged.",
+    ],
+    szczegoly: [
+      ["In the box", "1 fabric pack and 3 catnip sticks"],
+      ["Filling", "Natural catnip"],
+      ["Best for", "Cats that love to bite and kick, catnip lovers"],
+    ],
+    faq: [
+      ["Is catnip safe?", "Yes, catnip is a natural plant that is safe for cats. The effect lasts a few minutes and then fades."],
+      ["My cat ignores catnip. Will it still play?", "About one in three cats does not react to catnip. Many still enjoy the soft sticks for biting and kicking."],
+    ],
+  },
 ];
 
 // Dane sklepu
