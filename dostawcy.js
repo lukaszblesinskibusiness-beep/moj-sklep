@@ -27,6 +27,8 @@ const DOSTAWCY = {
   14: { aliexpress: "https://www.aliexpress.com/item/1005010285603057.html", wariant: "Wróbel (Flapping Bird) - 1 sztuka (ocena 4.9, 10 000+ sprzedanych, USB, ćwierka, 2 tryby)", cenaZakupu: 6.68, sprawdzono: "2026-12-17" },
   15: { aliexpress: "https://www.aliexpress.com/item/1005007038385779.html", wariant: "Smart Sensing Snake, USB - 1 sztuka (ocena 4.9, 4000+ sprzedanych)", cenaZakupu: 14.14, sprawdzono: "2026-12-17" },
   16: { aliexpress: "https://www.aliexpress.com/item/1005011977054444.html", wariant: "Obroża z laserem LED, USB - 1 sztuka (ocena 4.6, 212 sprzedanych)", cenaZakupu: 3.93, sprawdzono: "2026-12-17" },
+  17: { aliexpress: "https://www.aliexpress.com/item/1005013713030986.html", wariant: "Mata z rybkami i rozgwiazdami (niebieska), USB-C - 1 sztuka (Choice, darmowa wysyłka od 10 €, 6 sprzedanych - nowa oferta)", cenaZakupu: 10.49, sprawdzono: "2026-12-17" },
+  18: { aliexpress: "https://www.aliexpress.com/item/1005010130663327.html", wariant: "3LSmart fontanna 3L z osobnym zbiornikiem na brudną wodę, bez filtra - 1 sztuka (ocena 4.9, 1000+ sprzedanych); sprawdź kolor i wersję z/bez aplikacji", cenaZakupu: 71.99, sprawdzono: "2026-12-17" },
 };
 
 if (typeof module !== "undefined") module.exports = { DOSTAWCY };
