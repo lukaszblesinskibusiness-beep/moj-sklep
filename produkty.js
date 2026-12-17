@@ -432,8 +432,8 @@ const PRODUKTY = [
   {
     id: 13, nazwa: "Tree Trunk Cat Tree with Cosy House", cena: 89.9,
     opis: "A 53 cm cat tree that looks like a tree trunk, with a cosy hideaway, a soft bed on top, jute scratching posts and hanging play balls. Brown and green.",
-    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S51d9bf32a17541d59acaf505f50b81c0G.jpg",
-    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S51d9bf32a17541d59acaf505f50b81c0G.jpg"],
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S6f0c676f71924bdc8b902bf6dc5b53d7b.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S6f0c676f71924bdc8b902bf6dc5b53d7b.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sb11bf34beb274ae997fba8e2afb4be23E.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sb554348cd4c947689fedd955931e681e8.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S96d11b84586d4598a108e64b73847e02M.jpg"],
     zalety: [
       "Looks like a little forest tree, so it fits nicely into your living room.",
       "A cosy hideaway where your cat can hide, nap and feel safe.",
@@ -465,13 +465,14 @@ const PRODUKTY = [
   },
   {
     id: 14, nazwa: "Flapping Sparrow Cat Toy", cena: 14.9,
-    opis: "A soft plush sparrow that flaps its wings like a real bird. Your cat stalks, pounces and wrestles it.",
-    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sca86469e8c80406da2336d423ae25896h.jpg",
-    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sca86469e8c80406da2336d423ae25896h.jpg"],
+    opis: "A soft plush sparrow that flaps its wings and chirps like a real bird when your cat touches it. USB rechargeable, with catnip inside.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Se5bbd1a695774f52aa27898e552f41d46.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Se5bbd1a695774f52aa27898e552f41d46.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S956988d23fdd4c50a43ca2659fa08e57Z.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9311423c948647b79502e06feb10acc2P.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sbcde451d10494e23a9fcb506a6c40aa3m.jpg"],
     zalety: [
       "Flaps its wings like a real bird, so your cat's hunting instinct kicks in at once.",
       "Soft, bite-resistant plush for hugging, kicking and biting.",
       "Keeps your cat busy on its own when you are working or out.",
+      "USB rechargeable, so there are no batteries to buy.",
       "One of the most loved cat toys online, with over 10,000 sold.",
     ],
     opisDlugi: [
@@ -485,8 +486,9 @@ const PRODUKTY = [
       "Check the toy from time to time and put it away if it gets damaged.",
     ],
     szczegoly: [
-      ["Material", "Soft plush"],
-      ["Movement", "Flapping wings"],
+      ["Material", "Soft plush with catnip"],
+      ["Movement", "Flapping wings and chirping sounds, 2 modes"],
+      ["Power", "Built-in battery, USB rechargeable"],
       ["Best for", "Hunters of all ages, bored indoor cats"],
     ],
     faq: [
@@ -498,7 +500,7 @@ const PRODUKTY = [
     id: 15, nazwa: "Smart Wiggle Snake Cat Toy", cena: 29.9,
     opis: "An electronic snake that wiggles across the floor, avoids obstacles and starts when your cat touches it. USB rechargeable.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sc87c4b79f9774dfba1bcf0673fbb9c9fZ.jpg",
-    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sc87c4b79f9774dfba1bcf0673fbb9c9fZ.jpg"],
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sc87c4b79f9774dfba1bcf0673fbb9c9fZ.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S440e354aefe54ad6932782edcd8d2f34k.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9b637c6038ea4070878f764f3c701c97o.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S6890af8a00b64e75b48d0ea0846e7fd0a.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S0e70241959fe4d64967db63e53a14ab2Z.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sdb409bee890148c890e645953b5792ebe.jpeg"],
     zalety: [
       "Wiggles like a real worm or snake, so your cat cannot resist chasing it.",
       "Smart sensor: it starts moving when touched and goes around obstacles.",
@@ -531,7 +533,7 @@ const PRODUKTY = [
     id: 16, nazwa: "Laser Play Collar for Cats", cena: 14.9,
     opis: "A light, adjustable collar with a small built-in light pointer. Your cat chases the dot it makes itself. USB rechargeable.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S705f58fcde104fe4bb4a3b9381da916eO.jpg",
-    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S705f58fcde104fe4bb4a3b9381da916eO.jpg"],
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S705f58fcde104fe4bb4a3b9381da916eO.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S8670729cc56741238538d452cbbd59f7p.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S45127ac696c241ffbd7f3a4b9ea68314a.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf5b60778d4044b38892775d5eca7ce01U.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf12fe661dcb04236b6213dcbe2579887q.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Scad48d4474734257a759e61e38ea4714H.jpg"],
     zalety: [
       "Your cat plays with itself: every move of the head moves the light dot.",
       "Light and adjustable, fits most cats.",
