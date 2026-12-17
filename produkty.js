@@ -429,6 +429,74 @@ const PRODUKTY = [
       ["Do I need batteries?", "No, you can use the USB cable. Batteries (4 x AA) are only needed if you want to use it without a cable."],
     ],
   },
+  {
+    id: 17, nazwa: "Hide & Seek Feather Mat", cena: 29.9,
+    opis: "A feather spins and hides under a soft fish-print cover. Your cat sees it move, pounces and digs to catch it. USB-C rechargeable.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S801ae476879f4ac2b0bca94f1b98ad58H.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S801ae476879f4ac2b0bca94f1b98ad58H.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sa60370e3e9db48e49fa6164d746910f4S.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S704e0b547d1a4db29f7da7dbde0bbb18k.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S4931e4a00def474a9234b642c92a1143N.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S34708dec64264fd893dd05788199e30du.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S4419554eb7b949b48a10204ea0e08a340.jpg"],
+    zalety: [
+      "Hide-and-seek hunting: the feather pops out and disappears under the cover, just like a mouse under leaves.",
+      "Moves in an unpredictable 360° pattern, so your cat never knows where it shows up next.",
+      "Keeps your cat busy on its own while you work or relax.",
+      "USB-C rechargeable: no batteries to buy.",
+      "Soft cover with a fun fish and starfish print, easy to take off.",
+    ],
+    opisDlugi: [
+      "Cats love what they can only half see. In this toy a feather spins around under a soft cover, peeks out at the edges and slips away again. Your cat pounces, digs under the fabric and tries to catch it.",
+      "Put it on the floor, switch it on and watch your cat turn into a little hunter. It is a great way to give indoor cats exercise and fun even when you have no time to play.",
+    ],
+    jakUzywac: [
+      "Charge the toy with the USB-C cable before the first use.",
+      "Put the base on a flat floor and lay the cover over it.",
+      "Switch it on and let your cat discover the moving feather.",
+      "Switch it off after play and check the feather from time to time.",
+    ],
+    szczegoly: [
+      ["In the box", "Motor base with feather, fish-print cover, USB-C cable"],
+      ["Power", "Built-in battery, USB-C rechargeable"],
+      ["Movement", "Feather spins 360° in a random pattern under the cover"],
+      ["Best for", "Indoor cats, bored cats, cats home alone"],
+    ],
+    faq: [
+      ["Can I wash the cover?", "Take the cover off the base and wash it gently by hand. Never put the base with the motor in water."],
+      ["Is it loud?", "It makes a quiet motor sound while the feather moves. Most cats find it interesting."],
+      ["What if the feather gets worn?", "Feathers wear out with wild hunters. Put the toy away when the feather is damaged so your cat does not swallow pieces."],
+    ],
+  },
+  {
+    id: 18, nazwa: "Smart Fresh Water Fountain 3 L", cena: 109.9,
+    opis: "Always fresh water: a separate clean tank and waste tank, automatic timed water change and no filters to buy. 3 litres for days of fresh water.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S5b6b4ba9e45f44c083da330729f2fde5e.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S5b6b4ba9e45f44c083da330729f2fde5e.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S1319e7647f5441c19614397a51c11b04r.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S8db4ca749fea47d591a1c606498e59daa.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sd232238739434cf180ce757493cb3afd1.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Se46332c1cb5e4932b4008603b6bdacc2S.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf1d47f10be0144e0a52b48169a5843fdu.jpg"],
+    zalety: [
+      "Used water never goes back into the bowl: clean water and waste water are kept in separate tanks.",
+      "Changes the water automatically on a timer, so your cat always drinks fresh water.",
+      "No filters to buy or replace.",
+      "3-litre tank: fresh water for days, even when you are away.",
+      "Fresh water helps cats drink more, which is good for their kidneys and bladder.",
+    ],
+    opisDlugi: [
+      "In a normal fountain the same water goes round and round, together with hair, food crumbs and saliva. This fountain works differently: fresh water comes from the clean tank, and used water goes into a separate waste tank.",
+      "Set how often the water should be changed, and the fountain does the rest. You only fill the clean tank and empty the waste tank from time to time.",
+    ],
+    jakUzywac: [
+      "Rinse the bowl and tanks, then fill the clean water tank.",
+      "Connect the power and set how often the water should change.",
+      "Show your cat the bowl. Most cats start drinking within a day.",
+      "Refill the clean tank and empty the waste tank when they get full or empty.",
+    ],
+    szczegoly: [
+      ["Capacity", "3 litres"],
+      ["System", "Separate clean and waste water tanks, automatic timed water change"],
+      ["Filter", "Not needed"],
+      ["Best for", "Cats that drink too little, owners who are often away"],
+    ],
+    faq: [
+      ["Do I need to buy filters?", "No. Used water goes to the waste tank instead of being filtered and reused."],
+      ["How often do I refill it?", "It depends on how much your cat drinks and how often you set the water to change. With one cat a full tank usually lasts several days."],
+      ["How do I clean it?", "Rinse the bowl and tanks with warm water about once a week."],
+    ],
+  },
 ];
 
 // Dane sklepu

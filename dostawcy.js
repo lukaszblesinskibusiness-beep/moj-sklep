@@ -23,6 +23,8 @@ const DOSTAWCY = {
   10: { aliexpress: "https://www.aliexpress.com/item/1005007344783830.html", wariant: "Rozmiar S, Random Color - kup 3 sztuki (0,93 EUR/szt., ocena 4.9, 5000+ sprzedanych)", cenaZakupu: 2.79, sprawdzono: "2026-12-15" },
   11: { aliexpress: "https://www.aliexpress.com/item/1005008563565914.html", wariant: "Color: WEISS (biało-różowa łapka) albo schwarz - 1 sztuka (ocena 4.9, 1000+ sprzedanych)", cenaZakupu: 6.79, sprawdzono: "2026-12-16" },
   12: { aliexpress: "https://www.aliexpress.com/item/1005007097129366.html", wariant: "Farbe: Little Devil (biała wieża z rogami, USB lub 4xAA) - 1 sztuka (ocena 4.9, 500+ sprzedanych)", cenaZakupu: 19.89, sprawdzono: "2026-12-16" },
+  17: { aliexpress: "https://www.aliexpress.com/item/1005013713030986.html", wariant: "Mata z rybkami i rozgwiazdami (niebieska), USB-C - 1 sztuka (Choice, darmowa wysyłka od 10 €, 6 sprzedanych - nowa oferta)", cenaZakupu: 10.49, sprawdzono: "2026-12-17" },
+  18: { aliexpress: "https://www.aliexpress.com/item/1005010130663327.html", wariant: "3LSmart fontanna 3L z osobnym zbiornikiem na brudną wodę, bez filtra - 1 sztuka (ocena 4.9, 1000+ sprzedanych); sprawdź kolor i wersję z/bez aplikacji", cenaZakupu: 71.99, sprawdzono: "2026-12-17" },
 };
 
 if (typeof module !== "undefined") module.exports = { DOSTAWCY };
