@@ -125,6 +125,8 @@ function karta(z) {
   <div class="zam">
     <h3><span>${new Date(z.data).toLocaleString("pl-PL")} · <span class="mut">${esc(nrKlienta(z))}</span></span><span>${kasa(z.kwota, z.waluta)}</span></h3>
     ${z.zwrot ? `<p class="uwaga">Pieniądze zostały zwrócone klientowi. Nie wysyłaj.</p>` : ""}
+    <p class="mut">Płatność: <a href="https://dashboard.stripe.com/payments/${esc(z.platnosc)}" target="_blank" rel="noopener">${esc(z.platnosc)}</a>
+      ${z.zwrot ? "" : ` · <button class="kopiuj" data-zwrot="${esc(z.platnosc)}" data-kwota="${esc(kasa(z.kwota, z.waluta))}">Zwróć pieniądze</button>`}</p>
     ${pozycje}
     <div class="adres">
       <button class="btn sec" style="width:100%;margin-bottom:8px" data-kopiuj="${esc(caly(z))}" data-etykieta="📋 Kopiuj cały adres klienta">📋 Kopiuj cały adres klienta</button>
@@ -223,6 +225,13 @@ $("lista").addEventListener("click", async (e) => {
       if (!r.ok) throw new Error(d.error || "Błąd");
       await wczytaj();
     } catch (err) { $("err").textContent = err.message; $("err").hidden = false; t.disabled = false; t.textContent = "Wyślij numer klientowi"; }
+    return;
+  }
+  if (t.dataset.zwrot) {
+    if (!confirm(`Zwrócić klientowi całą kwotę ${t.dataset.kwota}? Tego nie da się cofnąć.`)) return;
+    t.disabled = true; t.textContent = "Zwracam…";
+    try { await api("POST", { platnosc: t.dataset.zwrot, zwrot: true }); await wczytaj(); }
+    catch (err) { $("err").textContent = err.message; $("err").hidden = false; t.disabled = false; t.textContent = "Zwróć pieniądze"; }
     return;
   }
   const id = t.dataset.oznacz || t.dataset.cofnij;
