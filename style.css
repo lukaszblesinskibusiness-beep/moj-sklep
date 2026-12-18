@@ -99,3 +99,5 @@ a.img{text-decoration:none;color:inherit}
 .remind .opt{color:var(--mut);font-size:.8rem}
 .remind .chk{display:flex;gap:8px;align-items:flex-start;color:var(--mut);font-size:.82rem}
 .remind .chk input{margin-top:2px}
+
+.pp-video { display: block; width: 100%; max-width: 360px; margin: 14px auto 0; border-radius: 14px; background: #000; aspect-ratio: 9 / 16; }
