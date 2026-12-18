@@ -680,6 +680,41 @@ const PRODUKTY = [
       ["My cat ignores catnip. Will it still play?", "About one in three cats does not react to catnip. Many still enjoy the soft sticks for biting and kicking."],
     ],
   },
+  {
+    id: 20, nazwa: "Cat Grooming Glove Wipes (6 gloves)", cena: 9.9,
+    wideo: "wideo/20.mp4",
+    opis: "Slip on a soft glove and wipe your cat clean in a minute. No water, no bath, no stress. 6 disposable gloves in a pack.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S871383892f7b4c51993ea88faae9d6fbZ.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S871383892f7b4c51993ea88faae9d6fbZ.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S87de7e48b8be4c5b8ab23d0ba7e56e7ap.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9d6c1fa2f22840de8e65343696d96324b.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9ebfd8602ebc4ffb9e1bb8142dc3bd70h.jpg"],
+    zalety: [
+      "No bath needed: perfect for cats that hate water.",
+      "Wipes away dust, dirt and loose hair from fur, paws and the area around the face.",
+      "Feels like petting, so most cats stay calm while you clean.",
+      "Unscented and no rinsing or blow-drying.",
+      "Disposable: use one glove and throw it away, nothing to wash.",
+    ],
+    opisDlugi: [
+      "Most cats hate baths, but sometimes they need a little help: muddy paws after the balcony, a messy face after dinner, dust in the fur or an older cat that cannot groom well any more.",
+      "Each soft, pre-moistened glove fits over your hand. You simply stroke your cat like you always do, and the glove picks up dirt and loose hair. No water bowl, no towel, no hairdryer.",
+    ],
+    jakUzywac: [
+      "Take one glove out and close the pack right away so the others stay moist.",
+      "Put the glove on and stroke your cat in the direction of the fur.",
+      "Gently clean the paws one by one. Keep away from the eyes, ears and mouth.",
+      "Let the fur dry by itself and throw the glove away.",
+    ],
+    szczegoly: [
+      ["In the box", "1 resealable pack with 6 disposable gloves"],
+      ["Glove size", "About 25 x 23 cm, fits most hands"],
+      ["Scent", "Unscented"],
+      ["Best for", "Cats that hate baths, older cats, kittens, muddy paws"],
+    ],
+    faq: [
+      ["Does it replace a bath?", "For everyday cleaning, yes. For very heavy dirt or a vet's advice to bathe, use a proper cat shampoo."],
+      ["Can I use it on the face?", "Wipe gently around the cheeks and chin only. Do not touch the eyes, ears, nose or mouth."],
+      ["How many cleanings is one pack?", "One glove is enough for one cat. A pack gives you 6 cleanings."],
+    ],
+  },
 ];
 
 // Dane sklepu
