@@ -30,6 +30,7 @@ const DOSTAWCY = {
   17: { aliexpress: "https://www.aliexpress.com/item/1005013713030986.html", wariant: "Mata z rybkami i rozgwiazdami (niebieska), USB-C - 1 sztuka (Choice, darmowa wysyłka od 10 €; zapasowo z magazynu w UE: 1005013792516330 za 14,66 €)", cenaZakupu: 12.99, sprawdzono: "2026-12-17" },
   18: { aliexpress: "https://www.aliexpress.com/item/1005012229431152.html", wariant: "Smart Pet Trinkbrunnen 3L, bez filtra, osobny zbiornik na brudną wodę, bezprzewodowa - 1 sztuka (ocena 5.0, 45 sprzedanych). Zapasowo: 3LSmart 1005010130663327 za 71,99 €", cenaZakupu: 52.39, sprawdzono: "2026-12-17" },
   19: { aliexpress: "https://www.aliexpress.com/item/1005013012906252.html", wariant: "Zielona paczka MEOW z 3 patyczkami (sprawdź, czy cena dotyczy całego zestawu; zapasowa oferta 1005012581516423 za 12,43 €, ocena 5.0)", cenaZakupu: 10.50, sprawdzono: "2026-12-18" },
+  20: { aliexpress: "https://www.aliexpress.com/item/1005010439242847.html", wariant: "Kolor: Grün (zielona paczka, 6 rękawiczek) - 1 paczka (Choice, ocena 4.9, 1000+ sprzedanych; zapasowo ta sama paczka 1005008610860983 za 4,39 €)", cenaZakupu: 4.29, sprawdzono: "2026-12-18" },
 };
 
 if (typeof module !== "undefined") module.exports = { DOSTAWCY };
