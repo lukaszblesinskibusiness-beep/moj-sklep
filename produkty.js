@@ -487,7 +487,7 @@ const PRODUKTY = [
     ],
     szczegoly: [
       ["Material", "Soft plush with catnip"],
-      ["Movement", "Flapping wings and chirping sounds, 2 modes"],
+      ["Movement", "Flapping wings and chirping sounds, 3 modes"],
       ["Power", "Built-in battery, USB rechargeable"],
       ["Best for", "Hunters of all ages, bored indoor cats"],
     ],
