@@ -53,7 +53,7 @@ const PRODUKTY = [
   },
   {
     id: 2, nazwa: "Catnip Kicker Pillows (set of 3)", cena: 13.9,
-    wideo: "wideo/2.mp4",
+    wideo: "wideo/kot-2.mp4",
     opis: "Three soft kicker pillows filled with catnip. They wake up even the laziest cats.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S89012a38527c42e4922f8aebb99b6179I.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S89012a38527c42e4922f8aebb99b6179I.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S01fe66d42c8449b193bfddcddfe5128eN.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S8285f7d00e684dd695afc191f7440e7eO.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S4b6a3520c88d4800812068cd9ae02ddfw.jpg", "https://images.unsplash.com/photo-1647235861707-006ae4392464?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1795944366732-c14bd512fd27?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1570450466756-c1c0bc431719?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1736331552081-e716cfe8cf25?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1674424489764-7c5563105c34?w=900&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1658374143314-819920e8fc3b?w=900&q=80&auto=format&fit=crop"],
@@ -196,7 +196,7 @@ const PRODUKTY = [
   },
   {
     id: 6, nazwa: "Tail Chaser Smart Ball", cena: 17.9,
-    wideo: "wideo/6.mp4",
+    wideo: "wideo/kot-6.mp4",
     opis: "A smart ball with a fluffy tail that rolls and spins on its own. Your cat chases the tail, the ball changes direction, and the game goes on.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S8d609e625dcf41a2a4a973c41a7a0f95d.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S8d609e625dcf41a2a4a973c41a7a0f95d.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S317f73d8dd9b496fa81cad3fb210abea8.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sc522bc6e54224c2c9614454b89ce0c1ex.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf6c1fd3f2f76415da844360d3acd0953d.jpg"],
@@ -301,7 +301,7 @@ const PRODUKTY = [
   },
   {
     id: 9, nazwa: "Quiet Cat Water Fountain 1.2 L", cena: 26.9,
-    wideo: "wideo/9.mp4",
+    wideo: "wideo/kot-9.mp4",
     opis: "Fresh, flowing water all day. Cats drink more from running water, which is good for their kidneys. Quiet pump, USB powered.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sb6e4aa86a2ec4592b77bf1cf3cf00e8du.png",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sb6e4aa86a2ec4592b77bf1cf3cf00e8du.png", "https://ae-pic-a1.aliexpress-media.com/kf/S3ddbe6b2a6194c0981042f60e4f7c813A.png", "https://ae-pic-a1.aliexpress-media.com/kf/S8ed28b2661fb41adb16d16c9daac6f25n.png", "https://ae-pic-a1.aliexpress-media.com/kf/S8f551a3e689a4bb784414e33e1ac4130W.png"],
@@ -336,7 +336,7 @@ const PRODUKTY = [
   },
   {
     id: 10, nazwa: "Cotton Rope Toys (set of 3)", cena: 8.9,
-    wideo: "wideo/10.mp4",
+    wideo: "wideo/kot-10.mp4",
     opis: "Three colourful knotted rope toys made of cotton. Great for biting, kicking and carrying around.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Scb3a39d626bc47d18fbe5b28cff0f0f7z.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Scb3a39d626bc47d18fbe5b28cff0f0f7z.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sb23e514034004e1a9918bc8d96599989N.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sd0db286934044e498d8ace67cda9d802m.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sbec780a589bb4c24ac197d92e38363f7n.jpg"],
@@ -407,7 +407,7 @@ const PRODUKTY = [
   },
   {
     id: 12, nazwa: "Automatic Laser Cat Toy", cena: 44.9,
-    wideo: "wideo/12.mp4",
+    wideo: "wideo/kot-12.mp4",
     opis: "Stands on the floor and projects a moving laser path that your cat chases on its own. 3 modes, auto shut-off.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sfc6a4f7de1714eeb8092788d4507fa90q.jpg",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sfc6a4f7de1714eeb8092788d4507fa90q.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S16eae996e29648bf9abe0a98dc29ebcfY.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf7ceec2b7a0f4c1280f6eb03d68a1a7cI.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S01cdf40561df4e38a05b6c95df229ab9D.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9ee0774cf43046f6acdeeca15369eb2eM.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sd34dd483830c4439b3c77ce1872c7b612.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9afac58d0b3549f8ae9a5d4808294cc3l.jpg"],
@@ -614,7 +614,7 @@ const PRODUKTY = [
   },
   {
     id: 18, nazwa: "Smart Fresh Water Fountain 3 L", cena: 74.9,
-    wideo: "wideo/18.mp4",
+    wideo: "wideo/kot-18.mp4",
     opis: "Always fresh water: a separate tank for clean water and one for used water, so dirty water never goes back into the bowl. No filters, wireless and rechargeable.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S07fcfa72c89343289fa3c4cdea09629cb.png",
     zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S07fcfa72c89343289fa3c4cdea09629cb.png", "https://ae-pic-a1.aliexpress-media.com/kf/Sf597f6baa1c0455fb292f40df9785d93s.png", "https://ae-pic-a1.aliexpress-media.com/kf/S33434337763f4f5e8ec371fc65831903W.png", "https://ae-pic-a1.aliexpress-media.com/kf/Sbef8ed4c5620406d84e5b145e7d8fb7cD.png", "https://ae-pic-a1.aliexpress-media.com/kf/Sc7ceb5fd2ff344febf7d49f9ddcc60eeZ.png", "https://ae-pic-a1.aliexpress-media.com/kf/S7a5da6a2a6fc4cbe84a90ef78a938c3dn.png", "https://ae-pic-a1.aliexpress-media.com/kf/S59b356aa1f4242b19415b7fccab1eb0aX.jpg"],
