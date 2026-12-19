@@ -782,6 +782,171 @@ const PRODUKTY = [
       ["Will my cat break it?", "The springy wire is made to be swatted. Very rough cats can bend it, so play together at first."],
     ],
   },
+  {
+    id: 23, nazwa: "Arch Self-Groomer & Scratcher", cena: 24.9,
+    wideo: "wideo/23.mp4",
+    opis: "A brush arch your cat walks through to scratch, massage and groom itself. The base is a scratching pad, and loose hair stays on the bristles, not on your sofa.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sc15f0c12fc5d47adb513a6841a44ec910.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sc15f0c12fc5d47adb513a6841a44ec910.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S2aa2e3d0c24c4d37bdb6e3e89655d4f61.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sa9e3d7017f804dfbb398d2b207d34af5G.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S35d928b7f250445ab534e441c9cdeb9ew.jpg"],
+    zalety: [
+      "Your cat grooms itself: it rubs its back and cheeks on the soft bristles whenever it likes.",
+      "Catches loose hair, so you find less fur on the sofa, bed and clothes.",
+      "Scratching pad in the base saves your furniture and carpets.",
+      "Feels like a massage, many cats walk through it again and again.",
+      "Simple to set up: no batteries, no tools.",
+    ],
+    opisDlugi: [
+      "Cats love to rub against corners, legs and door frames. This arch gives them a better place to do it. The bristles brush the back, sides and cheeks every time your cat walks through.",
+      "Loose hair stays on the brush instead of on your furniture, and the scratching pad in the base gives claws something better than your sofa. Rub a little catnip on the base to get shy cats interested.",
+    ],
+    jakUzywac: [
+      "Click the arch into the base.",
+      "Put it in a place your cat passes often, for example next to its bed or bowl.",
+      "Sprinkle a little catnip on the pad to make it more interesting.",
+      "Pull the collected hair off the bristles from time to time.",
+    ],
+    szczegoly: [
+      ["Size", "About 36 x 28.5 cm base, 33 cm high"],
+      ["Parts", "Brush arch and round scratching pad base"],
+      ["Best for", "Cats that shed a lot, cats that love to rub and scratch"],
+    ],
+    faq: [
+      ["Is it good for long-haired cats?", "Yes. It brushes off loose hair, but long-haired cats still need regular brushing by you."],
+      ["My cat ignores it. What can I do?", "Put it where your cat already rubs, and sprinkle some catnip on the base. Most cats try it within a few days."],
+    ],
+  },
+  {
+    id: 24, nazwa: "Cosy Cat Sleeping Bag", cena: 34.9,
+    wideo: "wideo/24.mp4",
+    opis: "A soft, plush sleeping bag your cat can crawl into. Warm and safe on cold winter days, and it folds back into an open bed.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S31ce628b205245859605462f8f0dcc4eD.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S31ce628b205245859605462f8f0dcc4eD.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sd3cf4773e27945b5a637bb289f8e7405f.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S5cc0bb47198844e298e249077acfa0a3s.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S36f838e057954285a51440be09b266642.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9652796d3d9c46b7a1ddceda585a6004z.jpg"],
+    zalety: [
+      "Cats love to hide and burrow: inside the bag your cat feels safe and calm.",
+      "Thick plush lining keeps your cat warm on cold days and nights.",
+      "Use it as a closed cave or fold the edge back for an open bed.",
+      "Light and soft, easy to move to the sofa, a sunny window or the car.",
+      "A great Christmas gift for any cat lover.",
+    ],
+    opisDlugi: [
+      "Many cats crawl under blankets or into wardrobes to sleep. This sleeping bag gives them their own warm hiding place. The soft opening stays round, so your cat can walk in easily and look out.",
+      "The thick plush keeps body heat inside, which is perfect in winter and for older cats who get cold easily.",
+    ],
+    jakUzywac: [
+      "Put the bag in a quiet, warm place where your cat likes to sleep.",
+      "Place a treat or a favourite toy inside the first time.",
+      "Fold the opening back if your cat prefers an open bed.",
+    ],
+    szczegoly: [
+      ["Material", "Soft plush, warm fleece lining"],
+      ["Style", "Closed cave that folds into an open bed"],
+      ["Best for", "Cats that love to hide, older cats, winter"],
+    ],
+    faq: [
+      ["Is it big enough for my cat?", "It is made for adult cats of normal size. Very large breeds may prefer an open bed."],
+      ["Can I wash it?", "Yes, wash it gently by hand or on a delicate cycle at low temperature and let it air dry."],
+    ],
+  },
+  {
+    id: 25, nazwa: "2-in-1 Plush Tunnel Bed", cena: 69.9,
+    wideo: "wideo/25.mp4",
+    opis: "A fluffy donut bed and a play tunnel in one. Your cat can nap in the middle, hide inside and chase the hanging ball. Washable cushion.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S157b0e2c8c6d4cc1984fb9aa6824fa73i.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S157b0e2c8c6d4cc1984fb9aa6824fa73i.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S1b4bdabd1b3f49acbb6dd546ff7c0bc5X.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S2c983c94e26348468647c590b2abbff4D.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S0e9433d388eb4c07a7c81a3bcd806172A.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sc07666994153482593b03ba8505f0f40L.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sc2cf98443b714fa6b4dd487a83c2e110b.jpg"],
+    zalety: [
+      "Two in one: a soft round bed in the middle and a tunnel around it.",
+      "Hanging ball inside the tunnel for play and pouncing.",
+      "Your cat can run, hide, play and then sleep in the same place.",
+      "Unbutton the tunnel to use it on its own, or the cushion as a separate bed.",
+      "Machine-washable cushion and non-slip bottom.",
+    ],
+    opisDlugi: [
+      "Cats love tunnels and they love soft beds. This one gives them both. The fluffy tunnel goes round the cushion, so your cat can dash through it, peek out of the openings and then curl up in the middle.",
+      "The parts connect with buttons. You can use the whole set, only the tunnel or only the bed, and the cushion goes into the washing machine.",
+    ],
+    jakUzywac: [
+      "Button the tunnel ends together to make a ring.",
+      "Button the cushion into the middle.",
+      "Hang the ball inside the tunnel and let your cat explore.",
+      "Wash the cushion on a gentle cycle when needed.",
+    ],
+    szczegoly: [
+      ["Parts", "Plush tunnel, round cushion bed, hanging ball"],
+      ["Care", "Machine-washable cushion"],
+      ["Bottom", "Non-slip"],
+      ["Best for", "Playful cats and kittens, homes with 1 to 2 cats"],
+    ],
+    faq: [
+      ["Is it big enough for two cats?", "Many cats share it: one in the tunnel and one in the bed. For two large cats, the bed part can be tight."],
+      ["Can I use the tunnel on its own?", "Yes. Unbutton the cushion and use the tunnel straight, round or as a separate toy."],
+    ],
+  },
+  {
+    id: 26, nazwa: "2-in-1 Cardboard Scratcher House", cena: 44.9,
+    wideo: "wideo/26.mp4",
+    opis: "A cat house with a scratching board on top and a cosy hideout inside, with two hanging pom-pom balls. Scratch, play, hide and sleep in one.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/A65a17b5b873e458a90572f47e2cab4d9x.png",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/A65a17b5b873e458a90572f47e2cab4d9x.png", "https://ae-pic-a1.aliexpress-media.com/kf/Acf77643ea54a4539bb0e1dda7a90bfa7c.png", "https://ae-pic-a1.aliexpress-media.com/kf/A34dcfc74ab1c41b39ad6cb98af6c897ak.png", "https://ae-pic-a1.aliexpress-media.com/kf/A9c713f342fc94de1b9e02ff08bc55ac0o.png", "https://ae-pic-a1.aliexpress-media.com/kf/Aaac85199c2a34a7980d9f4f3bee4a83dM.png", "https://ae-pic-a1.aliexpress-media.com/kf/Abe15112ff97c4c39bc74301a871133f49.png", "https://ae-pic-a1.aliexpress-media.com/kf/Ae5f0e6aaef264d1384c4fbede7001dc1R.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/A0f9dcf756d9c4a10a3783ff4f6940369q.png"],
+    zalety: [
+      "Scratching board on the roof saves your sofa, chairs and carpets.",
+      "A cosy hideout inside: cats feel safe in small, closed spaces.",
+      "Two hanging pom-pom balls for play.",
+      "Lightweight but sturdy, with a wood-look finish that fits any room.",
+      "Ships from a warehouse in the EU, so it arrives fast.",
+    ],
+    opisDlugi: [
+      "Scratching is natural for cats: it keeps their claws healthy and marks their territory. Give them a better place to do it than your sofa. The roof of this house is a corrugated scratching board, and cats love to lie on it too.",
+      "Inside there is a quiet hideout with two pom-pom balls hanging from the ceiling. Your cat can play, hide and nap, all in one place.",
+    ],
+    jakUzywac: [
+      "Fold the house together as shown in the instructions.",
+      "Put it next to the furniture your cat likes to scratch.",
+      "Sprinkle a little catnip on the roof to get your cat interested.",
+      "Reward your cat when it scratches the board instead of the sofa.",
+    ],
+    szczegoly: [
+      ["Size", "About 56 x 28 x 30 cm"],
+      ["Material", "Corrugated cardboard"],
+      ["Inside", "Hideout with 2 hanging pom-pom balls"],
+      ["Best for", "Cats that scratch furniture, cats that love to hide"],
+    ],
+    faq: [
+      ["Will it hold my cat on the roof?", "Yes. It is made for cats to lie and scratch on top."],
+      ["How long does the scratching board last?", "It depends on your cat. Corrugated cardboard wears down slowly with use, which is normal."],
+    ],
+  },
+  {
+    id: 27, nazwa: "Reusable Cat Hair Remover Brush", cena: 19.9,
+    wideo: "wideo/27.mp4",
+    opis: "Brush cat hair off your sofa, clothes and car seats in seconds. No sticky tape, no refills: it works again and again.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S8a1ac764266d4083a921235b53d86f1cR.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S8a1ac764266d4083a921235b53d86f1cR.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf11ddff54489480a8cb6943db34b8f60m.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S53ef4d0e523647ada5b6014ff270f34bh.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sf44bb5d31f604573befe61ea02fd3f05K.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9bacab7499604d81a585a459a295c224O.jpg"],
+    zalety: [
+      "Picks up cat hair from sofas, beds, clothes and car seats.",
+      "Reusable: no sticky sheets to buy, ever.",
+      "Works on both sides, so you clean faster.",
+      "Slim and light, easy to keep in a drawer, bag or car.",
+      "Every cat owner needs one, a great small gift.",
+    ],
+    opisDlugi: [
+      "Living with a cat means finding hair everywhere. This brush has a soft fabric surface that grabs loose hair, fluff and dust when you brush in one direction.",
+      "There is no tape and nothing to refill. Just clean the brush and use it again, as often as you like.",
+    ],
+    jakUzywac: [
+      "Brush the fabric in one direction only, with short strokes.",
+      "The hair collects on the brush.",
+      "Wipe the hair off the brush in the opposite direction, or with your hand.",
+    ],
+    szczegoly: [
+      ["Size", "About 24 x 5.5 cm"],
+      ["Use on", "Sofas, beds, clothes, car seats, cushions"],
+      ["Refills", "None needed, reusable"],
+    ],
+    faq: [
+      ["Does it work on all fabrics?", "It works best on upholstery, wool, cotton and felt. On very smooth fabrics it picks up less."],
+      ["How do I clean it?", "Brush it the opposite way or wipe it with your hand. If it gets dusty, rinse with water and let it dry."],
+    ],
+  },
 ];
 
 // Dane sklepu
