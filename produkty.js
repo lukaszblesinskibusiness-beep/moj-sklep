@@ -712,6 +712,76 @@ const PRODUKTY = [
       ["Does it need batteries?", "No. It is powered by a USB cable, so it never runs out in the middle of play."],
     ],
   },
+  {
+    id: 21, nazwa: "Door Hanging Mouse Teaser (electric)", cena: 34.9,
+    wideo: "wideo/21.mp4",
+    opis: "An electric toy that hangs on any door frame and makes a plush mouse jump, shake and dance on a string. USB rechargeable, 3 mice included.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sdea475db25764c85b74bfc5923dc80c4H.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sdea475db25764c85b74bfc5923dc80c4H.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S1da5a9669eee40fd906a61498f82c7c1q.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S2716c8c6fa764787baf67c80b0d6fc46r.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S9819c9886f15422b87ef2d0986098f26G.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Scb8ab5688dfd4c0996ae46891c6e259dn.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S61ce4edb3c0f448f9df9aa300c2b5935Z.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sa7b8e9287a9f4939bb577d1df14fea4ak.jpg"],
+    zalety: [
+      "The mouse moves up and down, shakes and jumps by itself, so your cat jumps, stretches and swats like a real hunter.",
+      "Hangs on a standard door frame in seconds: no drilling, no tools.",
+      "Keeps your cat busy while you work, cook or relax.",
+      "3 plush mice in the box, so you always have a spare.",
+      "USB rechargeable: no batteries to buy.",
+    ],
+    opisDlugi: [
+      "Cats love prey that dangles just out of reach. This toy clips onto the top of a door and moves a plush mouse on a string: up and down, shaking and jumping, so your cat never knows what comes next.",
+      "It is a great way to get indoor cats jumping and stretching. Switch it on with one press, and your cat gets a real workout without you holding a wand.",
+    ],
+    jakUzywac: [
+      "Charge the toy with the USB cable before the first use.",
+      "Open the hook and clip it onto the top of the door.",
+      "Attach one of the plush mice to the string.",
+      "Press the button and let your cat jump and catch it.",
+      "Switch it off after play and keep the door from closing on the toy.",
+    ],
+    szczegoly: [
+      ["In the box", "Door toy, 3 plush mice, USB cable"],
+      ["Movement", "Up and down, shaking and jumping"],
+      ["Power", "Built-in battery, USB rechargeable"],
+      ["Mounting", "Clips onto a standard door, no drilling"],
+      ["Best for", "Active and young cats, cats that love to jump"],
+    ],
+    faq: [
+      ["Will it damage my door?", "No. It clips onto the top edge of the door with a soft hook, without screws or glue."],
+      ["Can I leave my cat alone with it?", "Play together at first. Put it away when you leave home, because cats can tangle themselves in strings."],
+      ["Does it fit every door?", "It is made for standard interior doors. Check that the door can stay open while the toy is on it."],
+    ],
+  },
+  {
+    id: 22, nazwa: "Spinning Butterfly Cat Toy", cena: 14.9,
+    wideo: "wideo/22.mp4",
+    opis: "A colourful butterfly flies in circles around a flower on a springy wire. Your cat watches, swats and jumps, even when you are busy.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S4e458de9fab24589b82bb33448ce24950.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S4e458de9fab24589b82bb33448ce24950.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Saac12fe80c35426e848d68d2addbb49ar.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S32bb3628651746aaa1e77f24cbd177c1v.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S2a112aa912624483b79c2bd1b59a52fcJ.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S39e022ecf05d41518ce82c306155eed9m.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S8b1b61a6b93c47ea8af6f78451f13102X.jpg"],
+    zalety: [
+      "The butterfly circles 360 degrees around the flower, just like a real insect.",
+      "The springy wire bounces when your cat swats it, so the game keeps going.",
+      "Keeps your cat busy on its own, without you holding a wand.",
+      "Small and light: put it on the floor, a table or a windowsill.",
+      "Fun to watch for you, too.",
+    ],
+    opisDlugi: [
+      "Cats can't resist things that fly. This toy has a little butterfly on a thin, springy wire that spins around a flower base. It moves fast enough to be exciting, and close enough for your cat to catch.",
+      "When your cat swats it, the wire bends and bounces back, and the butterfly keeps flying. It is a simple way to get a bored indoor cat watching, jumping and playing.",
+    ],
+    jakUzywac: [
+      "Put the flower on a flat floor with some free space around it.",
+      "Switch it on and step back.",
+      "Let your cat watch, stalk and swat the butterfly.",
+      "Switch it off after play so it stays exciting next time.",
+    ],
+    szczegoly: [
+      ["Movement", "Butterfly circles 360 degrees around the flower"],
+      ["Topper", "Butterfly on a springy wire"],
+      ["Best for", "Curious cats and kittens, cats that love birds and insects"],
+    ],
+    faq: [
+      ["Is it safe for my cat?", "Yes for normal play. Check the wire and the butterfly from time to time and put the toy away if it gets damaged."],
+      ["Will my cat break it?", "The springy wire is made to be swatted. Very rough cats can bend it, so play together at first."],
+    ],
+  },
 ];
 
 // Dane sklepu
