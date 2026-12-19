@@ -792,6 +792,7 @@ const SKLEP = {
   kosztDostawy: 4.9,
   darmowaDostawaOd: 50.0,
   domena: "https://thepurrfamily.com", // adres sklepu (dla Google: sitemap, linki kanoniczne)
+  opinieDniPoWysylce: 18, // po ilu dniach od wysłania numeru śledzenia klient dostaje prośbę o opinię
 };
 
 // (nie zmieniaj) — pozwala serwerowi płatności odczytać ceny

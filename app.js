@@ -34,6 +34,68 @@ if (pp) {
   });
 }
 
+// ---- Opinie klientów (prawdziwe, od kupujących; zapisane w Netlify) ----
+const gwMini = (el, { srednia, liczba }) => {
+  el.innerHTML = `${WIDOKI.gwiazdki(srednia)} <b>${srednia.toFixed(1)}</b> <span>(${liczba} review${liczba === 1 ? "" : "s"})</span>`;
+  el.hidden = false;
+};
+const KRAJ = (() => { try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch { return null; } })();
+const dataOpinii = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+async function wczytajOpinie() {
+  const sekcja = document.querySelector("[data-opinie]");
+  try {
+    if (!sekcja) {
+      // Strona główna: gwiazdki na kafelkach
+      if (!document.querySelector("[data-gw]")) return;
+      const sum = await (await fetch("/.netlify/functions/opinie")).json();
+      document.querySelectorAll("[data-gw]").forEach((el) => sum[el.dataset.gw] && gwMini(el, sum[el.dataset.gw]));
+      return;
+    }
+    const id = sekcja.dataset.opinie;
+    const d = await (await fetch(`/.netlify/functions/opinie?produkt=${encodeURIComponent(id)}`)).json();
+    if (!d.liczba) return;
+    document.querySelectorAll(`[data-gw="${id}"]`).forEach((el) => gwMini(el, d));
+    const rozklad = [5, 4, 3, 2, 1].map((n) => {
+      const ile = d.opinie.filter((o) => o.gwiazdki === n).length;
+      return `<div class="op-pasek"><span>${n} ★</span><i><b style="width:${(ile / d.liczba) * 100}%"></b></i><span>${ile}</span></div>`;
+    }).join("");
+    const e = WIDOKI.esc;
+    sekcja.querySelector(".op-lista").innerHTML = `
+      <div class="op-suma">
+        <div class="op-srednia"><b>${d.srednia.toFixed(1)}</b>${WIDOKI.gwiazdki(d.srednia)}<span>${d.liczba} review${d.liczba === 1 ? "" : "s"}</span></div>
+        <div class="op-rozklad">${rozklad}</div>
+      </div>
+      ${d.opinie.map((o) => `
+      <article class="op">
+        <div class="op-gora">${WIDOKI.gwiazdki(o.gwiazdki)} <b>${e(o.podpis)}</b>${o.kraj && KRAJ ? `<span>· ${e(KRAJ.of(o.kraj))}</span>` : ""}
+          <span class="op-zweryfikowany">✔ Verified buyer</span></div>
+        ${o.tekst ? `<p>${e(o.tekst).replace(/\n/g, "<br>")}</p>` : ""}
+        <time datetime="${e(o.data)}">${dataOpinii(o.data)}${o.zmieniona ? " · edited" : ""}</time>
+      </article>`).join("")}`;
+    dodajOcenyDlaGoogle(d);
+  } catch (err) {
+    console.warn("Opinie:", err);
+  }
+}
+
+// Dane strukturalne: dopisujemy prawdziwe oceny do produktu (Google pokazuje wtedy gwiazdki w wynikach)
+function dodajOcenyDlaGoogle(d) {
+  const skrypt = [...document.querySelectorAll('script[type="application/ld+json"]')].find((s) => /"@type":"Product"/.test(s.textContent));
+  if (!skrypt) return;
+  const ld = JSON.parse(skrypt.textContent);
+  ld.aggregateRating = { "@type": "AggregateRating", ratingValue: d.srednia, reviewCount: d.liczba, bestRating: 5, worstRating: 1 };
+  ld.review = d.opinie.slice(0, 10).map((o) => ({
+    "@type": "Review",
+    author: { "@type": "Person", name: o.podpis },
+    datePublished: o.data,
+    reviewRating: { "@type": "Rating", ratingValue: o.gwiazdki, bestRating: 5, worstRating: 1 },
+    ...(o.tekst && { reviewBody: o.tekst }),
+  }));
+  skrypt.textContent = JSON.stringify(ld).replace(/</g, "\\u003c");
+}
+wczytajOpinie();
+
 document.body.addEventListener("click", (e) => {
   // closest(): działa też, gdy przeglądarka tłumaczy stronę i owija tekst przycisku w <font>
   const id = e.target.closest("[data-id]")?.dataset.id;

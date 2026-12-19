@@ -140,3 +140,45 @@ body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg) url("data:im
 .logo,.cart-btn{white-space:nowrap}
 @media(max-width:720px){.logo{font-size:1.25rem!important}.announce{font-size:.8rem;padding:7px 12px}.hero-pic{max-width:220px}.hero-pic img{box-shadow:none}.hero p{font-size:1rem}}
 .seo-o-nas{margin:40px 0 24px;max-width:820px}.seo-o-nas h2{font-size:1.3rem}
+/* Opinie klientów */
+.gw{color:#e5e1d8;letter-spacing:1px;white-space:nowrap}
+.gw i{font-style:normal;color:#dcd6ca}
+.gw .pel{color:#f0a500}
+.gw .pol{background:linear-gradient(90deg,#f0a500 50%,#e5e1d8 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gw-mini{display:inline-flex;align-items:center;gap:4px;font-size:.88rem;color:var(--mut);text-decoration:none}
+.gw-mini b{color:var(--ink)}
+.pp-opinie{max-width:760px;margin:0 0 56px}
+.pp-opinie h2{font-size:1.2rem;margin:0 0 14px}
+.op-brak{color:var(--mut)}
+.op-zasady{color:var(--mut);font-size:.85rem;margin-top:14px}
+.op-suma{display:flex;gap:28px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
+.op-srednia{display:flex;flex-direction:column;align-items:center;gap:2px}
+.op-srednia>b{font-size:2.4rem;line-height:1}
+.op-srednia .gw{font-size:1.2rem}
+.op-srednia span:last-child{color:var(--mut);font-size:.85rem}
+.op-rozklad{flex:1;min-width:200px}
+.op-pasek{display:grid;grid-template-columns:34px 1fr 24px;gap:8px;align-items:center;font-size:.85rem;color:var(--mut)}
+.op-pasek i{height:8px;background:#efebe3;border-radius:9px;overflow:hidden}
+.op-pasek i b{display:block;height:100%;background:#f0a500}
+.op{border-bottom:1px solid #eee;padding:14px 0}
+.op-gora{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+.op-gora>span{color:var(--mut)}
+.op-gora .op-zweryfikowany{color:#1b7a3a;font-size:.8rem;font-weight:600;margin-left:auto}
+.op p{margin:8px 0 6px;line-height:1.55;color:var(--ink)}
+.op time{color:var(--mut);font-size:.8rem}
+/* Formularz opinii (opinia.html) */
+.op-form label{display:block;margin:10px 0;font-weight:600}
+.op-form textarea,.op-form input:not([type=radio]){display:block;width:100%;margin-top:6px;font:inherit;padding:10px;border:1px solid #ddd;border-radius:10px;font-weight:400}
+.op-form .opt{color:var(--mut);font-weight:400;font-size:.85rem}
+.op-produkt{background:#fff;border-radius:var(--r);box-shadow:0 1px 3px rgba(0,0,0,.06);padding:16px 18px;margin-bottom:16px}
+.op-naglowek{display:flex;gap:12px;align-items:center}
+.op-naglowek img{border-radius:10px;object-fit:cover}
+.op-naglowek h2{margin:0;font-size:1.05rem}
+.op-gw{display:flex;align-items:center;gap:2px;margin:10px 0 2px}
+.op-gw label{margin:0;cursor:pointer;font-size:2.1rem;line-height:1;color:#e5e1d8}
+.op-gw input{position:absolute;opacity:0;width:1px;height:1px}
+.op-gw .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.op-gw label:has(~ label:hover),.op-gw label:hover,.op-gw:not(:hover) label:has(~ label input:checked),.op-gw:not(:hover) label:has(input:checked){color:#f0a500}
+.op-gw input:focus-visible+span{outline:2px solid var(--c);border-radius:4px}
+.op-opis{margin-left:10px;color:var(--mut);font-size:.9rem;font-style:normal}
+.op-mala{font-size:.85rem}

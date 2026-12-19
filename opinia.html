@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Write a review · The Purr Family</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="/" class="logo"><span data-sklep="nazwa">The Purr Family</span></a>
+      <a href="/" class="cart-btn" style="text-decoration:none">← Back to shop</a>
+    </div>
+  </header>
+  <main class="wrap tekst op-form">
+    <h1 id="tytul">How does your cat like it?</h1>
+    <p id="info" class="mut">Loading your order…</p>
+    <form id="formularz" hidden>
+      <div id="produkty"></div>
+      <label class="op-podpis">Your name as shown with the review
+        <input id="podpis" maxlength="40" autocomplete="off" /></label>
+      <p class="mut op-mala">Your review will appear on our product pages with this name, your country and a "Verified buyer" badge.
+        We never show your email or address. You can change your review later with the same link.</p>
+      <button class="primary" id="wyslij">Publish my review</button>
+      <p class="pay-error" id="blad" hidden></p>
+    </form>
+    <div id="dzieki" class="done" hidden>
+      <div class="big">💛</div>
+      <h2>Thank you!</h2>
+      <p>Your review is now on our shop. It really helps other cat parents.</p>
+      <a class="primary" href="/" style="display:inline-block;text-decoration:none">Back to shop</a>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap"><a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns &amp; withdrawal</a> · <a href="/regulamin.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/impressum.html">Impressum</a> · <a href="/faq.html">FAQ</a> · Contact: <span data-sklep="email"></span></div>
+  </footer>
+  <script src="/produkty.js"></script>
+  <script src="/firma.js"></script>
+  <script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const q = new URLSearchParams(location.search);
+    const z = q.get("z"), t = q.get("t");
+    // Link z maila nie zostaje w historii ani w adresie (mniej szans, że ktoś go podejrzy)
+    history.replaceState(null, "", location.pathname);
+    const API = "/.netlify/functions/opinia";
+    const OPISY = ["", "Poor", "Not great", "OK", "Good", "Excellent"];
+    const pokazBlad = (m) => { $("info").textContent = m; $("info").className = "pay-error"; };
+
+    async function api(body) {
+      const r = await fetch(body ? API : `${API}?z=${encodeURIComponent(z)}&t=${encodeURIComponent(t)}`,
+        body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ z, t, ...body }) } : {});
+      const d = await r.json().catch(() => ({ error: "Our server is not responding. Please try again later." }));
+      if (!r.ok) throw new Error(d.error || "Error");
+      return d;
+    }
+
+    if (!z || !t) return pokazBlad("This page only works with the link from our email.");
+
+    // Klient nie chce prośby o opinię (link z maila z potwierdzeniem)
+    if (q.get("stop") === "1") {
+      $("tytul").textContent = "No review email";
+      api({ stop: true })
+        .then(() => { $("info").textContent = "Done. We won't send you an email asking for a review for this order."; })
+        .catch((e) => pokazBlad(e.message));
+      return;
+    }
+
+    const gwiazdki = (id, ile) => `<div class="op-gw" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((n) =>
+      `<label title="${OPISY[n]}"><input type="radio" name="g-${id}" value="${n}"${n === ile ? " checked" : ""} /><span aria-hidden="true">★</span><b class="sr">${n} star${n > 1 ? "s" : ""}</b></label>`).join("")}
+      <em class="op-opis" id="opis-${id}">${OPISY[ile] || "Tap the stars"}</em></div>`;
+
+    api().then((d) => {
+      $("info").textContent = d.produkty.length > 1
+        ? `Order ${d.nr}. Rate the toys you've tried. You can skip the others.`
+        : `Order ${d.nr}`;
+      $("info").className = "mut";
+      $("podpis").value = Object.values(d.opinie)[0]?.podpis || d.podpis;
+      $("produkty").innerHTML = d.produkty.map((p) => {
+        const o = d.opinie[p.id] || {};
+        return `<section class="op-produkt" data-p="${p.id}">
+          <div class="op-naglowek">${p.zdjecie ? `<img src="${esc(p.zdjecie)}" alt="" width="64" height="64" />` : ""}<h2>${esc(p.nazwa)}</h2></div>
+          ${gwiazdki(p.id, o.gwiazdki || 0)}
+          <label>What does your cat think? <span class="opt">(optional)</span>
+            <textarea rows="4" maxlength="1500" placeholder="How does your cat play with it? What did you like? Anything we could do better?">${esc(o.tekst || "")}</textarea></label>
+        </section>`;
+      }).join("");
+      if (Object.keys(d.opinie).length) $("wyslij").textContent = "Update my review";
+      $("formularz").hidden = false;
+    }).catch((e) => pokazBlad(e.message));
+
+    $("produkty").addEventListener("change", (e) => {
+      if (e.target.type !== "radio") return;
+      const id = e.target.name.slice(2);
+      $("opis-" + id).textContent = OPISY[e.target.value];
+    });
+
+    $("formularz").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const opinie = [...document.querySelectorAll(".op-produkt")].map((s) => ({
+        produkt: s.dataset.p,
+        gwiazdki: Number(s.querySelector("input:checked")?.value || 0),
+        tekst: s.querySelector("textarea").value,
+        podpis: $("podpis").value,
+      })).filter((o) => o.gwiazdki);
+      if (!opinie.length) { $("blad").textContent = "Please choose the stars (1 to 5) for at least one toy."; $("blad").hidden = false; return; }
+      $("wyslij").disabled = true; $("blad").hidden = true;
+      try {
+        await api({ opinie });
+        $("formularz").hidden = true; $("info").hidden = true; $("tytul").hidden = true;
+        $("dzieki").hidden = false;
+      } catch (err) {
+        $("blad").textContent = err.message; $("blad").hidden = false; $("wyslij").disabled = false;
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
