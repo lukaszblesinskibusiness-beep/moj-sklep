@@ -162,3 +162,9 @@ body{font-family:"Outfit",system-ui,sans-serif;background:radial-gradient(900px 
 @media(max-width:720px){.hero-pic{-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 100%);mask-image:linear-gradient(to bottom,#000 50%,transparent 100%)}}
 .hero-pic{-webkit-mask-image:radial-gradient(ellipse 85% 75% at 70% 45%,#000 30%,transparent 72%);mask-image:radial-gradient(ellipse 85% 75% at 70% 45%,#000 30%,transparent 72%)}
 @media(max-width:720px){.hero-pic{-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent 92%);mask-image:linear-gradient(to bottom,#000 40%,transparent 92%)}}
+/* twarz kota na środku */
+.hero-pic img{object-position:50% 14%}
+.hero-pic{-webkit-mask-image:radial-gradient(ellipse 70% 80% at 43% 50%,#000 30%,transparent 72%);mask-image:radial-gradient(ellipse 70% 80% at 43% 50%,#000 30%,transparent 72%)}
+@media(max-width:720px){.hero-pic img{object-position:50% 30%}}
+.hero-pic{-webkit-mask-image:radial-gradient(ellipse 44% 52% at 46% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 44% 52% at 46% 50%,#000 40%,transparent 100%)}
+@media(max-width:720px){.hero-pic{-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent 92%);mask-image:linear-gradient(to bottom,#000 40%,transparent 92%)}}
