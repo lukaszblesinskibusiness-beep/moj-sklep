@@ -101,3 +101,41 @@ a.img{text-decoration:none;color:inherit}
 .remind .chk input{margin-top:2px}
 
 .pp-video { display: block; width: 100%; max-width: 360px; margin: 14px auto 0; border-radius: 14px; background: #000; aspect-ratio: 9 / 16; }
+
+/* ===== Nowy wygląd: baner + hero ===== */
+.announce{text-align:center;font-size:.9rem;font-weight:600;padding:9px 16px}
+.hero{padding:56px 0;margin-bottom:40px}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin:0 0 14px}
+.hero p{font-size:1.1rem;max-width:460px;margin:0 0 24px}
+.hero-cta{display:inline-block;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;font-size:1.05rem;transition:transform .15s}
+.hero-cta:hover{transform:translateY(-2px)}
+.hero-trust{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;font-weight:600}
+.hero-pic img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px)}
+@media(max-width:720px){.hero-inner{grid-template-columns:1fr}.hero-pic{max-width:320px;margin:0 auto}.hero{padding:32px 0}}
+
+/* Motyw 3: Kocie Święta */
+:root{--c:#c0392b;--c2:#fbeee6;--ink:#1f2d27;--mut:#5f6b64;--bg:#fdf8f1;--r:18px}
+body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23c0392b' fill-opacity='0.05'%3E%3Cg transform='translate(22 26) rotate(-20)'%3E%3Cellipse cx='0' cy='10' rx='9' ry='7.5'/%3E%3Ccircle cx='-9' cy='-2' r='3.6'/%3E%3Ccircle cx='-3' cy='-7' r='3.6'/%3E%3Ccircle cx='4' cy='-7' r='3.6'/%3E%3Ccircle cx='10' cy='-2' r='3.6'/%3E%3C/g%3E%3Cg transform='translate(82 84) rotate(18)'%3E%3Cellipse cx='0' cy='10' rx='9' ry='7.5'/%3E%3Ccircle cx='-9' cy='-2' r='3.6'/%3E%3Ccircle cx='-3' cy='-7' r='3.6'/%3E%3Ccircle cx='4' cy='-7' r='3.6'/%3E%3Ccircle cx='10' cy='-2' r='3.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero h1,.logo{font-family:"Mountains of Christmas","Nunito",cursive}
+.announce{background:repeating-linear-gradient(45deg,#c0392b 0 18px,#a93226 18px 36px);color:#fff;letter-spacing:.02em}
+.top{background:#fff;border-bottom:3px solid #1e5e3f}
+.logo{font-size:1.9rem;color:#1e5e3f}
+.logo::after{content:" 🎄"}
+.hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='20' cy='30' r='2.5' opacity='.8'/%3E%3Ccircle cx='90' cy='15' r='1.8' opacity='.6'/%3E%3Ccircle cx='140' cy='60' r='3' opacity='.7'/%3E%3Ccircle cx='60' cy='95' r='2' opacity='.6'/%3E%3Ccircle cx='120' cy='130' r='2.6' opacity='.8'/%3E%3Ccircle cx='30' cy='140' r='1.6' opacity='.5'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#1e5e3f 0%,#163f2c 100%);color:#fff;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:radial-gradient(circle at 14px -6px,transparent 18px,var(--bg) 19px) repeat-x;background-size:28px 28px}
+.hero h1{color:#ffe7a3;font-size:clamp(2.4rem,5.5vw,3.8rem)}
+.hero p{color:#e2efe7}
+.hero-cta{background:#c0392b;color:#fff;border:2px solid #ffe7a3}
+.hero-trust{color:#ffe7a3}
+.hero-pic img{border-radius:50%;border:8px solid #ffe7a3;box-shadow:0 0 0 8px #c0392b,0 20px 40px rgba(0,0,0,.35)}
+.card{border:2px solid #f1dfcf;box-shadow:none;position:relative}
+.card:hover{box-shadow:0 12px 28px rgba(30,94,63,.18)}
+.add{background:#1e5e3f;border-radius:999px}
+.price{color:#c0392b}
+.foot{background:#1e5e3f;color:#cfe3d7;border:0}
+.foot a{color:#ffe7a3}
+.logo,.cart-btn{white-space:nowrap}
+@media(max-width:720px){.logo{font-size:1.25rem!important}.announce{font-size:.8rem;padding:7px 12px}.hero-pic{max-width:220px}.hero-pic img{box-shadow:none}.hero p{font-size:1rem}}
