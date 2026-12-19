@@ -168,3 +168,10 @@ body{font-family:"Outfit",system-ui,sans-serif;background:radial-gradient(900px 
 @media(max-width:720px){.hero-pic img{object-position:50% 30%}}
 .hero-pic{-webkit-mask-image:radial-gradient(ellipse 44% 52% at 46% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 44% 52% at 46% 50%,#000 40%,transparent 100%)}
 @media(max-width:720px){.hero-pic{-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent 92%);mask-image:linear-gradient(to bottom,#000 40%,transparent 92%)}}
+/* mniejszy kot z trawą: całe zdjęcie, miękko rozmyte brzegi */
+.hero-pic{-webkit-mask-image:none;mask-image:none;display:flex;align-items:center;justify-content:center}
+.hero-pic::after{display:none}
+.hero-pic img{width:auto;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;
+  -webkit-mask-image:radial-gradient(circle closest-side,#000 55%,transparent 98%);mask-image:radial-gradient(circle closest-side,#000 55%,transparent 98%);filter:saturate(1.05)}
+.hero-pic::before{content:"";position:absolute;width:min(90%,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.45),rgba(34,211,238,.18) 55%,transparent 70%);filter:blur(20px);z-index:-1}
+@media(max-width:720px){.hero-pic{height:360px}.hero-pic img{height:100%}.hero-inner{margin-top:-30px}}
