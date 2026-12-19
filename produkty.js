@@ -680,6 +680,37 @@ const PRODUKTY = [
       ["My cat ignores catnip. Will it still play?", "About one in three cats does not react to catnip. Many still enjoy the soft sticks for biting and kicking."],
     ],
   },
+  {
+    id: 20, nazwa: "Mouse Projector Cat Toy (cat head)", cena: 34.9,
+    opis: "A cute cat-head projector that shows animated mice popping out of glowing holes on your floor. Your cat stalks, chases and pounces. USB powered.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S9881ca32c6ea484297c151faf35ff53dA.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S9881ca32c6ea484297c151faf35ff53dA.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Scbf8fc9b68504ef7922a0eb29fe2768eH.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S45ad0daeec104e42a44bd4238666289ci.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sae1aa3b8e51a490fb79bbaa1dfe2a091Z.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S4bcf47a8cb374ef2bffbc79bbd885d70v.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S80958cc501f64df18a03466c7a056401g.jpg"],
+    zalety: [
+      "Animated mice pop up, scurry and disappear into glowing holes, just like real prey.",
+      "Keeps indoor cats moving and busy, even when you are not playing with them.",
+      "Works on hardwood floors and low-pile carpet.",
+      "Cute cat-head design that looks nice in any room.",
+    ],
+    opisDlugi: [
+      "Cats are hunters, and nothing wakes up that instinct like a mouse that suddenly appears and runs away. This projector shows moving mice on the floor that pop out of glowing portals, run a few steps and vanish again.",
+      "Your cat never knows where the next mouse will appear, so it keeps stalking, chasing and pouncing. A great way to burn extra energy on rainy days and in the evening.",
+    ],
+    jakUzywac: [
+      "Place the projector on the floor and plug it in with the USB cable.",
+      "Dim the lights a little, so the mice are easy to see.",
+      "Turn it on and let your cat chase the mice.",
+      "Keep play sessions short and switch it off afterwards, so the toy stays exciting.",
+    ],
+    szczegoly: [
+      ["Power", "USB, 5 V (plug-in)"],
+      ["Projection", "Animated mice and glowing holes on the floor"],
+      ["Best for", "Indoor cats and kittens that love to hunt"],
+    ],
+    faq: [
+      ["Is the light safe for my cat's eyes?", "It is a soft LED projection on the floor, not a laser. Still, do not let your cat stare into the lens up close."],
+      ["Does it need batteries?", "No. It is powered by a USB cable, so it never runs out in the middle of play."],
+    ],
+  },
 ];
 
 // Dane sklepu

@@ -30,6 +30,7 @@ const DOSTAWCY = {
   17: { aliexpress: "https://www.aliexpress.com/item/1005013713030986.html", wariant: "Mata z rybkami i rozgwiazdami (niebieska), USB-C - 1 sztuka (Choice, darmowa wysyłka od 10 €; zapasowo z magazynu w UE: 1005013792516330 za 14,66 €)", cenaZakupu: 12.99, sprawdzono: "2026-12-17" },
   18: { aliexpress: "https://www.aliexpress.com/item/1005012229431152.html", wariant: "Smart Pet Trinkbrunnen 3L, bez filtra, osobny zbiornik na brudną wodę, bezprzewodowa - 1 sztuka (ocena 5.0, 45 sprzedanych). Zapasowo: 3LSmart 1005010130663327 za 71,99 €", cenaZakupu: 52.39, sprawdzono: "2026-12-17" },
   19: { aliexpress: "https://www.aliexpress.com/item/1005013012906252.html", wariant: "Zielona paczka MEOW z 3 patyczkami (sprawdź, czy cena dotyczy całego zestawu; zapasowa oferta 1005012581516423 za 12,43 €, ocena 5.0)", cenaZakupu: 10.50, sprawdzono: "2026-12-18" },
+  20: { aliexpress: "https://www.aliexpress.com/item/1005013778303375.html", wariant: "Farbe: White (kocia główka), 1 sztuka, darmowa wysyłka, dostawa ok. 10-18 dni. Sklep Ineffable Destiny Store 95,1%, ocena 5.0 (12 opinii, 76 sprzedanych). Nowa oferta - najpierw zamów 1 sztukę na próbę. Nie używaj filmu z oferty (marka PounceBeam).", cenaZakupu: 25.19, sprawdzono: "2026-12-19" },
 };
 
 if (typeof module !== "undefined") module.exports = { DOSTAWCY };
