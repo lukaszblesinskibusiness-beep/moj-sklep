@@ -74,3 +74,13 @@ Treść maili zmienisz w pliku `maile.js`. Odpowiedzi klientom odpisujesz ze swo
 ## Gotowe odpowiedzi na pytania klientów
 W panelu zamówień zakładka **Gotowe odpowiedzi**: kliknij pytanie, uzupełnij pola w [ ] i skopiuj odpowiedź do maila.
 Teksty są w pliku `odpowiedzi.js`, możesz dopisywać własne. Klienci mają też stronę `/faq.html` z odpowiedziami na najczęstsze pytania (link w stopce).
+
+## Google (SEO)
+Każdy produkt ma teraz własną stronę, np. `/toys/snuffle-mat/`, którą Google może znaleźć i pokazać w wynikach (z ceną i zdjęciem).
+Te strony, `sitemap.xml` i `robots.txt` tworzy plik `seo/zbuduj.js` z listy w `produkty.js`. Netlify uruchamia go sam przy każdym wdrożeniu,
+więc po dodaniu lub zmianie produktu nic więcej nie trzeba robić. (Ręcznie: `node seo/zbuduj.js`.)
+- Adres sklepu dla Google ustawiasz w `produkty.js` → `SKLEP.domena`.
+- Tytuł i opis strony głównej oraz tekst „Toys and accessories for indoor cats” zmienisz w `seo/zbuduj.js`.
+- Plików w folderze `toys/` nie edytuj ręcznie, bo przy następnym wdrożeniu zostaną nadpisane.
+
+Raz, ręcznie: dodaj sklep do **Google Search Console** (search.google.com/search-console), potwierdź domenę i wyślij mapę strony `https://thepurrfamily.com/sitemap.xml`.
