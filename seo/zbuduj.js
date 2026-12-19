@@ -1,0 +1,229 @@
+// ============================================================
+//  SEO: buduje strony dla Google z pliku produkty.js
+//  Uruchamia się samo przy każdym wdrożeniu na Netlify (netlify.toml → build.command).
+//  Ręcznie: w folderze sklepu wpisz  node seo/zbuduj.js
+//
+//  Co tworzy:
+//   - index.html          → tytuł, opis, dane dla Google i gotowa lista produktów
+//   - toys/<nazwa>/        → osobna strona dla każdego produktu (Google ją widzi i może pokazać)
+//   - sitemap.xml          → spis wszystkich stron dla Google
+//   - robots.txt           → co Google może czytać, a czego nie
+// ============================================================
+const fs = require("fs");
+const path = require("path");
+
+const KORZEN = path.join(__dirname, "..");
+const { PRODUKTY, SKLEP } = require("../produkty.js");
+const W = require("../widoki.js");
+
+const DOMENA = (SKLEP.domena || "https://thepurrfamily.com").replace(/\/$/, "");
+const WALUTA = (SKLEP.waluta || "eur").toUpperCase();
+
+// Kraje dostawy: te same co przy płatności (netlify/functions/checkout.js)
+const checkoutJs = fs.readFileSync(path.join(KORZEN, "netlify/functions/checkout.js"), "utf8");
+const KRAJE = JSON.parse((checkoutJs.match(/const KRAJE = (\[[^\]]*\])/) || [, "[]"])[1]);
+
+const pelny = (u) => (/^https?:/.test(u) ? u : DOMENA + W.sciezka(u));
+const tekst = (s) => String(s).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+const skroc = (s, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…");
+const zdjeciaProduktu = (p) => (p.zdjecia && p.zdjecia.length ? p.zdjecia : [p.obrazek]).filter(W.isUrl);
+const jsonLd = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+
+function glowa({ tytul, opis, url, obraz, typ = "website", dane = [] }) {
+  const e = W.esc;
+  return [
+    `<title>${e(tytul)}</title>`,
+    `<meta name="description" content="${e(opis)}" />`,
+    `<link rel="canonical" href="${e(url)}" />`,
+    `<meta property="og:site_name" content="${e(SKLEP.nazwa)}" />`,
+    `<meta property="og:type" content="${typ}" />`,
+    `<meta property="og:title" content="${e(tytul)}" />`,
+    `<meta property="og:description" content="${e(opis)}" />`,
+    `<meta property="og:url" content="${e(url)}" />`,
+    obraz ? `<meta property="og:image" content="${e(obraz)}" />` : "",
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    ...dane.map(jsonLd),
+  ]
+    .filter(Boolean)
+    .map((l) => "  " + l)
+    .join("\n");
+}
+
+// Dostawa i zwroty: te same zasady co na stronach Shipping i Returns
+const wysylka = {
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: SKLEP.kosztDostawy, currency: WALUTA },
+  shippingDestination: KRAJE.map((k) => ({ "@type": "DefinedRegion", addressCountry: k })),
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+    transitTime: { "@type": "QuantitativeValue", minValue: 7, maxValue: 20, unitCode: "DAY" },
+  },
+};
+const zwroty = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: KRAJE,
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 14,
+  returnMethod: "https://schema.org/ReturnByMail",
+  returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+  merchantReturnLink: DOMENA + "/zwroty.html",
+};
+
+const sklepLd = {
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "@id": DOMENA + "/#sklep",
+  name: SKLEP.nazwa,
+  url: DOMENA + "/",
+  logo: DOMENA + "/img/favicon.svg",
+  image: DOMENA + "/img/moj-kot.jpg",
+  description: "Online shop with toys and accessories for indoor cats, shipped across Europe.",
+  hasMerchantReturnPolicy: zwroty,
+};
+
+function produktLd(p) {
+  const url = DOMENA + W.adres(p);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.nazwa,
+    sku: "PF-" + p.id,
+    url,
+    image: zdjeciaProduktu(p).slice(0, 6).map(pelny),
+    description: tekst([p.opis, ...(p.opisDlugi || [])].join(" ")),
+    category: "Pet Supplies > Cat Supplies",
+    offers: {
+      "@type": "Offer",
+      url,
+      price: p.cena.toFixed(2),
+      priceCurrency: WALUTA,
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@id": DOMENA + "/#sklep" },
+      shippingDetails: wysylka,
+      hasMerchantReturnPolicy: zwroty,
+    },
+  };
+}
+
+const okruszki = (p) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Cat toys", item: DOMENA + "/" },
+    { "@type": "ListItem", position: 2, name: p.nazwa, item: DOMENA + W.adres(p) },
+  ],
+});
+
+// --- Szablon: index.html (wszystko poza fragmentami SEO zostaje bez zmian) ---
+const plikIndex = path.join(KORZEN, "index.html");
+const szablon = fs.readFileSync(plikIndex, "utf8");
+const wstaw = (html, nazwa, tresc) => {
+  const re = new RegExp(`(<!-- SEO:${nazwa}[^>]*-->)[\\s\\S]*?(\\s*<!-- /SEO:${nazwa} -->)`);
+  if (!re.test(html)) throw new Error(`Brak znacznika SEO:${nazwa} w index.html`);
+  return html.replace(re, (_, a, b) => `${a}\n${tresc}${b}`);
+};
+
+// --- Strona główna ---
+const tytulGlowny = `Interactive Cat Toys & Accessories for Indoor Cats | ${SKLEP.nazwa}`;
+const opisGlowny = skroc(
+  `Interactive cat toys, cat laser toys, catnip toys and cat water fountains. Shipping across Europe, free from €${SKLEP.darmowaDostawaOd.toFixed(0)}. Secure payment.`
+);
+const trescGlowna = `  <div id="shopView">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <h1>Cat toys for a purr-fect Christmas</h1>
+        <p>Give your cat a gift they will actually play with. Cosy toys for long winter days.</p>
+        <a class="hero-cta" href="#products">Shop the toys</a>
+        <ul class="hero-trust"><li>🚚 Free delivery from €${SKLEP.darmowaDostawaOd.toFixed(0)}</li><li>💳 Secure payment</li><li>🐾 Made for indoor cats</li></ul>
+      </div>
+      <div class="hero-pic"><picture><source srcset="/img/moj-kot.webp" type="image/webp" /><img src="/img/moj-kot.jpg" alt="Our ginger cat, the face of The Purr Family" width="800" height="800" fetchpriority="high" decoding="async" /></picture></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="grid" id="products">${PRODUKTY.map((p, i) => W.karta(p, SKLEP.waluta, i)).join("")}
+    </div>
+    <section class="seo-o-nas">
+      <h2>Toys and accessories for indoor cats</h2>
+      <p>The Purr Family is a small online shop for cat lovers. We pick toys that keep indoor cats active and happy:
+      interactive cat toys like self-rolling smart balls and moving mice, feather wands, catnip kicker toys, snuffle mats,
+      cat laser toys, quiet cat water fountains, window hammocks and cat trees. Looking for a Christmas gift for your cat
+      or a toy for a bored indoor cat? You will find it here. Every toy has its own page with photos, a video and tips on how to play.</p>
+      <p>We ship to most countries in Europe, as well as the USA, Canada, Australia and New Zealand.
+      Shipping is free from €${SKLEP.darmowaDostawaOd.toFixed(0)}, and you have 14 days to return your order.</p>
+    </section>
+  </main>
+  </div>`;
+
+const daneGlowna = [
+  sklepLd,
+  { "@context": "https://schema.org", "@type": "WebSite", name: SKLEP.nazwa, url: DOMENA + "/" },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: PRODUKTY.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: DOMENA + W.adres(p) })),
+  },
+];
+
+let index = wstaw(szablon, "HEAD", glowa({ tytul: tytulGlowny, opis: opisGlowny, url: DOMENA + "/", obraz: DOMENA + "/img/moj-kot.jpg", dane: daneGlowna }));
+index = wstaw(index, "TRESC", trescGlowna);
+fs.writeFileSync(plikIndex, index);
+
+// --- Strony produktów ---
+const folderProduktow = path.join(KORZEN, "toys");
+fs.rmSync(folderProduktow, { recursive: true, force: true });
+for (const p of PRODUKTY) {
+  const html = wstaw(
+    wstaw(szablon, "HEAD", glowa({
+      tytul: `${p.nazwa} | ${SKLEP.nazwa}`,
+      opis: skroc(`${tekst(p.opis)} ${W.cena(p.cena, SKLEP.waluta)}, shipping across Europe.`),
+      url: DOMENA + W.adres(p),
+      obraz: zdjeciaProduktu(p).map(pelny)[0],
+      typ: "product",
+      dane: [produktLd(p), okruszki(p)],
+    })),
+    "TRESC",
+    `  <main class="wrap" id="productView">${W.strona(p, SKLEP)}\n  </main>`
+  );
+  const folder = path.join(folderProduktow, W.slug(p));
+  fs.mkdirSync(folder, { recursive: true });
+  fs.writeFileSync(path.join(folder, "index.html"), html);
+}
+
+// --- Mapa strony (sitemap.xml) ---
+const stronyInformacyjne = ["faq.html", "dostawa.html", "zwroty.html", "regulamin.html", "privacy.html", "impressum.html"];
+const adresy = [
+  { loc: DOMENA + "/", priority: "1.0" },
+  ...PRODUKTY.map((p) => ({ loc: DOMENA + W.adres(p), priority: "0.8", obrazy: zdjeciaProduktu(p).slice(0, 6).map(pelny) })),
+  ...stronyInformacyjne.map((s) => ({ loc: `${DOMENA}/${s}`, priority: "0.3" })),
+];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${adresy
+  .map(
+    (a) => `  <url>
+    <loc>${W.esc(a.loc)}</loc>
+    <priority>${a.priority}</priority>${(a.obrazy || []).map((o) => `\n    <image:image><image:loc>${W.esc(o)}</image:loc></image:image>`).join("")}
+  </url>`
+  )
+  .join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(KORZEN, "sitemap.xml"), sitemap);
+
+// --- robots.txt ---
+fs.writeFileSync(
+  path.join(KORZEN, "robots.txt"),
+  `User-agent: *
+Disallow: /zamowienia.html
+Disallow: /.netlify/
+Disallow: /*?platnosc=
+
+Sitemap: ${DOMENA}/sitemap.xml
+`
+);
+
+console.log(`SEO gotowe: strona główna, ${PRODUKTY.length} stron produktów, sitemap.xml, robots.txt (${DOMENA})`);

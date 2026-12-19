@@ -1,4 +1,6 @@
 [build]
+  # Przed każdym wdrożeniem buduje strony dla Google (SEO) z pliku produkty.js
+  command = "node seo/zbuduj.js"
   publish = "."
   functions = "netlify/functions"
 
@@ -26,3 +28,14 @@
   [headers.values]
     X-Robots-Tag = "noindex"
     Cache-Control = "no-store"
+
+# Szybsze ładowanie: zdjęcia i filmy przeglądarka trzyma w pamięci przez tydzień
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/wideo/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

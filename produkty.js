@@ -721,6 +721,7 @@ const SKLEP = {
   waluta: "eur",
   kosztDostawy: 4.9,
   darmowaDostawaOd: 50.0,
+  domena: "https://thepurrfamily.com", // adres sklepu (dla Google: sitemap, linki kanoniczne)
 };
 
 // (nie zmieniaj) — pozwala serwerowi płatności odczytać ceny
