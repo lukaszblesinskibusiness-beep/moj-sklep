@@ -51,7 +51,7 @@ function stronaProduktu() {
         ${zdj.length > 1 ? `<div class="pp-thumbs">${zdj
           .map((z, i) => `<button class="mini${i ? "" : " on"}" data-foto="${i}">${pic({ ...p, obrazek: z })}</button>`)
           .join("")}</div>` : ""}
-        ${p.wideo ? `<video class="pp-video" src="${p.wideo}#t=0.5" controls muted playsinline loop preload="metadata"></video>` : ""}
+        ${p.wideo ? `<video class="pp-video" src="${p.wideo}#t=0.5" controls playsinline loop preload="metadata"></video>` : ""}
         ${autorzy.length ? `<p class="credit">Lifestyle photos: ${autorzy.join(", ")}</p>` : ""}
       </div>
       <div class="pp-info">
