@@ -84,3 +84,15 @@ więc po dodaniu lub zmianie produktu nic więcej nie trzeba robić. (Ręcznie: 
 - Plików w folderze `toys/` nie edytuj ręcznie, bo przy następnym wdrożeniu zostaną nadpisane.
 
 Raz, ręcznie: dodaj sklep do **Google Search Console** (search.google.com/search-console), potwierdź domenę i wyślij mapę strony `https://thepurrfamily.com/sitemap.xml`.
+
+## Opinie klientów
+Opinię może wystawić **tylko klient, który kupił** produkt. Nie da się dodać opinii bez zakupu ani wpisać fałszywej.
+- **Prośba o opinię** idzie mailem sama, **18 dni po wysłaniu numeru śledzenia** (zmienisz w `produkty.js` → `SKLEP.opinieDniPoWysylce`). Każdy klient dostaje najwyżej jedną prośbę na zamówienie.
+  W panelu, zakładka **Zamówione**, możesz też kliknąć **Wyślij prośbę teraz** (np. gdy klient napisał, że paczka doszła).
+- Klient klika w mailu **Write a review**, wybiera gwiazdki (1–5) i może dopisać tekst. Opinia od razu pojawia się na stronie produktu z oznaczeniem „Verified buyer”, a Ty dostajesz maila.
+- Gwiazdki widać na kafelkach na stronie głównej i przy nazwie produktu. Google dostaje średnią ocenę (dane strukturalne), więc może pokazać gwiazdki w wynikach wyszukiwania.
+- Panel → zakładka **Opinie**: wszystkie opinie, przycisk **Ukryj** tylko na spam, wulgaryzmy albo dane osobowe. Uczciwych słabych opinii nie ukrywaj: w UE to zabronione.
+- W mailu z potwierdzeniem zamówienia klient ma link, żeby zrezygnować z prośby o opinię.
+
+Nic nie trzeba ustawiać: opinie zapisują się w **Netlify Blobs** (darmowa baza w Netlify, bez nowego konta), a wysyłka używa tych samych ustawień co inne maile (Resend + Stripe).
+Prośby wysyła codziennie o 8:00 (UTC) funkcja `opinie-prosby` (Netlify → Logs → Functions pokaże, ile wysłano).

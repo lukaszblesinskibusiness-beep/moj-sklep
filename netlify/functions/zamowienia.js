@@ -55,6 +55,7 @@ async function lista(key) {
         zrealizowano: pi?.metadata?.zrealizowano || "",
         nrSledzenia: pi?.metadata?.nr_sledzenia || "",
         sledzenieWyslano: pi?.metadata?.sledzenie_wyslano || "",
+        opiniaProsba: pi?.metadata?.opinia_prosba || "",
         klient: {
           imie: wys.name || c.name || "",
           email: c.email || "",

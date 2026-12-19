@@ -5,7 +5,7 @@
   functions = "netlify/functions"
 
 [functions]
-  included_files = ["produkty.js", "dostawcy.js", "maile.js"]
+  included_files = ["produkty.js", "dostawcy.js", "maile.js", "opinie.js"]
 
 [build.environment]
   NODE_VERSION = "22"
@@ -13,6 +13,12 @@
 # Dane dostawców i kod serwera nie są publiczne
 [[redirects]]
   from = "/dostawcy.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/opinie.js"
   to = "/404.html"
   status = 404
   force = true
@@ -28,6 +34,14 @@
   [headers.values]
     X-Robots-Tag = "noindex"
     Cache-Control = "no-store"
+
+# Strona do wystawiania opinii (link z maila) nie jest dla Google
+[[headers]]
+  for = "/opinia.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
 
 # Szybsze ładowanie: zdjęcia i filmy przeglądarka trzyma w pamięci przez tydzień
 [[headers]]

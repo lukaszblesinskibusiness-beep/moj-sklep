@@ -40,6 +40,7 @@ const WIDOKI = (() => {
     <a class="img" href="${adres(p)}">${pic(p, p.obrazek, 0, i < 3 ? 'decoding="async"' : "")}</a>
     <div class="body">
       <h2><a href="${adres(p)}">${p.nazwa}</a></h2>
+      <a class="gw-mini" href="${adres(p)}#reviews" data-gw="${p.id}" hidden></a>
       <p>${p.opis}</p>
       <div class="row">
         <span class="price">${cena(p.cena, waluta)}</span>
@@ -64,6 +65,7 @@ const WIDOKI = (() => {
       </div>
       <div class="pp-info">
         <h1>${p.nazwa}</h1>
+        <a class="gw-mini" href="#reviews" data-gw="${p.id}" hidden></a>
         <div class="price">${cena(p.cena, SKLEP.waluta)}</div>
         <p>${p.opis}</p>
         <button class="add primary" data-id="${p.id}">Add to cart</button>
@@ -82,10 +84,24 @@ const WIDOKI = (() => {
       ${(p.jakUzywac || []).length ? `<section><h2>How to play</h2><ol class="pp-steps">${p.jakUzywac.map((t) => `<li>${t}</li>`).join("")}</ol></section>` : ""}
       ${(p.szczegoly || []).length ? `<section><h2>Details</h2><dl class="pp-specs">${p.szczegoly.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>` : ""}
       ${(p.faq || []).length ? `<section><h2>Questions</h2>${p.faq.map(([q, a]) => `<details class="pp-faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>` : ""}
-    </div>` : ""}`;
+    </div>` : ""}
+    ${opinie(p)}`;
   };
 
-  return { esc, cena, isUrl, slug, adres, sciezka, alt, pic, karta, strona };
+  // Opinie klientów: tu tylko ramka; prawdziwe opinie wczytuje app.js (z /.netlify/functions/opinie)
+  const gwiazdki = (n) => {
+    const pelne = Math.round(n * 2) / 2;
+    return `<span class="gw" role="img" aria-label="${n} out of 5 stars">${[1, 2, 3, 4, 5]
+      .map((i) => `<i class="${pelne >= i ? "pel" : pelne >= i - 0.5 ? "pol" : ""}">★</i>`).join("")}</span>`;
+  };
+  const opinie = (p) => `
+    <section class="pp-opinie" id="reviews" data-opinie="${p.id}">
+      <h2>Customer reviews</h2>
+      <div class="op-lista"><p class="op-brak">No reviews yet. After delivery, every customer gets an email with a link to review the toy.</p></div>
+      <p class="op-zasady">✔ Only customers who bought this toy in our shop can write a review. We publish all reviews, good and bad.</p>
+    </section>`;
+
+  return { esc, cena, isUrl, slug, adres, sciezka, alt, pic, karta, strona, gwiazdki };
 })();
 
 if (typeof module !== "undefined") module.exports = WIDOKI;
