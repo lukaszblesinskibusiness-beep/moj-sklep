@@ -8,6 +8,7 @@
 //   - toys/<nazwa>/        → osobna strona dla każdego produktu (Google ją widzi i może pokazać)
 //   - sitemap.xml          → spis wszystkich stron dla Google
 //   - robots.txt           → co Google może czytać, a czego nie
+//   - google-feed.xml      → lista produktów dla Google Merchant Center (Zakupy Google)
 // ============================================================
 const fs = require("fs");
 const path = require("path");
@@ -230,4 +231,68 @@ Sitemap: ${DOMENA}/sitemap.xml
 `
 );
 
-console.log(`SEO gotowe: strona główna, ${PRODUKTY.length} stron produktów, sitemap.xml, robots.txt (${DOMENA})`);
+// --- Google Merchant Center: plik produktów (feed) ---
+//  Adres dla Merchant Center: https://thepurrfamily.com/google-feed.xml
+//  Google czyta go sam (np. raz dziennie), więc nowe produkty i ceny z produkty.js trafiają tam automatycznie.
+const xml = (s) => W.esc(s).replace(/&#39;/g, "&apos;");
+const kwota = (n) => `${n.toFixed(2)} ${WALUTA}`;
+
+// Kategorie Google (lista: https://www.google.com/basepages/producttype/taxonomy.en-US.txt)
+const KOT = "Animals & Pet Supplies > Pet Supplies > Cat Supplies";
+const kategoriaGoogle = (p) => {
+  const n = p.nazwa.toLowerCase();
+  if (/fountain/.test(n)) return "Animals & Pet Supplies > Pet Supplies > Pet Bowls, Feeders & Waterers";
+  if (/hair remover|groomer/.test(n)) return "Animals & Pet Supplies > Pet Supplies > Pet Grooming Supplies";
+  if (/cat tree|scratcher house|hammock/.test(n)) return KOT + " > Cat Furniture";
+  if (/bed|sleeping bag/.test(n)) return KOT + " > Cat Beds";
+  return KOT + " > Cat Toys";
+};
+const typProduktu = (p) => (p.zestaw ? "Cat toy bundles" : kategoriaGoogle(p).split(" > ").pop());
+
+// Do Google tylko prawdziwe zdjęcia produktu (bez zdjęć poglądowych z Unsplash)
+const zdjeciaDoFeedu = (p) => {
+  const wszystkie = zdjeciaProduktu(p).map(pelny);
+  const produktowe = wszystkie.filter((u) => !/unsplash\.com/.test(u));
+  return produktowe.length ? produktowe : wszystkie;
+};
+
+function pozycjaFeedu(p) {
+  const zdj = zdjeciaDoFeedu(p);
+  const opis = tekst([p.opis, ...(p.opisDlugi || []), ...(p.zalety || [])].join(" ")).slice(0, 5000);
+  const wysylkaCena = p.cena >= SKLEP.darmowaDostawaOd ? 0 : SKLEP.kosztDostawy;
+  const linie = [
+    `<g:id>PF-${p.id}</g:id>`,
+    `<g:title>${xml(p.nazwa.slice(0, 150))}</g:title>`,
+    `<g:description>${xml(opis)}</g:description>`,
+    `<g:link>${xml(DOMENA + W.adres(p))}</g:link>`,
+    zdj[0] ? `<g:image_link>${xml(zdj[0])}</g:image_link>` : "",
+    ...zdj.slice(1, 11).map((u) => `<g:additional_image_link>${xml(u)}</g:additional_image_link>`),
+    `<g:availability>in_stock</g:availability>`,
+    `<g:price>${kwota(p.cena)}</g:price>`,
+    `<g:condition>new</g:condition>`,
+    `<g:identifier_exists>no</g:identifier_exists>`,
+    `<g:google_product_category>${xml(kategoriaGoogle(p))}</g:google_product_category>`,
+    `<g:product_type>${xml(typProduktu(p))}</g:product_type>`,
+    p.zestaw ? `<g:is_bundle>yes</g:is_bundle>` : "",
+    `<g:min_handling_time>1</g:min_handling_time>`,
+    `<g:max_handling_time>3</g:max_handling_time>`,
+    ...KRAJE.map(
+      (k) => `<g:shipping><g:country>${k}</g:country><g:service>Standard</g:service><g:price>${kwota(wysylkaCena)}</g:price><g:min_transit_time>7</g:min_transit_time><g:max_transit_time>20</g:max_transit_time></g:shipping>`
+    ),
+  ];
+  return `    <item>\n${linie.filter(Boolean).map((l) => "      " + l).join("\n")}\n    </item>`;
+}
+
+const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>${xml(SKLEP.nazwa)}</title>
+    <link>${DOMENA}/</link>
+    <description>${xml(SKLEP.nazwa)}: toys and accessories for indoor cats</description>
+${PRODUKTY.map(pozycjaFeedu).join("\n")}
+  </channel>
+</rss>
+`;
+fs.writeFileSync(path.join(KORZEN, "google-feed.xml"), feed);
+
+console.log(`SEO gotowe: strona główna, ${PRODUKTY.length} stron produktów, sitemap.xml, robots.txt, google-feed.xml (${DOMENA})`);
