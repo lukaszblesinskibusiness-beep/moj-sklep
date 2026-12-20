@@ -114,6 +114,8 @@
     document.title = przetlumacz(tytul);
     document.documentElement.lang = jezyk;
     przejdz(document.body);
+    // Daj znać reszcie sklepu (np. daty dostawy), że język się zmienił
+    document.dispatchEvent(new CustomEvent("jezyk", { detail: jezyk }));
   };
 
   async function ustaw(kod, zapamietaj = true) {
