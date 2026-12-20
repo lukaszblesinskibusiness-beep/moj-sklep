@@ -18,6 +18,9 @@
     ["es", "Español"],
     ["it", "Italiano"],
     ["nl", "Nederlands"],
+    ["pt", "Português"],
+    ["ru", "Русский"],
+    ["uk", "Українська"],
   ];
   const KODY = JEZYKI.map(([k]) => k);
   // Nie tłumaczymy: nazwy sklepu, przycisku języka, treści opinii i imion klientów

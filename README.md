@@ -107,7 +107,7 @@ Nic nie trzeba ustawiać: opinie zapisują się w **Netlify Blobs** (darmowa baz
 Prośby wysyła codziennie o 8:00 (UTC) funkcja `opinie-prosby` (Netlify → Logs → Functions pokaże, ile wysłano).
 
 ## Języki sklepu (przełącznik 🌐 w nagłówku)
-Klient wybiera język w prawym górnym rogu: English, Polski, Deutsch, Français, Español, Italiano, Nederlands.
+Klient wybiera język w prawym górnym rogu: English, Polski, Deutsch, Français, Español, Italiano, Nederlands, Português, Русский, Українська.
 Przy pierwszej wizycie sklep sam włącza język przeglądarki klienta (jeśli go mamy), potem pamięta wybór.
 - Teksty pisz dalej po angielsku (w `produkty.js` i plikach `.html`). Tłumaczenia są w `jezyki/<kod>.json`
   w formacie `"angielski tekst": "tłumaczenie"`. Liczby i ceny są zamieniane na `{0}`, `{1}`…
