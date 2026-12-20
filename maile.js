@@ -54,7 +54,7 @@ function mailPotwierdzenie(s, { rezygnacja } = {}) {
     temat: `Order confirmed: ${nr} 🐾`,
     html: szablon(`Thank you, ${imie(s.customer_details?.name || adres.name)}! Your order is confirmed.`, `
       <p>We have received your payment and we are preparing your order <b>${nr}</b>.</p>
-      ${tabela(pozycjeZMetadanych(s.metadata?.produkty))}
+      ${tabela(pozycjeZMetadanych(s.metadata?.koszyk || s.metadata?.produkty))}
       <p style="text-align:right;margin:0">Shipping: ${s.shipping_cost?.amount_total ? kasa(s.shipping_cost.amount_total / 100, s.currency) : "free"}<br>
       <b>Total paid: ${kasa(s.amount_total / 100, s.currency)}</b></p>
       ${linia ? `<p><b>Shipping to:</b><br>${linia}</p>` : ""}
@@ -100,7 +100,7 @@ function mailNoweZamowienie(s) {
   return {
     temat: `🛒 Nowe zamówienie ${nr}: ${kasa(s.amount_total / 100, s.currency)}`,
     html: szablon(`Nowe zamówienie ${nr}`, `
-      ${tabela(pozycjeZMetadanych(s.metadata?.produkty))}
+      ${tabela(pozycjeZMetadanych(s.metadata?.koszyk || s.metadata?.produkty))}
       <p><b>Razem: ${kasa(s.amount_total / 100, s.currency)}</b></p>
       ${przycisk(`${strona()}/zamowienia.html`, "Otwórz panel zamówień")}`),
   };

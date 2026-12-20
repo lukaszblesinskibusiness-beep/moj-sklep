@@ -949,6 +949,41 @@ const PRODUKTY = [
   },
 ];
 
+// ============================================================
+//  ZESTAWY (bundle) — kilka produktów taniej niż osobno.
+//  - zestaw: numery id produktów w zestawie
+//  Zdjęcia biorą się same z produktów w zestawie.
+//  Panel zamówień pokaże każdy produkt z zestawu osobno, z linkiem do AliExpress.
+//  Numery od 101, żeby nie myliły się ze zwykłymi produktami.
+// ============================================================
+const ZESTAWY = [
+  {
+    id: 101, nazwa: "Hunter Starter Kit", cena: 29.9, zestaw: [1, 7, 10],
+    opis: "Everything a young hunter needs: 5 feather wands, a flopping lobster and 3 rope toys. Save compared to buying them one by one.",
+    zalety: [
+      "Three ways to play: hunting with you, wrestling alone, and biting and tossing.",
+      "Great first set for a new kitten or a bored indoor cat.",
+      "A perfect gift for cat lovers.",
+    ],
+  },
+  {
+    id: 102, nazwa: "Home Alone Chase Duo", cena: 31.9, zestaw: [4, 6],
+    opis: "Two self-moving smart balls, one with a fluffy tail. Your cat has something to chase even when you are out.",
+    zalety: [
+      "Two different movements keep your cat curious for longer.",
+      "Both are USB rechargeable, no batteries to buy.",
+      "Ideal for cats that spend the day home alone.",
+    ],
+  },
+];
+ZESTAWY.forEach((z) => {
+  const czesci = z.zestaw.map((id) => PRODUKTY.find((p) => p.id === id));
+  z.obrazek = czesci[0].obrazek;
+  z.zdjecia = czesci.map((p) => p.obrazek);
+  z.szczegoly = [["In the box", czesci.map((p) => p.nazwa).join(" + ")]];
+  PRODUKTY.push(z);
+});
+
 // Dane sklepu
 const SKLEP = {
   nazwa: "The Purr Family",

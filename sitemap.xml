@@ -255,6 +255,19 @@
     <image:image><image:loc>https://ae-pic-a1.aliexpress-media.com/kf/S9bacab7499604d81a585a459a295c224O.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://thepurrfamily.com/toys/hunter-starter-kit/</loc>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://ae-pic-a1.aliexpress-media.com/kf/Sa22d65b5dffa4a459f965ad669474a0ak.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ae-pic-a1.aliexpress-media.com/kf/S8bf60c8860304440b940fd78d2ad0b3au.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ae-pic-a1.aliexpress-media.com/kf/Scb3a39d626bc47d18fbe5b28cff0f0f7z.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thepurrfamily.com/toys/home-alone-chase-duo/</loc>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.unsplash.com/photo-1716487621020-462aa91a6af6?w=900&amp;q=80&amp;auto=format&amp;fit=crop</image:loc></image:image>
+    <image:image><image:loc>https://ae-pic-a1.aliexpress-media.com/kf/S8d609e625dcf41a2a4a973c41a7a0f95d.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://thepurrfamily.com/faq.html</loc>
     <priority>0.3</priority>
   </url>

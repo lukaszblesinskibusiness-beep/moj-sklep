@@ -35,15 +35,22 @@ const WIDOKI = (() => {
       ? `<img src="${esc(sciezka(obrazek))}" alt="${esc(alt(p, i))}" ${opcje || 'loading="lazy" decoding="async"'}>`
       : `<span role="img" aria-label="${esc(p.nazwa)}">${obrazek}</span>`;
 
+  // Zestawy: z czego się składają i ile klient oszczędza
+  const lista = () => (typeof PRODUKTY !== "undefined" ? PRODUKTY : require("./produkty.js").PRODUKTY);
+  const skladniki = (p) => (p.zestaw || []).map((id) => lista().find((x) => x.id == id)).filter(Boolean);
+  const oszczednosc = (p) => skladniki(p).reduce((s, x) => s + x.cena, 0) - p.cena;
+  const zestawZ = (p) => lista().find((z) => (z.zestaw || []).includes(p.id));
+  const przedTem = (p, waluta) => (p.zestaw ? ` <s>${cena(p.cena + oszczednosc(p), waluta)}</s>` : "");
+
   const karta = (p, waluta, i = 99) => `
   <article class="card">
-    <a class="img" href="${adres(p)}">${pic(p, p.obrazek, 0, i < 3 ? 'decoding="async"' : "")}</a>
+    <a class="img" href="${adres(p)}">${pic(p, p.obrazek, 0, i < 3 ? 'decoding="async"' : "")}${p.zestaw ? `<span class="tag">Bundle · save ${cena(oszczednosc(p), waluta)}</span>` : ""}</a>
     <div class="body">
       <h2><a href="${adres(p)}">${p.nazwa}</a></h2>
       <a class="gw-mini" href="${adres(p)}#reviews" data-gw="${p.id}" hidden></a>
       <p>${p.opis}</p>
       <div class="row">
-        <span class="price">${cena(p.cena, waluta)}</span>
+        <span class="price">${cena(p.cena, waluta)}${przedTem(p, waluta)}</span>
         <button class="add" data-id="${p.id}">Add to cart</button>
       </div>
     </div>
@@ -52,6 +59,10 @@ const WIDOKI = (() => {
   const strona = (p, SKLEP) => {
     const zdj = p.zdjecia && p.zdjecia.length ? p.zdjecia : [p.obrazek];
     const autorzy = p.autorzy || [];
+    const W = SKLEP.waluta;
+    const sklad = skladniki(p);
+    const zestaw = !p.zestaw && zestawZ(p);
+    const naBaterie = [p, ...sklad].some((x) => (x.szczegoly || []).some(([, v]) => /battery|usb/i.test(v)));
     return `
     <nav class="back" aria-label="Breadcrumb"><a href="/">← All cat toys</a></nav>
     <div class="pp" data-produkt="${p.id}">
@@ -66,9 +77,15 @@ const WIDOKI = (() => {
       <div class="pp-info">
         <h1>${p.nazwa}</h1>
         <a class="gw-mini" href="#reviews" data-gw="${p.id}" hidden></a>
-        <div class="price">${cena(p.cena, SKLEP.waluta)}</div>
+        <div class="price">${cena(p.cena, W)}${przedTem(p, W)}</div>
+        <p class="vat">Final price, plus <a href="/dostawa.html">shipping</a> (free from ${cena(SKLEP.darmowaDostawaOd, W)})</p>
         <p>${p.opis}</p>
         <button class="add primary" data-id="${p.id}">Add to cart</button>
+        ${sklad.length ? `<div class="bundle"><b>In this bundle (you save ${cena(oszczednosc(p), W)}):</b>
+          <ul>${sklad.map((x) => `<li><a href="${adres(x)}">${x.nazwa}</a> <small>(${cena(x.cena, W)})</small></li>`).join("")}</ul></div>` : ""}
+        ${zestaw ? `<div class="bundle"><b>Save ${cena(oszczednosc(zestaw), W)} with the bundle</b>
+          <p><a href="${adres(zestaw)}">${zestaw.nazwa}</a>: ${skladniki(zestaw).map((x) => x.nazwa).join(" + ")} for ${cena(zestaw.cena, W)}.</p>
+          <button class="add" data-id="${zestaw.id}">Add bundle to cart</button></div>` : ""}
         ${p.zalety && p.zalety.length ? `<h2 class="pp-why">Why buy?</h2>
         <ul class="pp-pros">${p.zalety.map((z) => `<li>${z}</li>`).join("")}</ul>` : ""}
         <ul class="pp-facts">
@@ -85,6 +102,14 @@ const WIDOKI = (() => {
       ${(p.szczegoly || []).length ? `<section><h2>Details</h2><dl class="pp-specs">${p.szczegoly.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>` : ""}
       ${(p.faq || []).length ? `<section><h2>Questions</h2>${p.faq.map(([q, a]) => `<details class="pp-faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>` : ""}
     </div>` : ""}
+    <details class="pp-faq pp-safety"><summary>Product safety information</summary>
+      <ul>
+        <li>Pet product, not a toy for children. Keep away from children under 3 years: contains small parts.</li>
+        <li>Play under supervision. Check the product regularly and remove it if it is damaged.</li>
+        ${naBaterie ? `<li>Contains a rechargeable battery. Charge only with a standard 5 V USB charger, under supervision. Do not put in water. Dispose of at an electronics collection point, not in household waste.</li>` : ""}
+      </ul>
+      <p>${p.producent ? `Manufacturer: ${esc(p.producent)}` : `Manufacturer and EU contact details: write to us at ${esc(SKLEP.email)}.`}</p>
+    </details>
     ${opinie(p)}`;
   };
 
@@ -101,7 +126,7 @@ const WIDOKI = (() => {
       <p class="op-zasady">✔ Only customers who bought this toy in our shop can write a review. We publish all reviews, good and bad.</p>
     </section>`;
 
-  return { esc, cena, isUrl, slug, adres, sciezka, alt, pic, karta, strona, gwiazdki };
+  return { esc, cena, isUrl, slug, adres, sciezka, alt, pic, karta, strona, gwiazdki, skladniki, oszczednosc };
 })();
 
 if (typeof module !== "undefined") module.exports = WIDOKI;

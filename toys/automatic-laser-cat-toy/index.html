@@ -49,8 +49,11 @@
         <h1>Automatic Laser Cat Toy</h1>
         <a class="gw-mini" href="#reviews" data-gw="12" hidden></a>
         <div class="price">€44.90</div>
+        <p class="vat">Final price, plus <a href="/dostawa.html">shipping</a> (free from €50.00)</p>
         <p>Stands on the floor and projects a moving laser path that your cat chases on its own. 3 modes, auto shut-off.</p>
         <button class="add primary" data-id="12">Add to cart</button>
+        
+        
         <h2 class="pp-why">Why buy?</h2>
         <ul class="pp-pros"><li>Plays with your cat on its own: put it on a shelf or the floor and switch it on.</li><li>The light moves randomly across the floor, so your cat never knows where it goes next.</li><li>3 modes: fast, slow and a handheld mode for playing together.</li><li>Turns itself off automatically, so it never runs all day.</li><li>Works on USB power or 4 AA batteries.</li></ul>
         <ul class="pp-facts">
@@ -67,6 +70,14 @@
       <section><h2>Details</h2><dl class="pp-specs"><dt>In the box</dt><dd>1 automatic laser toy, USB cable</dd><dt>Modes</dt><dd>Fast (15 min), timer (every 2 hours, up to 12 hours), handheld</dd><dt>Power</dt><dd>USB cable or 4 x AA batteries (not included)</dd><dt>Projection</dt><dd>Adjustable angle, moving light on the floor</dd><dt>Best for</dt><dd>Indoor cats, cats home alone during the day</dd></dl></section>
       <section><h2>Questions</h2><details class="pp-faq"><summary>Does it work when I am not home?</summary><p>Yes. In the timer mode it plays for a short time every 2 hours and turns off after 12 hours.</p></details><details class="pp-faq"><summary>Is the laser safe?</summary><p>It uses a low-power light. Place it so the light points at the floor, not at eye level, and never look into it.</p></details><details class="pp-faq"><summary>Do I need batteries?</summary><p>No, you can use the USB cable. Batteries (4 x AA) are only needed if you want to use it without a cable.</p></details></section>
     </div>
+    <details class="pp-faq pp-safety"><summary>Product safety information</summary>
+      <ul>
+        <li>Pet product, not a toy for children. Keep away from children under 3 years: contains small parts.</li>
+        <li>Play under supervision. Check the product regularly and remove it if it is damaged.</li>
+        <li>Contains a rechargeable battery. Charge only with a standard 5 V USB charger, under supervision. Do not put in water. Dispose of at an electronics collection point, not in household waste.</li>
+      </ul>
+      <p>Manufacturer and EU contact details: write to us at lukaszblesinskibusiness@gmail.com.</p>
+    </details>
     
     <section class="pp-opinie" id="reviews" data-opinie="12">
       <h2>Customer reviews</h2>
@@ -77,7 +88,7 @@
   <!-- /SEO:TRESC -->
 
   <footer class="foot">
-    <div class="wrap">© <span id="year"></span> <span class="shop-name">The Purr Family</span> · <a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns &amp; withdrawal</a> · <a href="/regulamin.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/impressum.html">Impressum</a> · <a href="/faq.html">FAQ</a> · Contact: <a id="footEmail" href="#"></a></div>
+    <div class="wrap">© <span id="year"></span> <span class="shop-name">The Purr Family</span> · <a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns &amp; withdrawal</a> · <a href="/regulamin.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/impressum.html">Impressum</a> · <a href="/faq.html">FAQ</a><span class="cookie-link"> · <a href="#">Cookie settings</a></span> · Contact: <a id="footEmail" href="#"></a></div>
   </footer>
 
   <!-- Koszyk -->
@@ -91,6 +102,7 @@
     <div id="cartView">
       <ul class="cart-list" id="cartList"></ul>
       <div class="summary" id="summary"></div>
+      <div class="upsell" id="upsell"></div>
       <div class="remind">
         <label>Your email <span class="opt">(for the order confirmation)</span>
           <input type="email" id="payEmail" autocomplete="email" placeholder="you@example.com" /></label>
@@ -125,6 +137,7 @@
 
   <div class="toast" id="toast"></div>
 
+  <script src="/sledzenie.js" defer></script>
   <script src="/produkty.js" defer></script>
   <script src="/widoki.js" defer></script>
   <script src="/app.js" defer></script>

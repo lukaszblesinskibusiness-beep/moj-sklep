@@ -49,8 +49,11 @@
         <h1>Tree Trunk Cat Tree with Cosy House</h1>
         <a class="gw-mini" href="#reviews" data-gw="13" hidden></a>
         <div class="price">€82.90</div>
+        <p class="vat">Final price, plus <a href="/dostawa.html">shipping</a> (free from €50.00)</p>
         <p>A 53 cm cat tree that looks like a tree trunk, with a cosy hideaway, a soft bed on top, jute scratching posts and hanging play balls. Brown and green.</p>
         <button class="add primary" data-id="13">Add to cart</button>
+        
+        
         <h2 class="pp-why">Why buy?</h2>
         <ul class="pp-pros"><li>Looks like a little forest tree, so it fits nicely into your living room.</li><li>A cosy hideaway where your cat can hide, nap and feel safe.</li><li>Jute scratching posts save your sofa and keep claws healthy.</li><li>Hanging balls for quick play between naps.</li><li>Ships from a European warehouse, so it arrives fast.</li></ul>
         <ul class="pp-facts">
@@ -67,6 +70,14 @@
       <section><h2>Details</h2><dl class="pp-specs"><dt>Height</dt><dd>About 53 cm</dd><dt>Features</dt><dd>Cat house, top bed, jute scratching posts, hanging play balls</dd><dt>Colour</dt><dd>Brown and green</dd><dt>Best for</dt><dd>Kittens, small and medium cats, smaller flats</dd></dl></section>
       <section><h2>Questions</h2><details class="pp-faq"><summary>Is it hard to assemble?</summary><p>No. It comes with simple instructions and the parts you need. It takes about 15 to 20 minutes.</p></details><details class="pp-faq"><summary>Is it big enough for a large cat?</summary><p>It is a compact tree, about 53 cm tall. It is best for kittens and small to medium cats.</p></details><details class="pp-faq"><summary>How long does delivery take?</summary><p>It ships from a warehouse in Europe, so it usually arrives within a few working days.</p></details></section>
     </div>
+    <details class="pp-faq pp-safety"><summary>Product safety information</summary>
+      <ul>
+        <li>Pet product, not a toy for children. Keep away from children under 3 years: contains small parts.</li>
+        <li>Play under supervision. Check the product regularly and remove it if it is damaged.</li>
+        
+      </ul>
+      <p>Manufacturer and EU contact details: write to us at lukaszblesinskibusiness@gmail.com.</p>
+    </details>
     
     <section class="pp-opinie" id="reviews" data-opinie="13">
       <h2>Customer reviews</h2>
@@ -77,7 +88,7 @@
   <!-- /SEO:TRESC -->
 
   <footer class="foot">
-    <div class="wrap">© <span id="year"></span> <span class="shop-name">The Purr Family</span> · <a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns &amp; withdrawal</a> · <a href="/regulamin.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/impressum.html">Impressum</a> · <a href="/faq.html">FAQ</a> · Contact: <a id="footEmail" href="#"></a></div>
+    <div class="wrap">© <span id="year"></span> <span class="shop-name">The Purr Family</span> · <a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns &amp; withdrawal</a> · <a href="/regulamin.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/impressum.html">Impressum</a> · <a href="/faq.html">FAQ</a><span class="cookie-link"> · <a href="#">Cookie settings</a></span> · Contact: <a id="footEmail" href="#"></a></div>
   </footer>
 
   <!-- Koszyk -->
@@ -91,6 +102,7 @@
     <div id="cartView">
       <ul class="cart-list" id="cartList"></ul>
       <div class="summary" id="summary"></div>
+      <div class="upsell" id="upsell"></div>
       <div class="remind">
         <label>Your email <span class="opt">(for the order confirmation)</span>
           <input type="email" id="payEmail" autocomplete="email" placeholder="you@example.com" /></label>
@@ -125,6 +137,7 @@
 
   <div class="toast" id="toast"></div>
 
+  <script src="/sledzenie.js" defer></script>
   <script src="/produkty.js" defer></script>
   <script src="/widoki.js" defer></script>
   <script src="/app.js" defer></script>

@@ -49,8 +49,11 @@
         <h1>Arch Self-Groomer & Scratcher</h1>
         <a class="gw-mini" href="#reviews" data-gw="23" hidden></a>
         <div class="price">€24.90</div>
+        <p class="vat">Final price, plus <a href="/dostawa.html">shipping</a> (free from €50.00)</p>
         <p>A brush arch your cat walks through to scratch, massage and groom itself. The base is a scratching pad, and loose hair stays on the bristles, not on your sofa.</p>
         <button class="add primary" data-id="23">Add to cart</button>
+        
+        
         <h2 class="pp-why">Why buy?</h2>
         <ul class="pp-pros"><li>Your cat grooms itself: it rubs its back and cheeks on the soft bristles whenever it likes.</li><li>Catches loose hair, so you find less fur on the sofa, bed and clothes.</li><li>Scratching pad in the base saves your furniture and carpets.</li><li>Feels like a massage, many cats walk through it again and again.</li><li>Simple to set up: no batteries, no tools.</li></ul>
         <ul class="pp-facts">
@@ -67,6 +70,14 @@
       <section><h2>Details</h2><dl class="pp-specs"><dt>Size</dt><dd>About 36 x 28.5 cm base, 33 cm high</dd><dt>Parts</dt><dd>Brush arch and round scratching pad base</dd><dt>Best for</dt><dd>Cats that shed a lot, cats that love to rub and scratch</dd></dl></section>
       <section><h2>Questions</h2><details class="pp-faq"><summary>Is it good for long-haired cats?</summary><p>Yes. It brushes off loose hair, but long-haired cats still need regular brushing by you.</p></details><details class="pp-faq"><summary>My cat ignores it. What can I do?</summary><p>Put it where your cat already rubs, and sprinkle some catnip on the base. Most cats try it within a few days.</p></details></section>
     </div>
+    <details class="pp-faq pp-safety"><summary>Product safety information</summary>
+      <ul>
+        <li>Pet product, not a toy for children. Keep away from children under 3 years: contains small parts.</li>
+        <li>Play under supervision. Check the product regularly and remove it if it is damaged.</li>
+        
+      </ul>
+      <p>Manufacturer and EU contact details: write to us at lukaszblesinskibusiness@gmail.com.</p>
+    </details>
     
     <section class="pp-opinie" id="reviews" data-opinie="23">
       <h2>Customer reviews</h2>
@@ -77,7 +88,7 @@
   <!-- /SEO:TRESC -->
 
   <footer class="foot">
-    <div class="wrap">© <span id="year"></span> <span class="shop-name">The Purr Family</span> · <a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns &amp; withdrawal</a> · <a href="/regulamin.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/impressum.html">Impressum</a> · <a href="/faq.html">FAQ</a> · Contact: <a id="footEmail" href="#"></a></div>
+    <div class="wrap">© <span id="year"></span> <span class="shop-name">The Purr Family</span> · <a href="/dostawa.html">Shipping</a> · <a href="/zwroty.html">Returns &amp; withdrawal</a> · <a href="/regulamin.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/impressum.html">Impressum</a> · <a href="/faq.html">FAQ</a><span class="cookie-link"> · <a href="#">Cookie settings</a></span> · Contact: <a id="footEmail" href="#"></a></div>
   </footer>
 
   <!-- Koszyk -->
@@ -91,6 +102,7 @@
     <div id="cartView">
       <ul class="cart-list" id="cartList"></ul>
       <div class="summary" id="summary"></div>
+      <div class="upsell" id="upsell"></div>
       <div class="remind">
         <label>Your email <span class="opt">(for the order confirmation)</span>
           <input type="email" id="payEmail" autocomplete="email" placeholder="you@example.com" /></label>
@@ -125,6 +137,7 @@
 
   <div class="toast" id="toast"></div>
 
+  <script src="/sledzenie.js" defer></script>
   <script src="/produkty.js" defer></script>
   <script src="/widoki.js" defer></script>
   <script src="/app.js" defer></script>

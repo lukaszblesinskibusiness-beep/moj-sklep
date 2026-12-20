@@ -2,6 +2,9 @@ const zl = (n) => WIDOKI.cena(n, SKLEP.waluta);
 const $ = (id) => document.getElementById(id);
 const pic = (p) => WIDOKI.pic(p);
 
+const danePr = (p, ile = 1) => ({ id: p.id, nazwa: p.nazwa, cena: p.cena, ile });
+const sledzZ = (...a) => window.sledz && window.sledz(...a);
+
 let koszyk = JSON.parse(localStorage.getItem("koszyk") || "{}");
 const zapisz = () => localStorage.setItem("koszyk", JSON.stringify(koszyk));
 
@@ -25,6 +28,7 @@ const pp = document.querySelector("[data-produkt]");
 if (pp) {
   const p = PRODUKTY.find((x) => x.id == pp.dataset.produkt);
   const zdj = p.zdjecia && p.zdjecia.length ? p.zdjecia : [p.obrazek];
+  sledzZ("ViewContent", { wartosc: p.cena, waluta: SKLEP.waluta, produkty: [danePr(p)] });
   pp.addEventListener("click", (e) => {
     const b = e.target.closest("[data-foto]");
     if (!b) return;
@@ -104,6 +108,8 @@ document.body.addEventListener("click", (e) => {
   zapisz();
   odswiez();
   toast("Added to cart ✓");
+  const p = PRODUKTY.find((x) => x.id == id);
+  if (p) sledzZ("AddToCart", { wartosc: p.cena, waluta: SKLEP.waluta, produkty: [danePr(p)] });
 });
 
 function pozycje() {
@@ -124,7 +130,8 @@ function podsumowanieHTML() {
   return `
     <div><span>Products</span><span>${zl(s.produkty)}</span></div>
     <div><span>Shipping</span><span>${s.dostawa ? zl(s.dostawa) : "free"}</span></div>
-    ${s.dostawa ? `<div><small>Add ${zl(brakuje)} more for free shipping</small></div>` : ""}
+    ${s.dostawa ? `<div class="free"><small>Add ${zl(brakuje)} more for <b>free shipping</b></small>
+      <span class="bar"><i style="width:${Math.min(100, (s.produkty / SKLEP.darmowaDostawaOd) * 100)}%"></i></span></div>` : ""}
     <div class="total"><span>Total</span><span>${zl(s.razem)}</span></div>`;
 }
 
@@ -146,8 +153,27 @@ function odswiez() {
         .join("")
     : `<li class="empty">Your cart is empty</li>`;
   $("summary").innerHTML = lista.length ? podsumowanieHTML() : "";
+  $("upsell").innerHTML = lista.length ? podpowiedzi() : "";
   $("summary2").innerHTML = podsumowanieHTML();
   $("toCheckout").disabled = $("payOnline").disabled = !lista.length;
+}
+
+// „Dodaj do koszyka” w koszyku: najpierw zestaw z produktem z koszyka, potem tanie dodatki
+// dobrane tak, żeby klient zbliżył się do darmowej dostawy
+function podpowiedzi() {
+  const w = pozycje().map((x) => x.p);
+  const zestawy = PRODUKTY.filter((z) => z.zestaw && !koszyk[z.id] && z.zestaw.some((id) => koszyk[id]));
+  const brakuje = SKLEP.darmowaDostawaOd - sumy().produkty;
+  const dodatki = PRODUKTY.filter((p) => !p.zestaw && p.cena <= 20 && !koszyk[p.id] && !w.some((x) => (x.zestaw || []).includes(p.id)))
+    .sort((a, b) => (brakuje > 0 ? Math.abs(a.cena - brakuje) - Math.abs(b.cena - brakuje) : a.cena - b.cena));
+  const propozycje = [...zestawy, ...dodatki].slice(0, 2);
+  if (!propozycje.length) return "";
+  return `<h3>Cats also love</h3>` + propozycje.map((p) => `
+    <div class="up">
+      <div class="mini">${pic(p)}</div>
+      <div class="info">${p.nazwa}<br><small>${zl(p.cena)}${p.zestaw ? ` · save ${zl(WIDOKI.oszczednosc(p))}` : ""}</small></div>
+      <button class="add" data-id="${p.id}">+ Add</button>
+    </div>`).join("");
 }
 
 $("cartList").addEventListener("click", (e) => {
@@ -226,6 +252,10 @@ $("payOnline").onclick = async () => {
   btn.disabled = true;
   btn.textContent = "Redirecting to payment…";
   $("payError").hidden = true;
+  const s = sumy();
+  const dane = { wartosc: s.razem, waluta: SKLEP.waluta, produkty: pozycje().map(({ p, ile }) => danePr(p, ile)) };
+  sledzZ("InitiateCheckout", dane);
+  localStorage.setItem("ostatnieZamowienie", JSON.stringify(dane));
   try {
     const r = await fetch("/.netlify/functions/checkout", {
       method: "POST",
@@ -245,7 +275,11 @@ $("payOnline").onclick = async () => {
 };
 
 // Powrót po udanej płatności
-if (new URLSearchParams(location.search).get("platnosc") === "ok") {
+const powrot = new URLSearchParams(location.search);
+if (powrot.get("platnosc") === "ok") {
+  const dane = JSON.parse(localStorage.getItem("ostatnieZamowienie") || "null");
+  if (dane) sledzZ("Purchase", { ...dane, idZamowienia: powrot.get("sid") || undefined });
+  localStorage.removeItem("ostatnieZamowienie");
   koszyk = {};
   zapisz();
   history.replaceState(null, "", location.pathname);
