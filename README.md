@@ -105,3 +105,14 @@ Opinię może wystawić **tylko klient, który kupił** produkt. Nie da się dod
 
 Nic nie trzeba ustawiać: opinie zapisują się w **Netlify Blobs** (darmowa baza w Netlify, bez nowego konta), a wysyłka używa tych samych ustawień co inne maile (Resend + Stripe).
 Prośby wysyła codziennie o 8:00 (UTC) funkcja `opinie-prosby` (Netlify → Logs → Functions pokaże, ile wysłano).
+
+## Języki sklepu (przełącznik 🌐 w nagłówku)
+Klient wybiera język w prawym górnym rogu: English, Polski, Deutsch, Français, Español, Italiano, Nederlands.
+Przy pierwszej wizycie sklep sam włącza język przeglądarki klienta (jeśli go mamy), potem pamięta wybór.
+- Teksty pisz dalej po angielsku (w `produkty.js` i plikach `.html`). Tłumaczenia są w `jezyki/<kod>.json`
+  w formacie `"angielski tekst": "tłumaczenie"`. Liczby i ceny są zamieniane na `{0}`, `{1}`…
+- Tekst bez tłumaczenia po prostu zostaje po angielsku, nic się nie psuje.
+- Nowy produkt lub zmieniony opis: uruchom `node jezyki/zbierz.js` (potrzebny Playwright). Pokaże, czego brakuje
+  w każdym języku, i odświeży `jezyki/teksty.json`. Brakujące teksty dopisz do plików `jezyki/*.json` (albo poproś Claude).
+- Nowy język: dodaj go do listy `JEZYKI` na górze `jezyki.js` i utwórz plik `jezyki/<kod>.json`.
+- Nazwa sklepu, opinie klientów i adres e-mail nie są tłumaczone. Google dalej widzi sklep po angielsku.
