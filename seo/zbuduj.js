@@ -8,13 +8,34 @@
 //   - toys/<nazwa>/        → osobna strona dla każdego produktu (Google ją widzi i może pokazać)
 //   - sitemap.xml          → spis wszystkich stron dla Google
 //   - robots.txt           → co Google może czytać, a czego nie
+//   - google-feed.xml      → lista produktów dla Google Merchant Center (Zakupy Google)
 // ============================================================
 const fs = require("fs");
 const path = require("path");
 
 const KORZEN = path.join(__dirname, "..");
-const { PRODUKTY, SKLEP } = require("../produkty.js");
+const { PRODUKTY: PRODUKTY_SKLEPU, SKLEP } = require("../produkty.js");
 const W = require("../widoki.js");
+const { FRAZY, KATEGORIE } = require("./frazy.js");
+
+// Produkty z frazami z Google (seo/frazy.js) i linkami do podobnych produktów
+const zFrazami = PRODUKTY_SKLEPU.map((p) => {
+  const f = FRAZY[p.id];
+  return f ? { ...p, seo: { ...f, kategoria: KATEGORIE[f.kategoria] } } : p;
+});
+const PRODUKTY = zFrazami.map((p) => {
+  if (!p.seo) return p;
+  const podobne = [
+    ...zFrazami.filter((x) => x.id !== p.id && x.seo && x.seo.kategoria === p.seo.kategoria),
+    ...zFrazami.filter((x) => x.id !== p.id && !(x.seo && x.seo.kategoria === p.seo.kategoria)),
+  ].slice(0, 4);
+  // Nagłówek „More cat laser toys”, gdy wszystkie 4 są z tej samej grupy
+  const zGrupy = podobne.every((x) => x.seo && x.seo.kategoria === p.seo.kategoria);
+  const naglowek = zGrupy ? `More ${p.seo.kategoria.charAt(0).toLowerCase() + p.seo.kategoria.slice(1)}` : "";
+  return { ...p, seo: { ...p.seo, podobne, naglowek } };
+});
+const duza = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const pierwszeZdanie = (s) => (tekst(s).match(/^.*?[.!?](\s|$)/) || [tekst(s)])[0].trim();
 
 const DOMENA = (SKLEP.domena || "https://thepurrfamily.com").replace(/\/$/, "");
 const WALUTA = (SKLEP.waluta || "eur").toUpperCase();
@@ -96,7 +117,7 @@ function produktLd(p) {
     url,
     image: zdjeciaProduktu(p).slice(0, 6).map(pelny),
     description: tekst([p.opis, ...(p.opisDlugi || [])].join(" ")),
-    category: "Pet Supplies > Cat Supplies",
+    category: "Pet Supplies > Cat Supplies" + (p.seo && p.seo.kategoria ? " > " + p.seo.kategoria : ""),
     offers: {
       "@type": "Offer",
       url,
@@ -177,20 +198,40 @@ index = wstaw(index, "TRESC", trescGlowna);
 fs.writeFileSync(plikIndex, index);
 
 // --- Strony produktów ---
+// Tytuł w Google: najpierw fraza, której ludzie szukają, potem nazwa produktu
+function tytulProduktu(p) {
+  const f = p.seo && p.seo.fraza;
+  if (!f || p.nazwa.toLowerCase().includes(f.toLowerCase())) return `${p.nazwa} | ${SKLEP.nazwa}`;
+  return `${f} – ${p.nazwa} | ${SKLEP.nazwa}`;
+}
+// Opis pod linkiem w Google: fraza, pierwsze zdanie opisu, dodatkowa fraza, cena
+function opisProduktu(p) {
+  const cena = W.cena(p.cena, SKLEP.waluta);
+  if (!p.seo) return skroc(`${tekst(p.opis)} ${cena}, shipping across Europe.`);
+  const reszta = ` ${duza(p.seo.frazy[0] || "")}, ${cena}, shipping across Europe.`;
+  return `${p.seo.fraza}: ${skroc(pierwszeZdanie(p.opis), 155 - p.seo.fraza.length - reszta.length)}${reszta}`;
+}
+// W tabeli „Details” wiersz „Also known as” z innymi nazwami, których ludzie szukają
+function zInnymiNazwami(p) {
+  if (!p.seo) return p;
+  const nazwy = [p.seo.fraza, ...(p.seo.frazy || [])].filter((n) => !p.nazwa.toLowerCase().includes(n.toLowerCase()));
+  return nazwy.length ? { ...p, szczegoly: [...(p.szczegoly || []), ["Also known as", nazwy.map(W.male).join(", ")]] } : p;
+}
+
 const folderProduktow = path.join(KORZEN, "toys");
 fs.rmSync(folderProduktow, { recursive: true, force: true });
 for (const p of PRODUKTY) {
   const html = wstaw(
     wstaw(szablon, "HEAD", glowa({
-      tytul: `${p.nazwa} | ${SKLEP.nazwa}`,
-      opis: skroc(`${tekst(p.opis)} ${W.cena(p.cena, SKLEP.waluta)}, shipping across Europe.`),
+      tytul: tytulProduktu(p),
+      opis: opisProduktu(p),
       url: DOMENA + W.adres(p),
       obraz: zdjeciaProduktu(p).map(pelny)[0],
       typ: "product",
       dane: [produktLd(p), okruszki(p)],
     })),
     "TRESC",
-    `  <main class="wrap" id="productView">${W.strona(p, SKLEP)}\n  </main>`
+    `  <main class="wrap" id="productView">${W.strona(zInnymiNazwami(p), SKLEP)}\n  </main>`
   );
   const folder = path.join(folderProduktow, W.slug(p));
   fs.mkdirSync(folder, { recursive: true });
@@ -230,4 +271,68 @@ Sitemap: ${DOMENA}/sitemap.xml
 `
 );
 
-console.log(`SEO gotowe: strona główna, ${PRODUKTY.length} stron produktów, sitemap.xml, robots.txt (${DOMENA})`);
+// --- Google Merchant Center: plik produktów (feed) ---
+//  Adres dla Merchant Center: https://thepurrfamily.com/google-feed.xml
+//  Google czyta go sam (np. raz dziennie), więc nowe produkty i ceny z produkty.js trafiają tam automatycznie.
+const xml = (s) => W.esc(s).replace(/&#39;/g, "&apos;");
+const kwota = (n) => `${n.toFixed(2)} ${WALUTA}`;
+
+// Kategorie Google (lista: https://www.google.com/basepages/producttype/taxonomy.en-US.txt)
+const KOT = "Animals & Pet Supplies > Pet Supplies > Cat Supplies";
+const kategoriaGoogle = (p) => {
+  const n = p.nazwa.toLowerCase();
+  if (/fountain/.test(n)) return "Animals & Pet Supplies > Pet Supplies > Pet Bowls, Feeders & Waterers";
+  if (/hair remover|groomer/.test(n)) return "Animals & Pet Supplies > Pet Supplies > Pet Grooming Supplies";
+  if (/cat tree|scratcher house|hammock/.test(n)) return KOT + " > Cat Furniture";
+  if (/bed|sleeping bag/.test(n)) return KOT + " > Cat Beds";
+  return KOT + " > Cat Toys";
+};
+const typProduktu = (p) => (p.zestaw ? "Cat toy bundles" : kategoriaGoogle(p).split(" > ").pop());
+
+// Do Google tylko prawdziwe zdjęcia produktu (bez zdjęć poglądowych z Unsplash)
+const zdjeciaDoFeedu = (p) => {
+  const wszystkie = zdjeciaProduktu(p).map(pelny);
+  const produktowe = wszystkie.filter((u) => !/unsplash\.com/.test(u));
+  return produktowe.length ? produktowe : wszystkie;
+};
+
+function pozycjaFeedu(p) {
+  const zdj = zdjeciaDoFeedu(p);
+  const opis = tekst([p.opis, ...(p.opisDlugi || []), ...(p.zalety || [])].join(" ")).slice(0, 5000);
+  const wysylkaCena = p.cena >= SKLEP.darmowaDostawaOd ? 0 : SKLEP.kosztDostawy;
+  const linie = [
+    `<g:id>PF-${p.id}</g:id>`,
+    `<g:title>${xml(p.nazwa.slice(0, 150))}</g:title>`,
+    `<g:description>${xml(opis)}</g:description>`,
+    `<g:link>${xml(DOMENA + W.adres(p))}</g:link>`,
+    zdj[0] ? `<g:image_link>${xml(zdj[0])}</g:image_link>` : "",
+    ...zdj.slice(1, 11).map((u) => `<g:additional_image_link>${xml(u)}</g:additional_image_link>`),
+    `<g:availability>in_stock</g:availability>`,
+    `<g:price>${kwota(p.cena)}</g:price>`,
+    `<g:condition>new</g:condition>`,
+    `<g:identifier_exists>no</g:identifier_exists>`,
+    `<g:google_product_category>${xml(kategoriaGoogle(p))}</g:google_product_category>`,
+    `<g:product_type>${xml(typProduktu(p))}</g:product_type>`,
+    p.zestaw ? `<g:is_bundle>yes</g:is_bundle>` : "",
+    `<g:min_handling_time>1</g:min_handling_time>`,
+    `<g:max_handling_time>3</g:max_handling_time>`,
+    ...KRAJE.map(
+      (k) => `<g:shipping><g:country>${k}</g:country><g:service>Standard</g:service><g:price>${kwota(wysylkaCena)}</g:price><g:min_transit_time>7</g:min_transit_time><g:max_transit_time>20</g:max_transit_time></g:shipping>`
+    ),
+  ];
+  return `    <item>\n${linie.filter(Boolean).map((l) => "      " + l).join("\n")}\n    </item>`;
+}
+
+const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>${xml(SKLEP.nazwa)}</title>
+    <link>${DOMENA}/</link>
+    <description>${xml(SKLEP.nazwa)}: toys and accessories for indoor cats</description>
+${PRODUKTY.map(pozycjaFeedu).join("\n")}
+  </channel>
+</rss>
+`;
+fs.writeFileSync(path.join(KORZEN, "google-feed.xml"), feed);
+
+console.log(`SEO gotowe: strona główna, ${PRODUKTY.length} stron produktów, sitemap.xml, robots.txt, google-feed.xml (${DOMENA})`);
