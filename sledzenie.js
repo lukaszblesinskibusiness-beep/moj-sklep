@@ -12,7 +12,7 @@
 const SLEDZENIE = {
   meta: "",
   tiktok: "",
-  google: "",
+  google: "G-7S56FX96SC",
 };
 
 (function () {
