@@ -212,3 +212,26 @@ body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg) url("data:im
 .op-opis{margin-left:10px;color:var(--mut);font-size:.9rem;font-style:normal}
 .op-mala{font-size:.85rem}
 .pp-related{margin:40px 0 8px}.pp-related>h2{font-size:1.3rem;margin:0 0 16px}
+
+/* Przewidywana data dostawy na stronie produktu */
+.pp-info .eta{margin:-4px 0 14px;font-size:.95rem;color:var(--ink)}
+/* Pasek „Add to cart” na dole ekranu (tylko telefon) */
+.buybar{display:none}
+@media(max-width:720px){
+  .buybar:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:8;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.12)}
+  .buybar-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .buybar-txt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+  .buybar .add{padding:12px 18px;white-space:nowrap}
+  body.z-paskiem .foot{padding-bottom:90px}
+  body.z-paskiem .toast{bottom:90px}
+  body.z-paskiem .toast:not(.show){transform:translate(-50%,200px)}
+  /* Strona główna: mniejsze powitanie, żeby zabawki było widać szybciej */
+  .hero{padding:22px 0 30px;margin-bottom:20px}
+  .hero h1{font-size:2.1rem;margin-bottom:8px}
+  .hero p{margin-bottom:16px}
+  .hero-cta{padding:12px 24px}
+  .hero-trust{margin-top:14px;font-size:.85rem}
+  .hero-inner{gap:18px}
+  .hero-pic{max-width:150px}
+  .hero-pic img{border-width:5px}
+}

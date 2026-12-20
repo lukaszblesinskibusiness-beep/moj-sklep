@@ -159,8 +159,8 @@ const trescGlowna = `  <div id="shopView">
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-text">
-        <h1>Cat toys for a purr-fect Christmas</h1>
-        <p>Welcome to The Purr Family! Give your cat a gift they will actually play with. Cosy toys for long winter days.</p>
+        <h1>Cat toys for cosy winter days</h1>
+        <p>Welcome to The Purr Family! Toys your indoor cat will actually play with, so the long winter days fly by.</p>
         <a class="hero-cta" href="#products">Shop the toys</a>
         <ul class="hero-trust"><li>🚚 Free delivery from €${SKLEP.darmowaDostawaOd.toFixed(0)}</li><li>💳 Secure payment</li><li>🐾 Made for indoor cats</li></ul>
       </div>
