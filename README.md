@@ -83,3 +83,25 @@ Treść maili zmienisz w pliku `maile.js`. Odpowiedzi klientom odpisujesz ze swo
 ## Gotowe odpowiedzi na pytania klientów
 W panelu zamówień zakładka **Gotowe odpowiedzi**: kliknij pytanie, uzupełnij pola w [ ] i skopiuj odpowiedź do maila.
 Teksty są w pliku `odpowiedzi.js`, możesz dopisywać własne. Klienci mają też stronę `/faq.html` z odpowiedziami na najczęstsze pytania (link w stopce).
+
+## Google (SEO)
+Każdy produkt ma teraz własną stronę, np. `/toys/snuffle-mat/`, którą Google może znaleźć i pokazać w wynikach (z ceną i zdjęciem).
+Te strony, `sitemap.xml` i `robots.txt` tworzy plik `seo/zbuduj.js` z listy w `produkty.js`. Netlify uruchamia go sam przy każdym wdrożeniu,
+więc po dodaniu lub zmianie produktu nic więcej nie trzeba robić. (Ręcznie: `node seo/zbuduj.js`.)
+- Adres sklepu dla Google ustawiasz w `produkty.js` → `SKLEP.domena`.
+- Tytuł i opis strony głównej oraz tekst „Toys and accessories for indoor cats” zmienisz w `seo/zbuduj.js`.
+- Plików w folderze `toys/` nie edytuj ręcznie, bo przy następnym wdrożeniu zostaną nadpisane.
+
+Raz, ręcznie: dodaj sklep do **Google Search Console** (search.google.com/search-console), potwierdź domenę i wyślij mapę strony `https://thepurrfamily.com/sitemap.xml`.
+
+## Opinie klientów
+Opinię może wystawić **tylko klient, który kupił** produkt. Nie da się dodać opinii bez zakupu ani wpisać fałszywej.
+- **Prośba o opinię** idzie mailem sama, **18 dni po wysłaniu numeru śledzenia** (zmienisz w `produkty.js` → `SKLEP.opinieDniPoWysylce`). Każdy klient dostaje najwyżej jedną prośbę na zamówienie.
+  W panelu, zakładka **Zamówione**, możesz też kliknąć **Wyślij prośbę teraz** (np. gdy klient napisał, że paczka doszła).
+- Klient klika w mailu **Write a review**, wybiera gwiazdki (1–5) i może dopisać tekst. Opinia od razu pojawia się na stronie produktu z oznaczeniem „Verified buyer”, a Ty dostajesz maila.
+- Gwiazdki widać na kafelkach na stronie głównej i przy nazwie produktu. Google dostaje średnią ocenę (dane strukturalne), więc może pokazać gwiazdki w wynikach wyszukiwania.
+- Panel → zakładka **Opinie**: wszystkie opinie, przycisk **Ukryj** tylko na spam, wulgaryzmy albo dane osobowe. Uczciwych słabych opinii nie ukrywaj: w UE to zabronione.
+- W mailu z potwierdzeniem zamówienia klient ma link, żeby zrezygnować z prośby o opinię.
+
+Nic nie trzeba ustawiać: opinie zapisują się w **Netlify Blobs** (darmowa baza w Netlify, bez nowego konta), a wysyłka używa tych samych ustawień co inne maile (Resend + Stripe).
+Prośby wysyła codziennie o 8:00 (UTC) funkcja `opinie-prosby` (Netlify → Logs → Functions pokaże, ile wysłano).

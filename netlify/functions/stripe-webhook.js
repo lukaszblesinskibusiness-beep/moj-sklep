@@ -6,6 +6,7 @@
 const crypto = require("crypto");
 const { SKLEP } = require("../../produkty.js");
 const M = require("../../maile.js");
+const O = require("../../opinie.js");
 
 exports.handler = async (event) => {
   if (event.httpMethod === "GET") return tekst(200, stan());
@@ -36,7 +37,9 @@ exports.handler = async (event) => {
 async function oplacone(s) {
   const email = s.customer_details?.email;
   if (email) {
-    const m = M.mailPotwierdzenie(s);
+    let rezygnacja = "";
+    try { if (typeof s.payment_intent === "string") rezygnacja = O.linkRezygnacji(s.payment_intent); } catch {}
+    const m = M.mailPotwierdzenie(s, { rezygnacja });
     await M.wyslij({ do: email, ...m, klucz: `potwierdzenie-${s.id}` });
   }
   // Powiadomienie dla właściciela. Błąd tutaj nie blokuje maila do klienta.

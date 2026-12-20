@@ -4,7 +4,7 @@
 //  Ustawienia w Netlify → Environment variables:
 //    RESEND_API_KEY  klucz z resend.com (API Keys)
 //    MAIL_OD         nadawca z Twojej domeny, np. The Purr Family <hello@thepurrfamily.com>
-//  Treść maili zmieniasz poniżej, w funkcjach mailPotwierdzenie, mailSledzenie, mailKoszyk.
+//  Treść maili zmieniasz poniżej, w funkcjach mailPotwierdzenie, mailSledzenie, mailKoszyk, mailProsbaOpinia.
 // ============================================================
 const { PRODUKTY, SKLEP } = require("./produkty.js");
 
@@ -45,7 +45,7 @@ const tabela = (pozycje) => `<table style="width:100%;border-collapse:collapse;m
    <td style="padding:6px 0;border-bottom:1px solid #eee;text-align:right">${x.cena ? kasa(x.cena * x.ile) : ""}</td></tr>`).join("")}</table>`;
 
 // 1) Potwierdzenie zamówienia (wysyłane automatycznie po opłaceniu)
-function mailPotwierdzenie(s) {
+function mailPotwierdzenie(s, { rezygnacja } = {}) {
   const nr = numerZamowienia(s);
   const adres = s.collected_information?.shipping_details || s.shipping_details || {};
   const a = adres.address || {};
@@ -62,7 +62,9 @@ function mailPotwierdzenie(s) {
       1. We pack and ship your order within 1–3 business days.<br>
       2. We email you the tracking number as soon as the parcel is on its way.<br>
       3. Delivery usually takes 7–20 business days. If you ordered several toys, they may arrive in separate parcels.</p>
-      <p>Your cat is going to love it! 😺</p>`),
+      <p>Your cat is going to love it! 😺</p>
+      ${rezygnacja ? `<p style="font-size:12px;color:#777">About 2–3 weeks after shipping we will send you one email asking how your cat likes the toy.
+      Don't want it? <a href="${esc(rezygnacja)}" style="color:#777">Click here</a> and we won't send it.</p>` : ""}`),
   };
 }
 
@@ -104,6 +106,35 @@ function mailNoweZamowienie(s) {
   };
 }
 
+// 5) Prośba o opinię (sama, kilka dni po dostawie; albo z panelu przyciskiem)
+function mailProsbaOpinia({ imieKlienta, nr, produkty, link }) {
+  const lista = produkty.map((p) => `<li>${esc(p.nazwa)}</li>`).join("");
+  return {
+    temat: `How does your cat like it? ⭐ ${nr}`,
+    html: szablon(`Hi ${imie(imieKlienta)}, how is your cat enjoying the new toy?`, `
+      <p>Your order <b>${esc(nr)}</b> should have arrived by now. We'd love to know what your cat thinks of it:</p>
+      <ul style="padding-left:18px">${lista}</ul>
+      <p>It takes 1 minute: choose the stars and, if you like, write a few words. Your review helps other cat parents choose the right toy.</p>
+      ${przycisk(link, "⭐ Write a review")}
+      <p style="font-size:13px;color:#666">Has your parcel not arrived yet, or is something wrong? Just reply to this email and we'll help you right away.
+      This is the only review request we send for this order.</p>`),
+  };
+}
+
+// 6) Powiadomienie dla Ciebie: nowa opinia
+function mailNowaOpinia({ produkt, gwiazdki, tekst, podpis, nr, poprawiona }) {
+  return {
+    temat: `${"⭐".repeat(gwiazdki)} ${poprawiona ? "Poprawiona opinia" : "Nowa opinia"}: ${produkt}`,
+    html: szablon(`${poprawiona ? "Klient poprawił opinię" : "Nowa opinia klienta"} (${gwiazdki}/5)`, `
+      <p><b>${esc(produkt)}</b> · zamówienie ${esc(nr)}</p>
+      <p style="font-size:22px;margin:4px 0;color:#e0a100">${"★".repeat(gwiazdki)}<span style="color:#ccc">${"★".repeat(5 - gwiazdki)}</span></p>
+      <p>${tekst ? esc(tekst).replace(/\n/g, "<br>") : "<i>(same gwiazdki, bez tekstu)</i>"}</p>
+      <p style="color:#666">Podpis: ${esc(podpis)}</p>
+      <p>Opinia jest już widoczna na stronie produktu. ${gwiazdki <= 3 ? "Słaba ocena? Napisz do klienta i zapytaj, co możesz poprawić." : ""}</p>
+      ${przycisk(`${strona()}/zamowienia.html`, "Otwórz panel (zakładka Opinie)")}`),
+  };
+}
+
 // Krótki numer zamówienia dla klienta, np. PF-3K9QZ2 (z końcówki płatności Stripe)
 function numerZamowienia(s) {
   const id = (typeof s.payment_intent === "object" ? s.payment_intent?.id : s.payment_intent) || s.id || "";
@@ -129,4 +160,4 @@ async function wyslij({ do: odbiorca, temat, html, klucz }) {
   return d;
 }
 
-module.exports = { wyslij, mailPotwierdzenie, mailSledzenie, mailKoszyk, mailNoweZamowienie, numerZamowienia, pozycjeZMetadanych };
+module.exports = { wyslij, mailPotwierdzenie, mailSledzenie, mailKoszyk, mailNoweZamowienie, mailProsbaOpinia, mailNowaOpinia, numerZamowienia, pozycjeZMetadanych };

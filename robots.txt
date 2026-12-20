@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /zamowienia.html
+Disallow: /.netlify/
+Disallow: /*?platnosc=
+
+Sitemap: https://thepurrfamily.com/sitemap.xml

@@ -33,6 +33,10 @@
     .odp{background:#fff;border-radius:var(--r);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:14px 16px;margin-bottom:12px}
     .odp summary{cursor:pointer;font-weight:700}
     .odp pre{white-space:pre-wrap;font:inherit;background:var(--c2);border-radius:10px;padding:12px;margin:10px 0}
+    .op-k{background:#fff;border-radius:var(--r);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:14px 16px;margin-bottom:12px}
+    .op-k.ukryta{opacity:.55}
+    .op-k p{margin:6px 0;white-space:pre-wrap}
+    .gwz{color:#f0a500;font-size:1.1rem;letter-spacing:1px}
     .err{background:#fdecea;color:#a12622;padding:10px 12px;border-radius:10px}
   </style>
 </head>
@@ -52,6 +56,7 @@
         <button data-t="gotowe">Zamówione <span id="ileSled" title="bez numeru śledzenia"></span></button>
         <button data-t="ceny">Ceny i zysk</button>
         <button data-t="odpowiedzi">Gotowe odpowiedzi</button>
+        <button data-t="opinie">⭐ Opinie</button>
         <button id="odswiez" title="Odśwież">🔄</button>
       </div>
       <div id="lista"></div>
@@ -59,6 +64,7 @@
   </div>
 
 <script src="odpowiedzi.js"></script>
+<script src="produkty.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -80,6 +86,7 @@ function caly(z) {
   ].filter(Boolean).join("\n"));
 }
 let dane = null, zakladka = "nowe";
+const DNI_OPINII = (typeof SKLEP !== "undefined" && SKLEP.opinieDniPoWysylce) || 18;
 // Numer zamówienia, który klient widzi w mailach (np. PF-3K9QZ2)
 const nrKlienta = (z) => "PF-" + String(z.platnosc || "").slice(-6).toUpperCase();
 
@@ -125,6 +132,8 @@ function karta(z) {
   <div class="zam">
     <h3><span>${new Date(z.data).toLocaleString("pl-PL")} · <span class="mut">${esc(nrKlienta(z))}</span></span><span>${kasa(z.kwota, z.waluta)}</span></h3>
     ${z.zwrot ? `<p class="uwaga">Pieniądze zostały zwrócone klientowi. Nie wysyłaj.</p>` : ""}
+    <p class="mut">Płatność: <a href="https://dashboard.stripe.com/payments/${esc(z.platnosc)}" target="_blank" rel="noopener">${esc(z.platnosc)}</a>
+      ${z.zwrot ? "" : ` · <button class="kopiuj" data-zwrot="${esc(z.platnosc)}" data-kwota="${esc(kasa(z.kwota, z.waluta))}">Zwróć pieniądze</button>`}</p>
     ${pozycje}
     <div class="adres">
       <button class="btn sec" style="width:100%;margin-bottom:8px" data-kopiuj="${esc(caly(z))}" data-etykieta="📋 Kopiuj cały adres klienta">📋 Kopiuj cały adres klienta</button>
@@ -149,10 +158,49 @@ function karta(z) {
 function sledzenie(z) {
   if (z.zwrot) return "";
   if (z.nrSledzenia) return `<div class="sled"><p class="ok">✓ Numer śledzenia ${esc(z.nrSledzenia)} wysłany klientowi ${esc(z.sledzenieWyslano)}</p>
-    <a href="https://t.17track.net/en#nums=${encodeURIComponent(z.nrSledzenia)}" target="_blank" rel="noopener">Sprawdź paczkę ↗</a></div>`;
+    <a href="https://t.17track.net/en#nums=${encodeURIComponent(z.nrSledzenia)}" target="_blank" rel="noopener">Sprawdź paczkę ↗</a>${prosbaOpinia(z)}</div>`;
   return `<div class="sled"><p class="mut">Gdy AliExpress pokaże numer śledzenia (zwykle po 2–5 dniach), wpisz go tutaj. Klient dostanie maila z linkiem.</p>
     <div class="row2"><input placeholder="Numer śledzenia, np. LP00123456789CN" id="sl-${esc(z.platnosc)}" />
     <button class="btn" data-sledzenie="${esc(z.platnosc)}">Wyślij numer klientowi</button></div></div>`;
+}
+
+// Prośba o opinię: idzie sama kilka dni po dostawie, można też wysłać od razu
+function prosbaOpinia(z) {
+  if (z.opiniaProsba === "nie") return `<p class="mut">⭐ Klient nie chce maila z prośbą o opinię.</p>`;
+  if (z.opiniaProsba) return `<p class="ok">⭐ Prośba o opinię wysłana ${esc(z.opiniaProsba)}</p>`;
+  const kiedy = new Date(Date.parse(z.sledzenieWyslano) + DNI_OPINII * 86400000).toLocaleDateString("pl-PL");
+  return `<p class="mut">⭐ Prośba o opinię pójdzie sama ok. ${esc(kiedy)}. Klient już dostał paczkę?
+    <button class="kopiuj" data-prosba="${esc(z.platnosc)}">Wyślij prośbę teraz</button></p>`;
+}
+
+// Zakładka Opinie: wszystkie opinie klientów, możesz ukryć spam lub obraźliwe
+async function opinie() {
+  $("lista").innerHTML = "<p class='mut'>Wczytuję opinie…</p>";
+  try {
+    const d = await apiOpinie("GET");
+    const g = (n) => `<span class="gwz">${"★".repeat(n)}<span style="color:#ddd">${"★".repeat(5 - n)}</span></span>`;
+    $("lista").innerHTML = `<p class="mut">Opinie pojawiają się na stronach produktów od razu. Ukryj tylko spam, wulgaryzmy albo dane osobowe.
+      <b>Uczciwych słabych opinii nie ukrywaj</b>: w UE to zabronione (to wprowadzanie klientów w błąd). Zamiast tego napisz do klienta i pomóż.</p>` +
+      (d.opinie.length ? d.opinie.map((o) => `
+      <div class="op-k${o.ukryta ? " ukryta" : ""}">
+        <h3 style="margin:0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${g(o.gwiazdki)} ${esc(o.nazwa)}</span>
+          <span class="mut">${esc(o.data)}${o.zmieniona ? ` (popr. ${esc(o.zmieniona)})` : ""}</span></h3>
+        <p>${o.tekst ? esc(o.tekst) : "<i class='mut'>(same gwiazdki)</i>"}</p>
+        <p class="mut">${esc(o.podpis)}${o.kraj ? " · " + esc(KRAJE.of(o.kraj)) : ""} · zamówienie ${esc(o.nr)}
+          ${o.ukryta ? `· <b class="uwaga">ukryta</b>` : ""}</p>
+        <button class="btn sec" data-ukryj="${esc(o.id)}" data-produkt="${o.produkt}" data-stan="${o.ukryta ? "" : "1"}">${o.ukryta ? "Pokaż na stronie" : "Ukryj"}</button>
+      </div>`).join("") : `<p class="mut">Nie ma jeszcze opinii. Klienci dostaną prośbę mailem ${d.dni} dni po wysłaniu numeru śledzenia.</p>`);
+  } catch (e) { $("lista").innerHTML = ""; $("err").textContent = e.message; $("err").hidden = false; }
+}
+async function apiOpinie(metoda, body) {
+  const r = await fetch("/.netlify/functions/opinie-panel", {
+    method: metoda,
+    headers: { "x-haslo": sessionStorage.getItem("haslo") || "", "Content-Type": "application/json" },
+    body: body && JSON.stringify(body),
+  });
+  const d = await r.json().catch(() => ({ error: "Serwer nie odpowiada (kod " + r.status + ")" }));
+  if (!r.ok) throw new Error(d.error || "Błąd");
+  return d;
 }
 
 function odpowiedzi() {
@@ -174,6 +222,7 @@ function pokaz() {
   document.querySelectorAll(".tabs [data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === zakladka));
   if (zakladka === "ceny") return ceny();
   if (zakladka === "odpowiedzi") return odpowiedzi();
+  if (zakladka === "opinie") return opinie();
   const lista = zakladka === "nowe" ? nowe : dane.zamowienia.filter((z) => z.nrAli || z.zwrot)
     .sort((a, b) => !!a.nrSledzenia - !!b.nrSledzenia); // najpierw te bez numeru śledzenia
   $("lista").innerHTML = lista.length ? lista.map(karta).join("")
@@ -223,6 +272,25 @@ $("lista").addEventListener("click", async (e) => {
       if (!r.ok) throw new Error(d.error || "Błąd");
       await wczytaj();
     } catch (err) { $("err").textContent = err.message; $("err").hidden = false; t.disabled = false; t.textContent = "Wyślij numer klientowi"; }
+    return;
+  }
+  if (t.dataset.prosba) {
+    t.disabled = true; t.textContent = "Wysyłam…";
+    try { await apiOpinie("POST", { prosba: t.dataset.prosba }); await wczytaj(); }
+    catch (err) { $("err").textContent = err.message; $("err").hidden = false; t.disabled = false; t.textContent = "Wyślij prośbę teraz"; }
+    return;
+  }
+  if (t.dataset.ukryj) {
+    t.disabled = true;
+    try { await apiOpinie("POST", { produkt: t.dataset.produkt, id: t.dataset.ukryj, ukryta: t.dataset.stan === "1" }); await opinie(); }
+    catch (err) { $("err").textContent = err.message; $("err").hidden = false; t.disabled = false; }
+    return;
+  }
+  if (t.dataset.zwrot) {
+    if (!confirm(`Zwrócić klientowi całą kwotę ${t.dataset.kwota}? Tego nie da się cofnąć.`)) return;
+    t.disabled = true; t.textContent = "Zwracam…";
+    try { await api("POST", { platnosc: t.dataset.zwrot, zwrot: true }); await wczytaj(); }
+    catch (err) { $("err").textContent = err.message; $("err").hidden = false; t.disabled = false; t.textContent = "Zwróć pieniądze"; }
     return;
   }
   const id = t.dataset.oznacz || t.dataset.cofnij;
