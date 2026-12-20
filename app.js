@@ -38,6 +38,30 @@ if (pp) {
   });
 }
 
+// Strona produktu: przewidywana data dostawy (7–20 dni roboczych od dziś)
+const eta = document.querySelector("[data-eta]");
+if (eta) {
+  const poDniach = (ile) => {
+    const d = new Date();
+    while (ile > 0) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() % 6) ile--; // pomija sobotę (6) i niedzielę (0)
+    }
+    return d.toLocaleDateString(document.documentElement.lang || "en-GB", { day: "numeric", month: "short" });
+  };
+  eta.textContent = `${poDniach(7)} – ${poDniach(20)}`;
+}
+
+// Strona produktu na telefonie: pasek „Add to cart” na dole, gdy główny przycisk zniknie z ekranu
+const buybar = $("buybar");
+const glownyPrzycisk = document.querySelector(".pp-info .add.primary");
+if (buybar && glownyPrzycisk && "IntersectionObserver" in window) {
+  new IntersectionObserver(([w]) => {
+    buybar.hidden = w.isIntersecting;
+    document.body.classList.toggle("z-paskiem", !w.isIntersecting);
+  }).observe(glownyPrzycisk);
+}
+
 // ---- Opinie klientów (prawdziwe, od kupujących; zapisane w Netlify) ----
 const gwMini = (el, { srednia, liczba }) => {
   el.innerHTML = `${WIDOKI.gwiazdki(srednia)} <b>${srednia.toFixed(1)}</b> <span>(${liczba} review${liczba === 1 ? "" : "s"})</span>`;
