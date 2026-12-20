@@ -70,11 +70,15 @@ const zwroty = {
   merchantReturnLink: DOMENA + "/zwroty.html",
 };
 
+// Inne sposoby, w jakie ludzie wpisują nazwę sklepu w Google (także z literówkami)
+const INNE_NAZWY = ["Purr Family", "ThePurrFamily", "The Purr Family Shop", "Pur Family", "The Pur Family"];
+
 const sklepLd = {
   "@context": "https://schema.org",
   "@type": "OnlineStore",
   "@id": DOMENA + "/#sklep",
   name: SKLEP.nazwa,
+  alternateName: INNE_NAZWY,
   url: DOMENA + "/",
   logo: DOMENA + "/img/favicon.svg",
   image: DOMENA + "/img/moj-kot.jpg",
@@ -126,16 +130,16 @@ const wstaw = (html, nazwa, tresc) => {
 };
 
 // --- Strona główna ---
-const tytulGlowny = `Interactive Cat Toys & Accessories for Indoor Cats | ${SKLEP.nazwa}`;
+const tytulGlowny = `${SKLEP.nazwa} | Interactive Cat Toys & Accessories for Indoor Cats`;
 const opisGlowny = skroc(
-  `Interactive cat toys, cat laser toys, catnip toys and cat water fountains. Shipping across Europe, free from €${SKLEP.darmowaDostawaOd.toFixed(0)}. Secure payment.`
+  `${SKLEP.nazwa}: the online shop for interactive cat toys, cat laser toys, catnip toys and cat water fountains. Shipping across Europe, free from €${SKLEP.darmowaDostawaOd.toFixed(0)}.`
 );
 const trescGlowna = `  <div id="shopView">
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-text">
         <h1>Cat toys for a purr-fect Christmas</h1>
-        <p>Give your cat a gift they will actually play with. Cosy toys for long winter days.</p>
+        <p>Welcome to The Purr Family! Give your cat a gift they will actually play with. Cosy toys for long winter days.</p>
         <a class="hero-cta" href="#products">Shop the toys</a>
         <ul class="hero-trust"><li>🚚 Free delivery from €${SKLEP.darmowaDostawaOd.toFixed(0)}</li><li>💳 Secure payment</li><li>🐾 Made for indoor cats</li></ul>
       </div>
@@ -147,8 +151,8 @@ const trescGlowna = `  <div id="shopView">
     <div class="grid" id="products">${PRODUKTY.map((p, i) => W.karta(p, SKLEP.waluta, i)).join("")}
     </div>
     <section class="seo-o-nas">
-      <h2>Toys and accessories for indoor cats</h2>
-      <p>The Purr Family is a small online shop for cat lovers. We pick toys that keep indoor cats active and happy:
+      <h2>About The Purr Family: toys and accessories for indoor cats</h2>
+      <p>The Purr Family (thepurrfamily.com) is a small online shop for cat lovers. We pick toys that keep indoor cats active and happy:
       interactive cat toys like self-rolling smart balls and moving mice, feather wands, catnip kicker toys, snuffle mats,
       cat laser toys, quiet cat water fountains, window hammocks and cat trees. Looking for a Christmas gift for your cat
       or a toy for a bored indoor cat? You will find it here. Every toy has its own page with photos, a video and tips on how to play.</p>
@@ -160,7 +164,7 @@ const trescGlowna = `  <div id="shopView">
 
 const daneGlowna = [
   sklepLd,
-  { "@context": "https://schema.org", "@type": "WebSite", name: SKLEP.nazwa, url: DOMENA + "/" },
+  { "@context": "https://schema.org", "@type": "WebSite", name: SKLEP.nazwa, alternateName: INNE_NAZWY, url: DOMENA + "/", publisher: { "@id": DOMENA + "/#sklep" } },
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
