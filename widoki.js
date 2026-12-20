@@ -27,12 +27,26 @@ const WIDOKI = (() => {
   // Ścieżki do plików sklepu zawsze od głównego folderu (działa też na stronach produktów)
   const sciezka = (s) => (/^(https?:)?\/\/|^\//.test(s) ? s : "/" + s);
 
-  // Opis zdjęcia dla Google i czytników ekranu
-  const alt = (p, i = 0) => (i ? `${p.nazwa}, photo ${i + 1}` : p.nazwa);
+  // Małe litery, ale jednostki zostają: „3 L”, nie „3 l”
+  const male = (s) => s.toLowerCase().replace(/(\d) l\b/g, "$1 L");
 
-  const pic = (p, obrazek = p.obrazek, i = 0, opcje = "") =>
+  // Opis zdjęcia dla Google i czytników ekranu (z frazą z seo/frazy.js, gdy jest)
+  const alt = (p, i = 0) => {
+    const f = p.seo && p.seo.fraza && !p.nazwa.toLowerCase().includes(p.seo.fraza.toLowerCase()) ? ` – ${male(p.seo.fraza)}` : "";
+    return (i ? `${p.nazwa}, photo ${i + 1}` : p.nazwa) + f;
+  };
+
+  // Mniejsze zdjęcia = szybsza strona. AliExpress i Unsplash same zmniejszają zdjęcie,
+  // gdy dopiszemy rozmiar do adresu (rozmiar: 220 miniatura, 480 kafelek, 960 duże zdjęcie).
+  const rozmiar = (u, px) => {
+    if (/aliexpress-media\.com\/kf\/[^?_]+\.(jpe?g|png|webp)$/i.test(u)) return `${u}_${px}x${px}q75.jpg_.webp`;
+    if (/images\.unsplash\.com\//.test(u)) return u.replace(/([?&])w=\d+/, `$1w=${px}`);
+    return u;
+  };
+
+  const pic = (p, obrazek = p.obrazek, i = 0, opcje = "", px = 480) =>
     isUrl(obrazek)
-      ? `<img src="${esc(sciezka(obrazek))}" alt="${esc(alt(p, i))}" ${opcje || 'loading="lazy" decoding="async"'}>`
+      ? `<img src="${esc(sciezka(rozmiar(obrazek, px)))}" alt="${esc(alt(p, i))}" ${opcje || 'loading="lazy" decoding="async"'}>`
       : `<span role="img" aria-label="${esc(p.nazwa)}">${obrazek}</span>`;
 
   // Zestawy: z czego się składają i ile klient oszczędza
@@ -65,11 +79,11 @@ const WIDOKI = (() => {
     const naBaterie = [p, ...sklad].some((x) => (x.szczegoly || []).some(([, v]) => /battery|usb/i.test(v)));
     return `
     <nav class="back" aria-label="Breadcrumb"><a href="/">← All cat toys</a></nav>
-    <div class="pp" data-produkt="${p.id}">
+    <div class="pp" data-produkt="${p.id}"${p.seo && p.seo.fraza ? ` data-alt="${esc(p.seo.fraza)}"` : ""}>
       <div class="pp-gallery">
-        <div class="pp-main img">${pic(p, zdj[0], 0, 'fetchpriority="high" decoding="async"')}</div>
+        <div class="pp-main img">${pic(p, zdj[0], 0, 'fetchpriority="high" decoding="async"', 960)}</div>
         ${zdj.length > 1 ? `<div class="pp-thumbs">${zdj
-          .map((z, i) => `<button class="mini${i ? "" : " on"}" data-foto="${i}" aria-label="Photo ${i + 1}">${pic(p, z, i)}</button>`)
+          .map((z, i) => `<button class="mini${i ? "" : " on"}" data-foto="${i}" aria-label="Photo ${i + 1}">${pic(p, z, i, "", 220)}</button>`)
           .join("")}</div>` : ""}
         ${p.wideo ? `<video class="pp-video" src="${esc(sciezka(p.wideo))}#t=0.5" controls playsinline loop preload="metadata" aria-label="${esc(p.nazwa)}, video"></video>` : ""}
         ${autorzy.length ? `<p class="credit">Lifestyle photos: ${autorzy.join(", ")}</p>` : ""}
@@ -97,11 +111,13 @@ const WIDOKI = (() => {
     </div>
     ${p.opisDlugi || (p.jakUzywac || []).length || (p.szczegoly || []).length || (p.faq || []).length ? `
     <div class="pp-more">
-      ${p.opisDlugi ? `<section><h2>About this toy</h2>${p.opisDlugi.map((t) => `<p>${t}</p>`).join("")}</section>` : ""}
+      ${p.opisDlugi ? `<section><h2>About this ${p.seo && p.seo.co ? p.seo.co : "toy"}</h2>${p.opisDlugi.map((t) => `<p>${t}</p>`).join("")}${p.seo && p.seo.zdanie ? `<p>${p.seo.zdanie}</p>` : ""}</section>` : ""}
       ${(p.jakUzywac || []).length ? `<section><h2>How to play</h2><ol class="pp-steps">${p.jakUzywac.map((t) => `<li>${t}</li>`).join("")}</ol></section>` : ""}
       ${(p.szczegoly || []).length ? `<section><h2>Details</h2><dl class="pp-specs">${p.szczegoly.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>` : ""}
       ${(p.faq || []).length ? `<section><h2>Questions</h2>${p.faq.map(([q, a]) => `<details class="pp-faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>` : ""}
     </div>` : ""}
+    ${p.seo && (p.seo.podobne || []).length ? `<section class="pp-related"><h2>${p.seo.naglowek || "You may also like"}</h2>
+      <div class="grid">${p.seo.podobne.map((x) => karta(x, W)).join("")}</div></section>` : ""}
     <details class="pp-faq pp-safety"><summary>Product safety information</summary>
       <ul>
         <li>Pet product, not a toy for children. Keep away from children under 3 years: contains small parts.</li>
@@ -126,7 +142,7 @@ const WIDOKI = (() => {
       <p class="op-zasady">✔ Only customers who bought this toy in our shop can write a review. We publish all reviews, good and bad.</p>
     </section>`;
 
-  return { esc, cena, isUrl, slug, adres, sciezka, alt, pic, karta, strona, gwiazdki, skladniki, oszczednosc };
+  return { male, rozmiar, esc, cena, isUrl, slug, adres, sciezka, alt, pic, karta, strona, gwiazdki, skladniki, oszczednosc };
 })();
 
 if (typeof module !== "undefined") module.exports = WIDOKI;
