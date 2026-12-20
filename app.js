@@ -16,7 +16,7 @@ $("footEmail").textContent = SKLEP.email;
 $("footEmail").href = "mailto:" + SKLEP.email;
 
 // Lista produktów (na stronie głównej; gotowa lista jest już w HTML dla Google, tu ją odświeżamy)
-if ($("products")) $("products").innerHTML = PRODUKTY.map((p, i) => WIDOKI.karta(p, SKLEP.waluta, i)).join("");
+if ($("products") && !$("products").children.length) $("products").innerHTML = PRODUKTY.map((p, i) => WIDOKI.karta(p, SKLEP.waluta, i)).join("");
 
 // Stare linki (#produkt-1) prowadzą teraz do osobnych stron produktów
 const stary = location.hash.match(/^#produkt-(\d+)$/);
@@ -33,7 +33,7 @@ if (pp) {
     const b = e.target.closest("[data-foto]");
     if (!b) return;
     const i = +b.dataset.foto;
-    pp.querySelector(".pp-main").innerHTML = WIDOKI.pic(p, zdj[i], i, 'decoding="async"');
+    pp.querySelector(".pp-main").innerHTML = WIDOKI.pic({ ...p, seo: pp.dataset.alt ? { fraza: pp.dataset.alt } : null }, zdj[i], i, 'decoding="async"', 960);
     pp.querySelectorAll("[data-foto]").forEach((x) => x.classList.toggle("on", x === b));
   });
 }

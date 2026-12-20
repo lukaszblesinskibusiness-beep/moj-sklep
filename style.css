@@ -211,3 +211,4 @@ body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg) url("data:im
 .op-gw input:focus-visible+span{outline:2px solid var(--c);border-radius:4px}
 .op-opis{margin-left:10px;color:var(--mut);font-size:.9rem;font-style:normal}
 .op-mala{font-size:.85rem}
+.pp-related{margin:40px 0 8px}.pp-related>h2{font-size:1.3rem;margin:0 0 16px}

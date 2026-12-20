@@ -14,8 +14,28 @@ const fs = require("fs");
 const path = require("path");
 
 const KORZEN = path.join(__dirname, "..");
-const { PRODUKTY, SKLEP } = require("../produkty.js");
+const { PRODUKTY: PRODUKTY_SKLEPU, SKLEP } = require("../produkty.js");
 const W = require("../widoki.js");
+const { FRAZY, KATEGORIE } = require("./frazy.js");
+
+// Produkty z frazami z Google (seo/frazy.js) i linkami do podobnych produktów
+const zFrazami = PRODUKTY_SKLEPU.map((p) => {
+  const f = FRAZY[p.id];
+  return f ? { ...p, seo: { ...f, kategoria: KATEGORIE[f.kategoria] } } : p;
+});
+const PRODUKTY = zFrazami.map((p) => {
+  if (!p.seo) return p;
+  const podobne = [
+    ...zFrazami.filter((x) => x.id !== p.id && x.seo && x.seo.kategoria === p.seo.kategoria),
+    ...zFrazami.filter((x) => x.id !== p.id && !(x.seo && x.seo.kategoria === p.seo.kategoria)),
+  ].slice(0, 4);
+  // Nagłówek „More cat laser toys”, gdy wszystkie 4 są z tej samej grupy
+  const zGrupy = podobne.every((x) => x.seo && x.seo.kategoria === p.seo.kategoria);
+  const naglowek = zGrupy ? `More ${p.seo.kategoria.charAt(0).toLowerCase() + p.seo.kategoria.slice(1)}` : "";
+  return { ...p, seo: { ...p.seo, podobne, naglowek } };
+});
+const duza = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const pierwszeZdanie = (s) => (tekst(s).match(/^.*?[.!?](\s|$)/) || [tekst(s)])[0].trim();
 
 const DOMENA = (SKLEP.domena || "https://thepurrfamily.com").replace(/\/$/, "");
 const WALUTA = (SKLEP.waluta || "eur").toUpperCase();
@@ -97,7 +117,7 @@ function produktLd(p) {
     url,
     image: zdjeciaProduktu(p).slice(0, 6).map(pelny),
     description: tekst([p.opis, ...(p.opisDlugi || [])].join(" ")),
-    category: "Pet Supplies > Cat Supplies",
+    category: "Pet Supplies > Cat Supplies" + (p.seo && p.seo.kategoria ? " > " + p.seo.kategoria : ""),
     offers: {
       "@type": "Offer",
       url,
@@ -178,20 +198,40 @@ index = wstaw(index, "TRESC", trescGlowna);
 fs.writeFileSync(plikIndex, index);
 
 // --- Strony produktów ---
+// Tytuł w Google: najpierw fraza, której ludzie szukają, potem nazwa produktu
+function tytulProduktu(p) {
+  const f = p.seo && p.seo.fraza;
+  if (!f || p.nazwa.toLowerCase().includes(f.toLowerCase())) return `${p.nazwa} | ${SKLEP.nazwa}`;
+  return `${f} – ${p.nazwa} | ${SKLEP.nazwa}`;
+}
+// Opis pod linkiem w Google: fraza, pierwsze zdanie opisu, dodatkowa fraza, cena
+function opisProduktu(p) {
+  const cena = W.cena(p.cena, SKLEP.waluta);
+  if (!p.seo) return skroc(`${tekst(p.opis)} ${cena}, shipping across Europe.`);
+  const reszta = ` ${duza(p.seo.frazy[0] || "")}, ${cena}, shipping across Europe.`;
+  return `${p.seo.fraza}: ${skroc(pierwszeZdanie(p.opis), 155 - p.seo.fraza.length - reszta.length)}${reszta}`;
+}
+// W tabeli „Details” wiersz „Also known as” z innymi nazwami, których ludzie szukają
+function zInnymiNazwami(p) {
+  if (!p.seo) return p;
+  const nazwy = [p.seo.fraza, ...(p.seo.frazy || [])].filter((n) => !p.nazwa.toLowerCase().includes(n.toLowerCase()));
+  return nazwy.length ? { ...p, szczegoly: [...(p.szczegoly || []), ["Also known as", nazwy.map(W.male).join(", ")]] } : p;
+}
+
 const folderProduktow = path.join(KORZEN, "toys");
 fs.rmSync(folderProduktow, { recursive: true, force: true });
 for (const p of PRODUKTY) {
   const html = wstaw(
     wstaw(szablon, "HEAD", glowa({
-      tytul: `${p.nazwa} | ${SKLEP.nazwa}`,
-      opis: skroc(`${tekst(p.opis)} ${W.cena(p.cena, SKLEP.waluta)}, shipping across Europe.`),
+      tytul: tytulProduktu(p),
+      opis: opisProduktu(p),
       url: DOMENA + W.adres(p),
       obraz: zdjeciaProduktu(p).map(pelny)[0],
       typ: "product",
       dane: [produktLd(p), okruszki(p)],
     })),
     "TRESC",
-    `  <main class="wrap" id="productView">${W.strona(p, SKLEP)}\n  </main>`
+    `  <main class="wrap" id="productView">${W.strona(zInnymiNazwami(p), SKLEP)}\n  </main>`
   );
   const folder = path.join(folderProduktow, W.slug(p));
   fs.mkdirSync(folder, { recursive: true });
