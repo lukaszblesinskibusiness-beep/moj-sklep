@@ -478,7 +478,7 @@ const PRODUKTY = [
     ],
   },
   {
-    id: 14, nazwa: "Flapping Sparrow Cat Toy", cena: 13.9,
+    id: 14, nazwa: "Flapping Sparrow Cat Toy", cena: 17.9,
     wideo: "wideo/14.mp4",
     opis: "A soft plush sparrow that flaps its wings and chirps like a real bird when your cat touches it. USB rechargeable, with catnip inside.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Se5bbd1a695774f52aa27898e552f41d46.jpg",
@@ -681,7 +681,7 @@ const PRODUKTY = [
     ],
   },
   {
-    id: 20, nazwa: "Mouse Projector Cat Toy (cat head)", cena: 35.0,
+    id: 20, nazwa: "Mouse Projector Cat Toy (cat head)", cena: 39.9,
     wideo: "wideo/20.mp4",
     opis: "A cute cat-head projector that shows animated mice popping out of glowing holes on your floor. Your cat stalks, chases and pounces. USB powered.",
     obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S9881ca32c6ea484297c151faf35ff53dA.jpg",
