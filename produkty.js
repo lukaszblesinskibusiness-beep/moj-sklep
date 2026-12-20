@@ -947,6 +947,76 @@ const PRODUKTY = [
       ["How do I clean it?", "Brush it the opposite way or wipe it with your hand. If it gets dusty, rinse with water and let it dry."],
     ],
   },
+  {
+    id: 28, nazwa: "Silent Cat Exercise Wheel (100 cm)", cena: 119.9,
+    wideo: "wideo/28.mp4",
+    opis: "A large, quiet running wheel for indoor cats. Your cat can run, burn energy and stay slim, even in a small flat. With a soft running mat and a safety lock.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/S65b6187d33434be78c690c1195627b43s.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/S65b6187d33434be78c690c1195627b43s.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S899cb5c41f774598b95e86d22c3452890.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sb0a44b2a8f674bdea4c189a5f020cc5a8.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S17e24f0c40244b708a58a5a46f884332g.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S883912c82b55445588e3f7b0468232b12.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S2645fdb0deec41cab693c44913e86ffeM.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Se3ebd7ab6cb6480eb6df9d696de6045bs.jpg"],
+    zalety: [
+      "Very quiet: silent rollers, so it does not wake you up at night.",
+      "Burns extra energy, helps your cat lose weight and stay fit.",
+      "Less boredom means less scratching of your sofa and night-time zoomies.",
+      "Safety lock stops the wheel when you want it to stand still.",
+      "Soft carpet track protects paws, with smooth edges and no gaps to trap paws.",
+    ],
+    opisDlugi: [
+      "Indoor cats often have more energy than space. This wheel gives them a place to run whenever they want, so they stay active, healthy and happy.",
+      "The wide, heavy base keeps the wheel stable, and the rollers turn smoothly and quietly. The inside of the wheel is 86 cm, big enough for most adult cats.",
+    ],
+    jakUzywac: [
+      "Assemble the wheel as shown in the instructions and put it on a flat floor.",
+      "Lock the wheel at first and let your cat explore it and sit inside.",
+      "Unlock it and lure your cat with a feather wand or a laser toy, a few minutes a day.",
+      "Reward your cat with a treat after each run. Most cats learn it in a few days to a few weeks.",
+    ],
+    szczegoly: [
+      ["Size", "About 100 x 34 x 105 cm (inside of the wheel: 86 cm)"],
+      ["Material", "Wood-look board, carpet running track, silent TPE rollers"],
+      ["Safety", "Lock to stop the wheel, smooth edges"],
+      ["Best for", "Indoor cats, active breeds, cats that need to lose weight"],
+    ],
+    faq: [
+      ["Will my cat use it?", "Most cats do, but some need time. Start with the wheel locked, use a toy or treats, and keep sessions short."],
+      ["Is it hard to assemble?", "No. It comes flat-packed with instructions and takes about 30 to 60 minutes."],
+      ["Is it big enough for a large cat?", "The inside of the wheel is 86 cm, which suits most adult cats. For very big breeds like Maine Coons, check that your cat can stand inside without bending its back."],
+    ],
+  },
+  {
+    id: 29, nazwa: "Remote Control Chase Track", cena: 49.9,
+    wideo: "wideo/29.mp4",
+    opis: "A motor pulls a fluffy lure along a string around your room, like a little racetrack. Your cat chases and pounces while you relax on the sofa.",
+    obrazek: "https://ae-pic-a1.aliexpress-media.com/kf/Sad83b6f96db44c65bd65424d0e5418f9n.jpg",
+    zdjecia: ["https://ae-pic-a1.aliexpress-media.com/kf/Sad83b6f96db44c65bd65424d0e5418f9n.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S5ce1eefa492146799c1b41fa7075d298N.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sbba1abda626f4ac0b2757b8a380c8f84x.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sa6eccb0fd91c4b23a3d3c01d79b79dc1j.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S4d5f2f5bd59f4722ae83dda41dbe7d15t.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/S18eb537460444c1084e7e6fff364f6f45.jpg"],
+    zalety: [
+      "Real hunting fun: the lure zips across the floor and your cat runs after it.",
+      "Build your own track: a triangle, a square or a straight line, around chairs and table legs.",
+      "3 speeds, from slow walking to fast running.",
+      "Remote control: start, stop and change speed from your sofa.",
+      "Bird chirping sounds make the hunt even more exciting.",
+    ],
+    opisDlugi: [
+      "Indoor cats need to hunt and run, but most toys only move when you move them. This toy does the work for you: the motor pulls a feather or a fluffy lure along a string, and your cat can chase it around the room.",
+      "Fix the main unit and the corner wheels to table legs with the straps, or stick them to the carpet with the velcro pads. Then pick a speed and let the hunt begin.",
+    ],
+    jakUzywac: [
+      "Fix the main unit and the corner wheels with the straps (table and chair legs) or the velcro pads (carpet).",
+      "Run the string around them. Do not pull it too tight: a loose string runs faster.",
+      "Clip a lure onto the string.",
+      "Turn it on and pick a speed with the remote. Play in short sessions and put it away after.",
+    ],
+    szczegoly: [
+      ["Main unit", "About 23 x 19 x 11 cm, 0.9 kg"],
+      ["In the box", "Main unit, corner wheels, string, remote control, lures"],
+      ["Speeds", "3 (walking, jogging, running)"],
+      ["Best for", "Indoor cats, active cats, cats that are bored or overweight"],
+    ],
+    faq: [
+      ["Is the string safe?", "Play together with your cat and put the toy away after playing, so your cat does not chew the string when you are not there."],
+      ["Does it work on carpet?", "Yes. Use the velcro pads on carpet, or the straps on table and chair legs."],
+      ["How big can the track be?", "As big as your string allows. Try a small triangle first and make it bigger when your cat gets used to it."],
+    ],
+  },
 ];
 
 // ============================================================
