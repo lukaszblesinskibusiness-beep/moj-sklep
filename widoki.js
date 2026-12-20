@@ -93,6 +93,7 @@ const WIDOKI = (() => {
         <a class="gw-mini" href="#reviews" data-gw="${p.id}" hidden></a>
         <div class="price">${cena(p.cena, W)}${przedTem(p, W)}</div>
         <p class="vat">Final price, plus <a href="/dostawa.html">shipping</a> (free from ${cena(SKLEP.darmowaDostawaOd, W)})</p>
+        <p class="eta">🚚 Estimated delivery: <b data-eta>7–20 business days</b></p>
         <p>${p.opis}</p>
         <button class="add primary" data-id="${p.id}">Add to cart</button>
         ${sklad.length ? `<div class="bundle"><b>In this bundle (you save ${cena(oszczednosc(p), W)}):</b>
@@ -126,7 +127,11 @@ const WIDOKI = (() => {
       </ul>
       <p>${p.producent ? `Manufacturer: ${esc(p.producent)}` : `Manufacturer and EU contact details: write to us at ${esc(SKLEP.email)}.`}</p>
     </details>
-    ${opinie(p)}`;
+    ${opinie(p)}
+    <div class="buybar" id="buybar" hidden>
+      <div class="buybar-txt"><b>${p.nazwa}</b><span>${cena(p.cena, W)}</span></div>
+      <button class="add" data-id="${p.id}">Add to cart</button>
+    </div>`;
   };
 
   // Opinie klientów: tu tylko ramka; prawdziwe opinie wczytuje app.js (z /.netlify/functions/opinie)
