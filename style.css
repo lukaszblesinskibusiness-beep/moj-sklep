@@ -212,3 +212,39 @@ body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg) url("data:im
 .op-opis{margin-left:10px;color:var(--mut);font-size:.9rem;font-style:normal}
 .op-mala{font-size:.85rem}
 .pp-related{margin:40px 0 8px}.pp-related>h2{font-size:1.3rem;margin:0 0 16px}
+
+/* Przewidywana data dostawy na stronie produktu */
+.pp-info .eta{margin:-4px 0 14px;font-size:.95rem;color:var(--ink)}
+/* Pasek „Add to cart” na dole ekranu (tylko telefon) */
+.buybar{display:none}
+@media(max-width:720px){
+  .buybar:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:8;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.12)}
+  .buybar-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .buybar-txt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+  .buybar .add{padding:12px 18px;white-space:nowrap}
+  body.z-paskiem .foot{padding-bottom:90px}
+  body.z-paskiem .toast{bottom:90px}
+  body.z-paskiem .toast:not(.show){transform:translate(-50%,200px)}
+  /* Strona główna: mniejsze powitanie, żeby zabawki było widać szybciej */
+  .hero{padding:22px 0 30px;margin-bottom:20px}
+  .hero h1{font-size:2.1rem;margin-bottom:8px}
+  .hero p{margin-bottom:16px}
+  .hero-cta{padding:12px 24px}
+  .hero-trust{margin-top:14px;font-size:.85rem}
+  .hero-inner{gap:18px}
+  .hero-pic{max-width:150px}
+  .hero-pic img{border-width:5px}
+}
+
+/* Wybór języka w nagłówku (jezyki.js) */
+html.lang-czeka body{opacity:0}
+.lang{position:relative;margin-left:auto;margin-right:10px}
+.lang-btn{border:1px solid #d7e3dc;background:#fff;color:#1e5e3f;padding:8px 12px;border-radius:999px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.lang-btn:hover{background:#f2f8f4}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #e3e3e3;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;min-width:160px;z-index:20;display:flex;flex-direction:column}
+.lang-menu[hidden]{display:none}
+.lang-menu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:8px;font:inherit;font-size:.95rem;cursor:pointer;color:#222}
+.lang-menu button:hover{background:#f2f8f4}
+.lang-menu button[aria-checked="true"]{font-weight:700;color:#1e5e3f}
+.lang-menu button[aria-checked="true"]::after{content:" ✓"}
+@media(max-width:720px){.lang{margin-right:6px}.lang-btn{padding:7px 9px;font-size:.85rem}}
