@@ -235,3 +235,16 @@ body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg) url("data:im
   .hero-pic{max-width:150px}
   .hero-pic img{border-width:5px}
 }
+
+/* Wybór języka w nagłówku (jezyki.js) */
+html.lang-czeka body{opacity:0}
+.lang{position:relative;margin-left:auto;margin-right:10px}
+.lang-btn{border:1px solid #d7e3dc;background:#fff;color:#1e5e3f;padding:8px 12px;border-radius:999px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.lang-btn:hover{background:#f2f8f4}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #e3e3e3;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;min-width:160px;z-index:20;display:flex;flex-direction:column}
+.lang-menu[hidden]{display:none}
+.lang-menu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:8px;font:inherit;font-size:.95rem;cursor:pointer;color:#222}
+.lang-menu button:hover{background:#f2f8f4}
+.lang-menu button[aria-checked="true"]{font-weight:700;color:#1e5e3f}
+.lang-menu button[aria-checked="true"]::after{content:" ✓"}
+@media(max-width:720px){.lang{margin-right:6px}.lang-btn{padding:7px 9px;font-size:.85rem}}

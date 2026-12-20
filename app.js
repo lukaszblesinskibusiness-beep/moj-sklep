@@ -49,7 +49,9 @@ if (eta) {
     }
     return d.toLocaleDateString(document.documentElement.lang || "en-GB", { day: "numeric", month: "short" });
   };
-  eta.textContent = `${poDniach(7)} – ${poDniach(20)}`;
+  const pokazDaty = () => (eta.textContent = `${poDniach(7)} – ${poDniach(20)}`);
+  pokazDaty();
+  document.addEventListener("jezyk", pokazDaty); // po zmianie języka daty w nowym formacie
 }
 
 // Strona produktu na telefonie: pasek „Add to cart” na dole, gdy główny przycisk zniknie z ekranu
