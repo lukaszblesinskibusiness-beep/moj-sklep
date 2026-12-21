@@ -50,6 +50,8 @@ const FRAZY = {
   27: { fraza: "Cat Hair Remover", frazy: ["reusable pet hair remover for sofa and clothes", "lint roller for cat hair"], kategoria: "pielegnacja", co: "pet hair remover" },
   101: { fraza: "Cat Toy Set for Kittens", frazy: ["feather wand and rope cat toys bundle", "cat toy gift set"], kategoria: "zestawy", co: "toy set" },
   102: { fraza: "Automatic Cat Toy Set", frazy: ["two self-rolling balls for cats home alone", "interactive cat toy bundle"], kategoria: "zestawy", co: "toy set" },
+  28: { fraza: "Cat Exercise Wheel", frazy: ["cat running wheel", "quiet cat treadmill for indoor cats"], kategoria: "legowiska", co: "cat wheel" },
+  29: { fraza: "Automatic Cat Chase Toy", frazy: ["interactive cat toy with remote control", "cat string track toy for indoor cats"], kategoria: "interaktywne", co: "chase track" },
 };
 
 module.exports = { FRAZY, KATEGORIE };
