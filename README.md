@@ -76,6 +76,7 @@ Ustawienie (raz):
    - zdarzenia: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`
    - po zapisaniu kliknij **Reveal** przy „Signing secret” i skopiuj `whsec_...`.
 5. W Netlify dodaj `STRIPE_WEBHOOK_SECRET` = `whsec_...` i zrób Deploys → Trigger deploy.
+   Jeśli Stripe pokazuje przy zdarzeniu odpowiedź „Zły podpis”, sekret w Netlify jest z innego webhooka: skopiuj go jeszcze raz z tego webhooka, który ma adres sklepu, i wdróż ponownie.
 6. Test: otwórz `https://<adres-sklepu>/.netlify/functions/stripe-webhook`. Powinno być „Maile działają”.
 
 Treść maili zmienisz w pliku `maile.js`. Odpowiedzi klientom odpisujesz ze swojej skrzynki (pole „odpowiedz do” to Twój e-mail ze `SKLEP.email`).
