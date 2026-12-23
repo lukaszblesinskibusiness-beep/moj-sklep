@@ -248,3 +248,5 @@ html.lang-czeka body{opacity:0}
 .lang-menu button[aria-checked="true"]{font-weight:700;color:#1e5e3f}
 .lang-menu button[aria-checked="true"]::after{content:" ✓"}
 @media(max-width:720px){.lang{margin-right:6px}.lang-btn{padding:7px 9px;font-size:.85rem}}
+/* Koszyk: krótkie zapewnienia przy płatności */
+.pay-trust{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:.8rem;color:var(--mut)}
