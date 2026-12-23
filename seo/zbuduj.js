@@ -6,6 +6,7 @@
 //  Co tworzy:
 //   - index.html          → tytuł, opis, dane dla Google i gotowa lista produktów
 //   - toys/<nazwa>/        → osobna strona dla każdego produktu (Google ją widzi i może pokazać)
+//   - de/                  → te same strony po niemiecku (seo/niemiecki.js)
 //   - sitemap.xml          → spis wszystkich stron dla Google
 //   - robots.txt           → co Google może czytać, a czego nie
 //   - google-feed.xml      → lista produktów dla Google Merchant Center (Zakupy Google)
@@ -17,6 +18,7 @@ const KORZEN = path.join(__dirname, "..");
 const { PRODUKTY: PRODUKTY_SKLEPU, SKLEP } = require("../produkty.js");
 const W = require("../widoki.js");
 const { FRAZY, KATEGORIE } = require("./frazy.js");
+const DE = require("./niemiecki.js");
 
 // Produkty z frazami z Google (seo/frazy.js) i linkami do podobnych produktów
 const zFrazami = PRODUKTY_SKLEPU.map((p) => {
@@ -195,7 +197,17 @@ const daneGlowna = [
 
 let index = wstaw(szablon, "HEAD", glowa({ tytul: tytulGlowny, opis: opisGlowny, url: DOMENA + "/", obraz: DOMENA + "/img/moj-kot.jpg", dane: daneGlowna }));
 index = wstaw(index, "TRESC", trescGlowna);
-fs.writeFileSync(plikIndex, index);
+// Wersja niemiecka (/de/) — szablon zostaje bez hreflang, dopisujemy je tylko do gotowych stron
+const folderDe = path.join(KORZEN, DE.KOD);
+fs.rmSync(folderDe, { recursive: true, force: true });
+fs.mkdirSync(folderDe, { recursive: true });
+const glownaDwujezyczna = DE.dwujezyczna(index, {
+  domena: DOMENA,
+  sciezkaEn: "/",
+  opis: `${SKLEP.nazwa}: Online-Shop für interaktives Katzenspielzeug, Laserspielzeug, Katzenminze-Spielzeug und Trinkbrunnen für Katzen. Versand in ganz Europa, ab €${SKLEP.darmowaDostawaOd.toFixed(0)} kostenlos.`,
+});
+fs.writeFileSync(plikIndex, glownaDwujezyczna.en);
+fs.writeFileSync(path.join(folderDe, "index.html"), glownaDwujezyczna.de);
 
 // --- Strony produktów ---
 // Tytuł w Google: najpierw fraza, której ludzie szukają, potem nazwa produktu
@@ -210,6 +222,11 @@ function opisProduktu(p) {
   if (!p.seo) return skroc(`${tekst(p.opis)} ${cena}, shipping across Europe.`);
   const reszta = ` ${duza(p.seo.frazy[0] || "")}, ${cena}, shipping across Europe.`;
   return `${p.seo.fraza}: ${skroc(pierwszeZdanie(p.opis), 155 - p.seo.fraza.length - reszta.length)}${reszta}`;
+}
+// Opis pod linkiem w Google po niemiecku: przetłumaczony opis produktu i cena
+function opisProduktuDe(p) {
+  const reszta = ` ${W.cena(p.cena, SKLEP.waluta)}, Versand in ganz Europa.`;
+  return skroc(DE.przetlumacz(tekst(p.opis)), 155 - reszta.length) + reszta;
 }
 // W tabeli „Details” wiersz „Also known as” z innymi nazwami, których ludzie szukają
 function zInnymiNazwami(p) {
@@ -233,25 +250,36 @@ for (const p of PRODUKTY) {
     "TRESC",
     `  <main class="wrap" id="productView">${W.strona(zInnymiNazwami(p), SKLEP)}\n  </main>`
   );
+  const strony = DE.dwujezyczna(html, { domena: DOMENA, sciezkaEn: W.adres(p), opis: opisProduktuDe(p) });
   const folder = path.join(folderProduktow, W.slug(p));
   fs.mkdirSync(folder, { recursive: true });
-  fs.writeFileSync(path.join(folder, "index.html"), html);
+  fs.writeFileSync(path.join(folder, "index.html"), strony.en);
+  const folderPDe = path.join(folderDe, "toys", W.slug(p));
+  fs.mkdirSync(folderPDe, { recursive: true });
+  fs.writeFileSync(path.join(folderPDe, "index.html"), strony.de);
 }
 
 // --- Mapa strony (sitemap.xml) ---
 const stronyInformacyjne = ["faq.html", "dostawa.html", "zwroty.html", "regulamin.html", "privacy.html", "impressum.html"];
+// Strony w dwóch językach: każda ma w mapie link do swojej drugiej wersji
+const pary = (sciezka, priority, obrazy) => {
+  const jezyki = { en: DOMENA + sciezka, [DE.KOD]: DOMENA + DE.naDe(sciezka) };
+  return Object.values(jezyki).map((loc) => ({ loc, priority, obrazy, jezyki }));
+};
 const adresy = [
-  { loc: DOMENA + "/", priority: "1.0" },
-  ...PRODUKTY.map((p) => ({ loc: DOMENA + W.adres(p), priority: "0.8", obrazy: zdjeciaProduktu(p).slice(0, 6).map(pelny) })),
+  ...pary("/", "1.0"),
+  ...PRODUKTY.flatMap((p) => pary(W.adres(p), "0.8", zdjeciaProduktu(p).slice(0, 6).map(pelny))),
   ...stronyInformacyjne.map((s) => ({ loc: `${DOMENA}/${s}`, priority: "0.3" })),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${adresy
   .map(
     (a) => `  <url>
     <loc>${W.esc(a.loc)}</loc>
-    <priority>${a.priority}</priority>${(a.obrazy || []).map((o) => `\n    <image:image><image:loc>${W.esc(o)}</image:loc></image:image>`).join("")}
+    <priority>${a.priority}</priority>${Object.entries(a.jezyki || {})
+      .map(([j, u]) => `\n    <xhtml:link rel="alternate" hreflang="${j}" href="${W.esc(u)}" />`)
+      .join("")}${(a.obrazy || []).map((o) => `\n    <image:image><image:loc>${W.esc(o)}</image:loc></image:image>`).join("")}
   </url>`
   )
   .join("\n")}
@@ -335,4 +363,4 @@ ${PRODUKTY.map(pozycjaFeedu).join("\n")}
 `;
 fs.writeFileSync(path.join(KORZEN, "google-feed.xml"), feed);
 
-console.log(`SEO gotowe: strona główna, ${PRODUKTY.length} stron produktów, sitemap.xml, robots.txt, google-feed.xml (${DOMENA})`);
+console.log(`SEO gotowe: strona główna, ${PRODUKTY.length} stron produktów (po angielsku i niemiecku), sitemap.xml, robots.txt, google-feed.xml (${DOMENA})`);

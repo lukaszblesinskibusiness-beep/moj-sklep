@@ -117,3 +117,9 @@ Przy pierwszej wizycie sklep sam włącza język przeglądarki klienta (jeśli g
   w każdym języku, i odświeży `jezyki/teksty.json`. Brakujące teksty dopisz do plików `jezyki/*.json` (albo poproś Claude).
 - Nowy język: dodaj go do listy `JEZYKI` na górze `jezyki.js` i utwórz plik `jezyki/<kod>.json`.
 - Nazwa sklepu, opinie klientów i adres e-mail nie są tłumaczone. Google dalej widzi sklep po angielsku.
+
+## Strony po niemiecku dla Google (/de/)
+Przełącznik języka tłumaczy sklep dopiero w przeglądarce, więc Google widzi go po angielsku.
+Dlatego `seo/zbuduj.js` (przy każdym wdrożeniu) robi też gotowe strony po niemiecku: `/de/` i `/de/toys/<produkt>/`,
+z tym samym słownikiem `jezyki/de.json`, i dopisuje Google, która strona jest w jakim języku (hreflang, także w sitemap.xml).
+Na stronie `/de/` wybór innego języka w 🌐 przenosi na stronę angielską. Brakujące tłumaczenie = tekst zostaje po angielsku.

@@ -23,6 +23,13 @@
     ["uk", "Українська"],
   ];
   const KODY = JEZYKI.map(([k]) => k);
+  // Strona zbudowana już w innym języku (np. /de/ dla Google, seo/niemiecki.js)
+  const STRONA = document.documentElement.dataset.strona || "";
+  // Adres tej samej strony w innym języku (z <link rel="alternate" hreflang=…>)
+  const wersja = (kod) => {
+    const l = document.querySelector(`link[rel="alternate"][hreflang="${kod}"]`);
+    return l && new URL(l.href, location.href).pathname + location.hash;
+  };
   // Nie tłumaczymy: nazwy sklepu, przycisku języka, treści opinii i imion klientów
   const POMIN = "script,style,noscript,code,.logo,.shop-name,[data-sklep],.notranslate,[translate=no],.op > p,.op-gora > b,.lang";
   const ATRYBUTY = ["placeholder", "aria-label", "alt", "title"];
@@ -172,6 +179,13 @@
       const k = e.target.closest("[data-jezyk]")?.dataset.jezyk;
       if (!k) return;
       pokaz(false);
+      // Przejście między gotową stroną językową (/de/) a angielską: nowy adres
+      const cel = STRONA && k !== STRONA ? wersja("en") : !STRONA && wersja(k);
+      if (cel && cel !== location.pathname + location.hash) {
+        localStorage.setItem("jezyk", k);
+        location.href = cel;
+        return;
+      }
       ustaw(k);
     });
     document.addEventListener("click", () => pokaz(false));
@@ -184,13 +198,14 @@
   const zPrzegladarki = (navigator.languages || [navigator.language || "en"])
     .map((l) => String(l).slice(0, 2).toLowerCase())
     .find((l) => KODY.includes(l));
-  const start = zapisany || zPrzegladarki || "en";
+  const start = STRONA || zapisany || zPrzegladarki || "en";
 
   window.JEZYKI = { ustaw, zbierz, rozbierz, lista: JEZYKI, get jezyk() { return jezyk; } };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wstawPrzycisk, { once: true });
   else wstawPrzycisk();
-  if (start !== "en") {
+  if (STRONA) ustaw(STRONA, false); // tekst jest już przetłumaczony, słownik tylko dla koszyka i komunikatów
+  else if (start !== "en") {
     // Na chwilę ukryj stronę, żeby klient nie zobaczył mignięcia angielskiego tekstu
     const html = document.documentElement;
     html.classList.add("lang-czeka");
