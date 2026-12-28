@@ -1,0 +1,8 @@
+{
+  "name": "the-purr-family",
+  "private": true,
+  "description": "Sklep The Purr Family. Zależność potrzebna funkcjom Netlify (opinie klientów).",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}
