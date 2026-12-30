@@ -1035,6 +1035,19 @@ const ZESTAWY = [
       "Great first set for a new kitten or a bored indoor cat.",
       "A perfect gift for cat lovers.",
     ],
+    opisDlugi: [
+      "Cats are born hunters. This kit gives your cat three different ways to hunt, so playtime never gets boring.",
+      "Use the feather wands to play together, leave the flopping lobster out for solo wrestling, and toss the rope toys for chasing and chewing.",
+    ],
+    jakUzywac: [
+      "Start with a feather wand: move it like a bird or a mouse, first slowly, then fast.",
+      "Let your cat catch the prey at the end of the game, so it stays happy and calm.",
+      "Leave the lobster and the rope toys out for play when you are busy.",
+    ],
+    faq: [
+      ["Is it good for kittens?", "Yes. All the toys are light and soft, made for kittens and adult cats."],
+      ["Can I buy the toys separately?", "Yes, every toy in the kit has its own page, but the kit costs less."],
+    ],
   },
   {
     id: 102, nazwa: "Home Alone Chase Duo", cena: 31.9, zestaw: [4, 6],
@@ -1043,6 +1056,19 @@ const ZESTAWY = [
       "Two different movements keep your cat curious for longer.",
       "Both are USB rechargeable, no batteries to buy.",
       "Ideal for cats that spend the day home alone.",
+    ],
+    opisDlugi: [
+      "Many indoor cats spend hours alone while their people are at work. Two self-moving balls give them something to chase.",
+      "One ball rolls and bounces on its own, the other spins with a fluffy tail. Two different movements keep your cat curious for longer.",
+    ],
+    jakUzywac: [
+      "Charge both balls with the USB cable.",
+      "Switch on one ball and let your cat discover it.",
+      "Swap the balls every few days, so the game stays new.",
+    ],
+    faq: [
+      ["Do they work on carpet?", "They work best on hard floors and low carpets."],
+      ["Do I need batteries?", "No, both balls are USB rechargeable."],
     ],
   },
 ];
